@@ -1,0 +1,435 @@
+export const STATIC_DATA = {
+  "profile": {
+    "name": "Bondu Chandu",
+    "headline": "M.Tech at NIT Jalandhar | AI, ML Systems & High-Performance Computing",
+    "location": "NIT Jalandhar, Punjab, India",
+    "education": [
+      {
+        "institution": "Dr. B. R. Ambedkar National Institute of Technology, Jalandhar",
+        "degree": "M.Tech",
+        "field": "",
+        "period": "2025–2027",
+        "cgpa": "7.82/10"
+      },
+      {
+        "institution": "Jawaharlal Nehru Technological University, Ananthapur",
+        "degree": "B.Tech",
+        "field": "Computer Science and Engineering",
+        "period": "",
+        "cgpa": "7.66/10"
+      }
+    ],
+    "experience": [
+      {
+        "role": "Machine Learning Intern",
+        "organisation": "ISRO – SDSC SHAR",
+        "technologies": [
+          "Python",
+          "TensorFlow/Keras",
+          "LSTM",
+          "NumPy",
+          "Pandas"
+        ],
+        "highlights": [
+          "Developed an LSTM time-series forecasting model using 420K+ observations across 7 atmospheric variables.",
+          "Implemented leakage-free preprocessing and circular encoding of wind-direction features.",
+          "Achieved up to R² = 0.9998 using a 24-hour lookback window and early stopping."
+        ]
+      }
+    ],
+    "achievements": [
+      "GATE 2026 – AIR 8074 among 2,11,000+ candidates."
+    ],
+    "links": {
+      "github": "https://github.com/chanduchowdary8978",
+      "linkedin": "https://www.linkedin.com/in/bondu-chandu/",
+      "legacy_portfolio": "https://chanduchowdary8978.github.io/Chandu_Portfolio/",
+      "email": "chanduchowdary8978@gmail.com"
+    },
+    "summary": "M.Tech student at NIT Jalandhar focused on high-performance software, ML infrastructure, numerical computing, GPU acceleration, distributed training, and scalable systems."
+  },
+  "skills": {
+    "Programming & computer science": [
+      "C++",
+      "Python",
+      "SQL",
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming",
+      "Operating Systems",
+      "Computer Architecture",
+      "Computer Networks",
+      "Database Management Systems"
+    ],
+    "Systems & parallel computing": [
+      "Linux",
+      "Multithreading",
+      "Concurrency",
+      "Distributed Systems",
+      "Parallel Computing",
+      "CUDA",
+      "GPU Computing",
+      "High-Performance Computing"
+    ],
+    "Machine learning": [
+      "Machine Learning",
+      "Deep Learning",
+      "Neural Networks",
+      "Distributed Machine Learning",
+      "PyTorch",
+      "TensorFlow",
+      "Scikit-learn",
+      "XGBoost",
+      "Model Evaluation"
+    ],
+    "Generative AI & NLP": [
+      "Large Language Models",
+      "Natural Language Processing",
+      "Retrieval-Augmented Generation",
+      "Hugging Face",
+      "Prompt Engineering",
+      "Agent Workflows"
+    ],
+    "Data & numerical computing": [
+      "NumPy",
+      "Pandas",
+      "Feature Engineering",
+      "Data Preprocessing",
+      "Time-Series Forecasting",
+      "Numerical Computing",
+      "Matrix Computations"
+    ],
+    "Performance & engineering tools": [
+      "Performance Profiling",
+      "Benchmarking",
+      "Performance Analysis",
+      "Debugging",
+      "FastAPI",
+      "Docker",
+      "Git",
+      "MySQL",
+      "PostgreSQL",
+      "pybind11"
+    ]
+  },
+  "projects": [
+    {
+      "slug": "cppml",
+      "title": "CppML — A C++20 Numerical Computing Library",
+      "category": "High-Performance Computing",
+      "stack": [
+        "C++20",
+        "CUDA",
+        "CMake",
+        "Google Benchmark",
+        "pybind11",
+        "Python"
+      ],
+      "summary": "A from-scratch numerical computing and ML library with explicit CPU, CUDA and AUTO execution paths, least-squares solvers, Python bindings and correctness tests.",
+      "details": [
+        "Built contiguous float32 Matrix and Vector primitives and a public C++20 API for core numerical operations.",
+        "Implemented batch-gradient-descent linear regression, Householder QR least squares, one-sided Jacobi SVD pseudoinverse, and regression metrics.",
+        "Added CPU/CUDA/AUTO backend dispatch and Python access through pybind11.",
+        "Validated randomized recovery, non-finite inputs, rank-deficient cases, extreme feature scales and CPU/GPU prediction consistency."
+      ],
+      "metrics": [
+        {
+          "label": "CUDA vs CPU",
+          "value": "3.62×",
+          "qualifier": "8192 × 32, 20 epochs; measured on RTX 3050 Laptop"
+        },
+        {
+          "label": "CUDA kernel-path optimization",
+          "value": "~5×",
+          "qualifier": "19.7 ms → 3.8 ms on the profiled workload"
+        },
+        {
+          "label": "CUDA-enabled tests",
+          "value": "191/191",
+          "qualifier": "recorded project validation"
+        }
+      ],
+      "case_study": {
+        "problem": "A numerical library should expose algorithms and execution backends without hiding when acceleration helps, when it hurts, or how numerical failures are handled.",
+        "architecture": [
+          "C++20 public API over contiguous Matrix/Vector storage.",
+          "Numerical operations and model implementations split into CPU and CUDA paths.",
+          "AUTO dispatch estimates workload size; Python users reach the same core through pybind11."
+        ],
+        "engineering_decisions": [
+          "Kept training tensors and intermediate gradients resident on the GPU during CUDA training to avoid repeated host/device transfers inside each epoch.",
+          "Profiled the original gradient path: two separate gradient kernels dominated runtime. Replaced them with tiled partial-gradient computation, shared-memory reduction and a fused update path.",
+          "Used Householder QR with column equilibration for full-rank least squares; retained Jacobi SVD for pseudoinverse/minimum-norm behavior on rank-deficient or underdetermined systems.",
+          "Added finite-value checks, dimension validation, overflow checks and randomized CPU/GPU consistency tests."
+        ],
+        "evidence": [
+          "On the documented i5-13450HX + RTX 3050 Laptop setup, the 8192 × 32, 20-epoch workload measured 13.795 ms on CPU and 3.806 ms on CUDA (3.624×).",
+          "The profiled CUDA optimization reduced one 8192 × 32 training workload from approximately 19.7 ms to 3.8 ms (~5×).",
+          "Recorded validation: 141/141 CPU-only tests and 191/191 CUDA-enabled tests passed."
+        ],
+        "limitations": [
+          "CUDA loses on the two smallest documented workloads because launch, allocation and transfer overhead dominate.",
+          "The provisional AUTO threshold (1,000,000 estimated operations) is hardware- and workload-dependent, not a universal crossover.",
+          "QR performance on larger matrices still needs optimization; sanitizer validation is documented as incomplete.",
+          "Benchmarks are single-machine results; they are not universal comparisons against optimized numerical libraries."
+        ]
+      }
+    },
+    {
+      "slug": "apnn",
+      "title": "Adaptive Plastic Neural Networks — Large-Scale Experimental Study",
+      "category": "Research & HPC",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "NVIDIA H100",
+        "HPC",
+        "Experiment Analysis"
+      ],
+      "summary": "A large experimental study of adaptive plasticity configurations, focused on the cost and throughput of evaluating many method–dataset–seed combinations.",
+      "details": [
+        "Evaluated 119,680 configurations across 17 methods, 4 datasets, 40 seeds, 11 plasticity levels and 4 α values.",
+        "Analysed runtime distributions and experiment throughput on NVIDIA H100 GPUs.",
+        "Reported average runtime of 7.71 seconds, median runtime of 6.14 seconds and throughput of 466.72 cells/hour."
+      ],
+      "metrics": [
+        {
+          "label": "Configurations",
+          "value": "119,680"
+        },
+        {
+          "label": "Methods × datasets",
+          "value": "17 × 4"
+        },
+        {
+          "label": "Throughput",
+          "value": "466.72",
+          "qualifier": "cells/hour"
+        }
+      ],
+      "case_study": {
+        "problem": "Large experimental grids can become an execution and analysis problem of their own: runtime variance, reproducibility and throughput matter as much as the model definition.",
+        "architecture": [
+          "A structured configuration grid spanning methods, datasets, random seeds and plasticity parameters.",
+          "GPU-backed execution on NVIDIA H100 hardware.",
+          "Runtime and throughput analysis across the resulting experiment cells."
+        ],
+        "engineering_decisions": [
+          "Treat each configuration as an experiment cell so results can be compared across controlled dimensions.",
+          "Use both mean and median runtime: the gap helps reveal skew and long-running configurations rather than hiding them behind a single average."
+        ],
+        "evidence": [
+          "119,680 configurations; 17 methods; 4 datasets; 40 seeds; 11 plasticity levels; 4 α values.",
+          "Reported average runtime 7.71 s, median runtime 6.14 s and throughput 466.72 cells/hour."
+        ],
+        "limitations": [
+          "A public source-code repository for this research was not identified in the inspected GitHub account; these details are based on the existing portfolio record, not a repository code audit.",
+          "The portfolio record does not provide per-method accuracy or statistical significance, so no comparative model-performance claim is made here."
+        ]
+      }
+    },
+    {
+      "slug": "local-sgd",
+      "title": "Communication-Efficient Training with Local SGD",
+      "category": "Distributed Machine Learning",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Local SGD",
+        "ResNet-18",
+        "CIFAR-10"
+      ],
+      "summary": "An experimental study of local-update intervals and synchronization frequency across four workers under IID and non-IID data partitions.",
+      "details": [
+        "Compared Local SGD and AdaLocalSGD across synchronization intervals K ∈ {5, 10, 20, 50, 100}.",
+        "Studied the communication-versus-optimization trade-off under IID and non-IID worker data.",
+        "The reported K = 100 setting reduced communication rounds by approximately 100×; this is a communication-count result, not a claim of 100× wall-clock speedup."
+      ],
+      "metrics": [
+        {
+          "label": "Workers",
+          "value": "4"
+        },
+        {
+          "label": "Communication interval",
+          "value": "K = 5–100"
+        },
+        {
+          "label": "Round reduction",
+          "value": "~100×",
+          "qualifier": "reported at K = 100"
+        }
+      ],
+      "case_study": {
+        "problem": "In distributed optimization, synchronizing after every local update can make communication a bottleneck. Increasing local work reduces synchronization frequency but can increase divergence between worker models.",
+        "architecture": [
+          "Four worker-local training processes in the experimental setup, each with a local model and data shard.",
+          "Local updates for K epochs, followed by parameter synchronization and a shared global evaluation.",
+          "Experiments vary K and compare IID with non-IID data distributions."
+        ],
+        "engineering_decisions": [
+          "Treat K as an experimental control, not a magic constant: it changes communication frequency and optimization behavior together.",
+          "Compare communication rounds separately from elapsed time; fewer rounds do not automatically imply proportionally lower wall-clock time.",
+          "Include non-IID partitions because equal local progress does not guarantee equally aligned worker updates."
+        ],
+        "evidence": [
+          "The existing portfolio record documents four workers, ResNet-18/CIFAR-10 and K ∈ {5, 10, 20, 50, 100}.",
+          "Approximately 100× fewer communication rounds at K = 100 is reported in the existing resume record."
+        ],
+        "limitations": [
+          "The ~100× figure refers to communication rounds, not measured end-to-end speedup.",
+          "A separate public repository for this four-worker ResNet-18 study was not identified; do not conflate it with the five-worker fraud-detection repository, whose LocalSGD code explicitly describes a single-process simulation."
+        ]
+      }
+    },
+    {
+      "slug": "distributed-fraud-detection",
+      "title": "Distributed Fraud Detection with LocalSGD",
+      "category": "Distributed Systems & ML",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "FastAPI",
+        "Docker",
+        "YAML",
+        "Network Simulation"
+      ],
+      "summary": "A configurable fraud-detection experimentation platform that combines centralized and LocalSGD training with five data-center shards, simulated network topologies, monitoring and model-serving APIs.",
+      "details": [
+        "Implemented centralized and LocalSGD training with configurable K ∈ {1, 5, 10, 20, 50, 100}.",
+        "Added ring, star, tree, fully-connected and custom network-topology simulation with latency, bandwidth and communication-cost metrics.",
+        "Exposed prediction, batch prediction, model information and health endpoints through FastAPI; packaged the service with Docker.",
+        "The LocalSGD implementation documents a logical single-process simulation: it does not use real RPC, multiprocessing or physical inter-node networking."
+      ],
+      "metrics": [
+        {
+          "label": "Workers / shards",
+          "value": "5"
+        },
+        {
+          "label": "ROC-AUC",
+          "value": "0.9902",
+          "qualifier": "centralized baseline"
+        },
+        {
+          "label": "Recall",
+          "value": "51.35%",
+          "qualifier": "centralized baseline"
+        },
+        {
+          "label": "F1",
+          "value": "0.6747",
+          "qualifier": "centralized baseline"
+        }
+      ],
+      "case_study": {
+        "problem": "Fraud datasets are highly imbalanced: headline accuracy can look excellent while a large share of fraudulent transactions are missed. The engineering question is how to study model quality alongside communication and serving behavior.",
+        "architecture": [
+          "Data preparation and five regional shards feed worker-local training.",
+          "Centralized and LocalSGD strategies share the training components; LocalSGD averages trainable parameters after K local epochs.",
+          "A network simulator models ring, star, tree, fully-connected and custom topologies, collecting latency, bytes transferred, synchronization time and bandwidth utilization.",
+          "FastAPI exposes health, metrics, model information, single prediction, batch prediction and model reload; Docker packages the service."
+        ],
+        "engineering_decisions": [
+          "Reused a common Trainer for epoch-level training and evaluation rather than duplicating optimizer/loss logic in the LocalSGD orchestrator.",
+          "Gave each worker its own artifact directory to prevent checkpoint and metrics collisions.",
+          "Used a fixed shard order and equal arithmetic parameter averaging for deterministic synchronization.",
+          "Kept network simulation explicit: simulated latency and topology metrics are not presented as measurements from a real distributed cluster."
+        ],
+        "evidence": [
+          "The README reports centralized-baseline accuracy 99.936%, precision 98.38%, recall 51.35%, F1 0.6747, ROC-AUC 0.9902 and PR-AUC 0.7655.",
+          "The implementation supports configurable local epochs, synchronization rounds, optimizers, schedulers, gradient clipping, early stopping and optional AMP."
+        ],
+        "limitations": [
+          "99.936% accuracy must not be read alone: 51.35% recall means nearly half of positive cases are missed at the reported operating point.",
+          "The LocalSGD source explicitly describes a logical single-process simulation; network behavior is simulated, not real distributed execution.",
+          "The README's reported metrics are for the centralized baseline; they should not be attributed to LocalSGD without a matching experiment result."
+        ]
+      }
+    },
+    {
+      "slug": "thermal-throttling",
+      "title": "Performance-Aware Thermal Throttling Prediction",
+      "category": "ML for Systems",
+      "stack": [
+        "Python",
+        "XGBoost",
+        "HWiNFO",
+        "Time-Series Features",
+        "Pandas"
+      ],
+      "summary": "A telemetry-driven study that predicts CPU thermal behavior using lagged, rolling and trend features instead of treating each sensor sample as an isolated snapshot.",
+      "details": [
+        "Cleaned and aligned HWiNFO logs collected across idle, light and heavy workloads; removed throttling outcome flags from model inputs.",
+        "Built lag features (1, 2, 3, 5, 10, 20), rolling averages (3, 5, 10, 20, 50) and first-order trends.",
+        "Trained an XGBoost classifier for throttling and a regressor for CPU package temperature.",
+        "Temperature regression reached MAE ≈ 0.73 °C, RMSE ≈ 1.53 °C and R² ≈ 0.355 on the documented test split."
+      ],
+      "metrics": [
+        {
+          "label": "MAE",
+          "value": "0.73 °C"
+        },
+        {
+          "label": "RMSE",
+          "value": "1.53 °C"
+        },
+        {
+          "label": "R²",
+          "value": "0.355"
+        }
+      ],
+      "case_study": {
+        "problem": "Thermal throttling is a dynamic physical process. A single sensor snapshot cannot fully describe heat accumulation, delayed response, fan policy or workload history.",
+        "architecture": [
+          "HWiNFO CSV logs from idle, light and heavy workloads are cleaned and schema-aligned.",
+          "Leakage-prone outcome flags are removed from input features.",
+          "Temporal feature generation adds lags, rolling averages and first differences across relevant telemetry signals.",
+          "Separate XGBoost models handle throttling classification and CPU package temperature regression."
+        ],
+        "engineering_decisions": [
+          "Represent system state with recent history, not only current temperature/power values.",
+          "Use multiple lag horizons to capture both short-term changes and slower thermal response.",
+          "Treat classification threshold selection as a precision–recall trade-off because throttling events are rare.",
+          "Report regression metrics together: MAE describes typical absolute error, RMSE penalizes larger misses, and R² describes explained variance."
+        ],
+        "evidence": [
+          "The documented regression test results are MAE ≈ 0.73 °C, RMSE ≈ 1.53 °C and R² ≈ 0.355.",
+          "The README records snapshot-only R² below zero, short temporal features around 0.20, and extended temporal features plus tuning around 0.355."
+        ],
+        "limitations": [
+          "The README identifies unobserved fan/firmware policies, ambient temperature, cooling condition and background activity as missing drivers.",
+          "This is a partially observable, noisy physical system; moderate R² does not contradict a sub-1 °C MAE.",
+          "The README describes the classifier qualitatively but does not publish a numeric classification score, so none is invented here."
+        ]
+      }
+    }
+  ]
+} as const;
+
+export const FAQ_ANSWERS: Record<string, string> = {
+  "Explain my CppML project and its performance results.": "CppML is a C++20 numerical-computing and machine-learning library with CPU, CUDA and AUTO execution paths. It includes Matrix/Vector primitives, batch-gradient-descent linear regression, Householder QR least squares, a Jacobi SVD pseudoinverse, regression metrics and Python bindings through pybind11. On the documented 8192 × 32, 20-epoch workload, CUDA ran in 3.806 ms versus 13.795 ms on CPU (about 3.62× faster). CUDA is not always faster: launch, allocation and transfer overhead dominate the smallest workloads.",
+  "What did I work on during my ISRO internship?": "I worked as a Machine Learning Intern at ISRO – SDSC SHAR. I developed an LSTM time-series forecasting model using more than 420,000 observations across seven atmospheric variables. The work included leakage-free preprocessing and circular encoding for wind-direction features. The documented best result reached R² = 0.9998 with a 24-hour lookback window and early stopping.",
+  "How did I use LSTM for atmospheric forecasting?": "I used an LSTM model for multivariate atmospheric time-series forecasting during my ISRO – SDSC SHAR internship. The dataset contained 420K+ observations across seven atmospheric variables. The preprocessing was designed to avoid leakage, and wind direction was represented with circular encoding rather than treated as an ordinary linear variable. With a 24-hour lookback window and early stopping, the recorded result reached R² = 0.9998.",
+  "Explain my Adaptive Plastic Neural Networks research.": "The Adaptive Plastic Neural Networks work is a large-scale experimental study of plasticity configurations. The documented grid covered 119,680 configurations across 17 methods, four datasets, 40 seeds, 11 plasticity levels and four α values. The study analysed runtime distributions and experiment throughput on NVIDIA H100 GPUs. The recorded average runtime was 7.71 seconds, the median was 6.14 seconds and throughput was 466.72 experiment cells per hour. The available portfolio record does not provide per-method accuracy or statistical-significance results.",
+  "What is my experience with CUDA and GPU computing?": "My CUDA work is demonstrated by CppML, a C++20 numerical-computing library with CPU, CUDA and AUTO execution paths. I profiled its gradient-training path and replaced two separate gradient kernels with tiled partial-gradient computation, shared-memory reduction and a fused update path. On the documented 8192 × 32 workload, the measured CUDA runtime was 3.806 ms versus 13.795 ms on CPU. The project also records that CUDA loses on the smallest workloads because launch and data-transfer overhead can dominate.",
+  "Describe my Local SGD distributed training work.": "The Local SGD study used ResNet-18 on CIFAR-10 with four workers and compared synchronization intervals K ∈ {5, 10, 20, 50, 100} under IID and non-IID data partitions. The central trade-off was communication frequency versus divergence between locally updated models. The portfolio record reports fewer communication rounds at larger K, while distinguishing communication reduction from end-to-end wall-clock speedup.",
+  "How did I reduce communication rounds in Local SGD?": "I varied the Local SGD synchronization interval K, allowing workers to perform multiple local epochs before averaging their parameters. The documented experiment used four workers and tested K values from 5 to 100. At K = 100, the record reports approximately 100× fewer communication rounds. That figure refers to communication rounds; it should not be interpreted as a 100× wall-clock speedup.",
+  "Explain my distributed fraud detection project.": "The distributed fraud-detection project is a configurable experimentation and serving platform. It supports centralized and LocalSGD training across five data-center shards, simulated ring/star/tree/fully-connected/custom network topologies, and network-cost metrics. FastAPI provides prediction, batch prediction, model-information and health endpoints, and Docker packages the service. An important limitation is explicit in the project record: LocalSGD is a logical single-process simulation, not physical multi-node execution using RPC or multiprocessing.",
+  "What metrics did my fraud detection model achieve?": "The documented centralized baseline reports 99.936% accuracy, 98.38% precision, 51.35% recall, 0.6747 F1, 0.9902 ROC-AUC and 0.7655 PR-AUC. The dataset is imbalanced, so accuracy alone is misleading: 51.35% recall means many positive fraud cases are still missed at the reported operating point. These metrics belong to the centralized baseline and should not be attributed to LocalSGD without a matching experiment result.",
+  "Tell me about my thermal throttling prediction project.": "This project predicts CPU thermal behavior from HWiNFO telemetry. I aligned logs from idle, light and heavy workloads, removed outcome flags from model inputs, and generated lag features, rolling averages and first-order trends. XGBoost was used for throttling classification and CPU package-temperature regression. The documented temperature-regression results are MAE ≈ 0.73 °C, RMSE ≈ 1.53 °C and R² ≈ 0.355. Unobserved factors such as fan policy, ambient temperature and cooling condition limit predictability.",
+  "Which programming languages do I use?": "The primary programming languages listed in my portfolio are C++, Python and SQL. My projects also use C++20 and CUDA for numerical computing, and Python for machine learning, data processing, experimentation and API development.",
+  "What are my systems and architecture skills?": "My listed systems skills include Linux, multithreading, concurrency, distributed systems, parallel computing, CUDA, GPU computing and high-performance computing. The portfolio also documents work with computer architecture, computer networks, operating systems and database-management concepts.",
+  "What machine learning frameworks have I used?": "The portfolio lists PyTorch, TensorFlow, Keras, scikit-learn and XGBoost. They appear across work involving LSTM time-series forecasting, neural-network experiments, distributed-training studies, fraud detection and thermal-behavior prediction.",
+  "What is my experience with generative AI and RAG?": "My portfolio lists large language models, natural-language processing, retrieval-augmented generation, Hugging Face, prompt engineering and agent workflows among my generative-AI and NLP skills. These are presented as areas of technical experience and interest; this FAQ does not claim an undocumented production deployment or specific model-performance result.",
+  "What HPC and performance engineering work have I done?": "My high-performance-computing work includes C++20 numerical computing, CUDA acceleration, CPU/GPU benchmarking, profiling and distributed-training experiments. In CppML, I measured CPU and CUDA execution, optimized a gradient path using tiled partial gradients and shared-memory reduction, and retained caveats about small-workload overhead and hardware-dependent dispatch thresholds. My APNN study also analysed large experiment-grid throughput on NVIDIA H100 GPUs.",
+  "Which projects demonstrate C++ expertise?": "CppML is the clearest C++ project. It is a C++20 numerical-computing library with contiguous Matrix and Vector primitives, linear regression, Householder QR least squares, a Jacobi SVD pseudoinverse, CPU/CUDA/AUTO dispatch and Python bindings through pybind11. Its record includes numerical validation for rank-deficient cases, non-finite values, extreme feature scales and CPU/GPU prediction consistency.",
+  "Which projects demonstrate distributed systems knowledge?": "The distributed fraud-detection platform demonstrates service and network-architecture work: five data-center shards, configurable training strategies, simulated network topologies, communication-cost metrics, FastAPI model-serving endpoints and Docker packaging. The Local SGD study explores synchronization frequency across four workers. The fraud-detection implementation explicitly describes its network and LocalSGD behavior as simulation rather than real multi-node execution.",
+  "What is my current degree and academic background?": "I am pursuing an M.Tech at Dr. B. R. Ambedkar National Institute of Technology, Jalandhar, for the 2025–2027 period. My undergraduate degree is a B.Tech in Computer Science and Engineering from Jawaharlal Nehru Technological University, Ananthapur.",
+  "What are my CGPAs?": "The portfolio record lists an M.Tech CGPA of 7.82/10 at NIT Jalandhar and a B.Tech CGPA of 7.66/10 from Jawaharlal Nehru Technological University, Ananthapur.",
+  "What was my GATE 2026 rank?": "My portfolio records GATE 2026 – All India Rank 8074 among more than 211,000 candidates.",
+  "Summarize my strongest technical achievements.": "The documented highlights include an LSTM atmospheric-forecasting result of R² = 0.9998 during my ISRO internship; CppML CUDA execution measured at about 3.62× the CPU runtime on one specified workload; a C++20 numerical library with QR and SVD solvers and Python bindings; a large APNN experiment study covering 119,680 configurations; and a telemetry-based thermal regression result with MAE ≈ 0.73 °C. Each metric is tied to its stated workload or experiment rather than presented as a universal result.",
+  "What tools and frameworks do I work with?": "The portfolio lists C++20, Python, SQL, CUDA, CMake, Google Benchmark, pybind11, Linux, Git, Docker, FastAPI, MySQL and PostgreSQL. For ML and data work it lists PyTorch, TensorFlow/Keras, scikit-learn, XGBoost, NumPy, Pandas and Hugging Face. The specific combination varies by project.",
+  "What kind of engineering problems do I focus on?": "My work focuses on the intersection of machine learning and systems engineering: numerical computing, GPU acceleration, distributed training, model evaluation, time-series forecasting, performance profiling and scalable software. I am interested in understanding trade-offs such as computation versus communication, CPU versus GPU overhead, and model quality versus operational constraints.",
+  "How does my research connect to practical engineering?": "The projects connect experimental methods to engineering constraints. CppML examines numerical correctness and when GPU acceleration is worthwhile. Local SGD studies the communication-versus-optimization trade-off. Fraud detection distinguishes model metrics from class-imbalance effects and simulation from real distributed execution. Thermal prediction uses temporal telemetry features to model a physical system with hidden drivers. Across these projects, assumptions, measurements and limitations are treated as part of the result.",
+  "Give me a concise professional introduction.": "I am Bondu Chandu, an M.Tech student at NIT Jalandhar focused on machine learning systems, high-performance computing and software engineering. My work spans C++20 numerical computing, CUDA acceleration, distributed-training experiments, time-series forecasting and ML-based systems analysis. I enjoy building systems and evaluating them with careful attention to correctness, performance and practical limitations."
+};
