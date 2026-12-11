@@ -1083,3 +1083,59 @@ input:focus, textarea:focus, select:focus {
 .shell:has(.home-screen) { height: 100vh; min-height: 0; overflow: hidden; }
 .shell:has(.home-screen) .main { height: 100vh; min-height: 0; overflow: hidden; }
 .home-screen { height: calc(100vh - 65px); min-height: 0 !important; padding-bottom: 32px !important; overflow: hidden; }
+
+
+/* Home: editorial engineering identity + animated technology roadmap */
+.home-screen{overflow-y:auto!important;overflow-x:hidden!important;padding:clamp(30px,4.5vw,62px) clamp(22px,5.5vw,76px) 56px!important}
+.home-redesign{width:min(100%,1180px)!important;margin:0 auto}
+.home-hero{min-height:340px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);align-items:center;gap:30px;padding:20px 4px 38px}
+.home-hero-copy{position:relative;z-index:2;animation:home-rise .7s cubic-bezier(.2,.7,.2,1) both}
+.home-hero-copy .welcome-kicker{font:700 11px 'DM Mono',monospace;letter-spacing:.2em;margin:0 0 14px;color:var(--accent)!important}
+.home-hero-copy h1{font-size:clamp(48px,6.2vw,82px);line-height:.98;letter-spacing:-.065em;margin:0 0 15px;font-weight:750}
+.home-hero-copy h1 em{font-style:normal;background:linear-gradient(100deg,#286cae,#319a98);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.home-role{font-size:14px;font-weight:650;letter-spacing:.015em;color:var(--muted);margin:0 0 12px}
+.home-hero-copy .welcome-summary{max-width:600px;font-size:15px;line-height:1.8;margin:0;color:var(--muted)!important}
+.home-hero-actions{display:flex;align-items:center;gap:12px;margin-top:24px}
+.home-primary-action,.home-secondary-action{min-height:43px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 16px;border-radius:11px;text-decoration:none;font-size:13px;font-weight:700;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.home-primary-action{border:1px solid var(--accent);background:var(--button-gradient);color:white}
+.home-secondary-action{border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.home-primary-action:hover,.home-secondary-action:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,75,115,.13)}
+.home-hero-visual{height:310px;position:relative;display:grid;place-items:center;isolation:isolate}
+.hero-photo-frame{position:relative;z-index:2;width:188px;height:220px;border-radius:26px;overflow:hidden;border:5px solid color-mix(in srgb,var(--surface) 90%,transparent);box-shadow:0 22px 55px rgba(31,65,93,.2);transform:rotate(2deg);animation:hero-photo-float 6s ease-in-out infinite}
+.hero-photo-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 27%}
+.hero-orbit{position:absolute;left:50%;top:50%;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg)}
+.orbit-one{width:270px;height:210px;animation:orbit-drift 17s linear infinite}
+.orbit-two{width:330px;height:255px;transform:translate(-50%,-50%) rotate(48deg);border-style:dashed;animation:orbit-drift 26s linear infinite reverse}
+.orbit-three{width:390px;height:300px;transform:translate(-50%,-50%) rotate(90deg);opacity:.5}
+.hero-float-tag{position:absolute;z-index:3;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:0 8px 24px rgba(25,55,80,.09);font:700 11px 'DM Mono',monospace;color:var(--text);animation:tag-hover 5s ease-in-out infinite}
+.tag-cpp{left:5%;top:23%}.tag-python{right:4%;top:29%;animation-delay:-1.2s}.tag-cuda{left:9%;bottom:18%;animation-delay:-2.3s}.tag-ml{right:6%;bottom:15%;animation-delay:-.7s}
+.home-tech-section,.home-roadmap-section{padding:25px 0 27px;border-top:1px solid var(--line)}
+.home-section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:17px}
+.home-section-eyebrow{font:700 10px 'DM Mono',monospace;letter-spacing:.16em;color:var(--subtle)}
+.home-section-heading h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em;margin:5px 0 0}
+.home-section-heading h2 em{font-style:normal;color:var(--accent)!important}
+.home-section-heading>button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;padding:8px 0}
+.home-section-heading p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.tech-marquee{position:relative;overflow:hidden;padding:5px 0 12px;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tech-track{display:flex;align-items:center;gap:12px;width:max-content;animation:tech-marquee 42s linear infinite}
+.tech-marquee:hover .tech-track{animation-play-state:paused}
+.tech-pill{height:48px;min-width:132px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(30,60,90,.035);transition:transform .2s ease,border-color .2s ease}
+.tech-pill:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tech-pill .skill-logo{width:23px;height:23px;flex-basis:23px}
+.roadmap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.roadmap-item{min-width:0;min-height:65px;display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;animation:home-rise .55s both}
+.roadmap-item:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 9px 22px rgba(30,70,100,.08)}
+.roadmap-item img{width:25px;height:25px;object-fit:contain;flex:0 0 25px}
+.roadmap-item div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.roadmap-item strong{font-size:12px;color:var(--text)}
+.roadmap-item small{font-size:10px;color:var(--muted);white-space:normal;line-height:1.3}
+.roadmap-arrow{margin-left:auto;color:var(--subtle);font-size:14px}
+.home-redesign-shortcuts{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+@keyframes home-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hero-photo-float{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-8px) rotate(0deg)}}
+@keyframes tag-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes orbit-drift{from{rotate:0deg}to{rotate:360deg}}
+@keyframes tech-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:900px){.home-hero{grid-template-columns:minmax(0,1fr) minmax(220px,.75fr);gap:12px}.home-hero-visual{transform:scale(.86)}.roadmap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.home-screen{padding:24px 18px 40px!important}.home-hero{grid-template-columns:1fr;gap:0;padding:8px 0 24px}.home-hero-copy h1{font-size:clamp(46px,13vw,68px)}.home-hero-visual{height:245px;transform:scale(.8);margin:-4px 0 -15px}.home-hero-copy .welcome-summary{font-size:14px}.home-hero-actions{flex-wrap:wrap}.home-section-heading{align-items:start}.roadmap-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.roadmap-item{padding:9px;gap:8px}.roadmap-item strong{font-size:11px}.roadmap-item small{font-size:9px}.home-redesign-shortcuts{grid-template-columns:1fr}.home-redesign-shortcuts button{min-height:54px}}
+@media(prefers-reduced-motion:reduce){.home-hero-copy,.hero-photo-frame,.hero-orbit,.hero-float-tag,.tech-track,.roadmap-item{animation:none!important;transition:none!important}}
