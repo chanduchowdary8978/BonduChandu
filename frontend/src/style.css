@@ -1078,3 +1078,8 @@ input:focus, textarea:focus, select:focus {
 @keyframes faq-answer-reveal{from{opacity:0;transform:translateY(-8px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
 @media(max-width:760px){.faq-question-grid{grid-template-columns:1fr;gap:9px}.faq-question-card.is-open{grid-column:auto}.faq-inline-answer{padding:0 16px 17px 49px}}
 @media(prefers-reduced-motion:reduce){.faq-question-card,.faq-inline-answer{animation:none!important;transition:none!important}}
+
+/* Keep the Home view within the viewport; other sections remain scrollable. */
+.shell:has(.home-screen) { height: 100vh; min-height: 0; overflow: hidden; }
+.shell:has(.home-screen) .main { height: 100vh; min-height: 0; overflow: hidden; }
+.home-screen { height: calc(100vh - 65px); min-height: 0 !important; padding-bottom: 32px !important; overflow: hidden; }
