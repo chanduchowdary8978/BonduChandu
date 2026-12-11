@@ -1435,3 +1435,57 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
 @keyframes resume-arrive{from{opacity:0;transform:translateY(22px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(hover:none){.roadmap-item:hover,.skill-card:hover,.project-card:hover,.experience-card:hover,.education-card:hover,.about-focus-grid article:hover,.home-shortcuts button:hover,.stat-grid>div:hover{transform:none;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.motion-reveal{opacity:1!important;transform:none!important;filter:none!important}}
+
+
+/* Project cards: centered case-study action and robust modal behavior */
+.project-card-clickable{display:flex;flex-direction:column;min-width:0}
+.project-card-clickable .case-study-link{align-self:center;justify-content:center;width:min(100%,260px);min-height:42px;margin:20px auto 0;padding:10px 16px;border:1px solid var(--accent);border-radius:11px;text-align:center;background:var(--surface-raised);color:var(--text);transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+.project-card-clickable:hover .case-study-link,.project-card-clickable:focus-visible .case-study-link{background:var(--accent-soft);transform:translateY(-2px);box-shadow:0 8px 22px rgba(90,70,140,.12)}
+.modal-backdrop{overflow-y:auto;overscroll-behavior:contain;align-items:center;-webkit-overflow-scrolling:touch}
+.case-modal{overscroll-behavior:contain;scrollbar-gutter:stable;max-height:min(88dvh,900px);animation:case-modal-in .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes case-modal-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* Faster, cleaner motion: keep the visual character without sluggish delays. */
+.motion-reveal{transition-duration:.46s;transition-delay:calc(min(var(--motion-order,0),5)*32ms);transform:translateY(17px) scale(.993);filter:blur(2px)}
+.page-panel,.home-screen{animation-duration:.42s}
+.topbar,.sidebar{animation-duration:.42s}
+.home-hero{animation-duration:.62s}
+.home-hero-copy>*{animation-duration:.48s}
+.hero-photo-frame{animation-duration:8s}
+.hero-orbit{animation-duration:32s}
+.tech-track{animation-duration:48s}
+.project-card-clickable,.project-card-clickable .case-study-link{transition-duration:.22s}
+@media(max-width:720px){
+  .page-panel{padding:32px 16px 52px}
+  .project-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+  .project-card{padding:17px}
+  .project-card>p{min-height:0}
+  .project-card-clickable .case-study-link{width:100%;min-height:46px;margin-top:16px}
+  .modal-backdrop{padding:12px;align-items:center}
+  .case-modal{width:100%;max-height:88dvh;padding:23px 17px 26px;border-radius:15px}
+  .case-modal h2{font-size:clamp(22px,6vw,30px);padding-right:28px;overflow-wrap:anywhere}
+  .case-modal h3{margin-top:21px}
+  .modal-close{position:sticky;float:right;top:0;right:0;margin:0 0 4px 8px;z-index:2}
+  .motion-reveal{filter:none;transform:translateY(10px);transition-duration:.34s;transition-delay:calc(min(var(--motion-order,0),3)*22ms)}
+  .hero-photo-frame,.hero-orbit,.hero-float-tag{animation-duration:12s}
+}
+@media(max-width:420px){
+  .page-panel{padding-left:13px;padding-right:13px}
+  .project-card{padding:15px;border-radius:13px}
+  .project-top{gap:8px;flex-wrap:wrap}
+  .project-category{text-align:right}
+  .metrics{gap:7px}
+  .metrics div{min-width:0;flex:1 1 42%;padding:8px}
+  .metrics b{font-size:14px}
+  .metrics small{font-size:9px;overflow-wrap:anywhere}
+  .tags{gap:6px}
+  .tags span{font-size:9px}
+  .case-modal{padding:18px 14px 22px}
+}
+@media(hover:none){
+  .project-card-clickable:hover{transform:none}
+  .project-card-clickable .case-study-link{background:var(--surface-raised)}
+}
+@media(prefers-reduced-motion:reduce){
+  .motion-reveal{transition:none!important}
+  .case-modal{animation:none!important}
+}
