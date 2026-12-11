@@ -1058,7 +1058,7 @@ input:focus, textarea:focus, select:focus {
 
 
 /* Bondu Chandu brand mark */
-.sidebar-brand{display:flex;align-items:center;gap:12px;padding:8px 10px 22px;margin-bottom:14px;border-bottom:1px solid var(--border,rgba(148,163,184,.16));text-decoration:none;color:inherit}.sidebar-brand img{width:46px;height:46px;flex:0 0 46px;border-radius:13px}.sidebar-brand span{display:flex;flex-direction:column;gap:4px;min-width:0}.sidebar-brand strong{font-size:14px;letter-spacing:.01em}.sidebar-brand small{font-size:10px;opacity:.62;white-space:nowrap}
+.sidebar-brand{display:flex;align-items:center;gap:12px;padding:8px 10px 22px;margin-bottom:14px;border-bottom:1px solid var(--border,rgba(148,163,184,.16));text-decoration:none;color:inherit}.sidebar-brand img{width:62px;height:46px;flex:0 0 62px;border-radius:8px;object-fit:contain}.sidebar-brand span{display:flex;flex-direction:column;gap:4px;min-width:0}.sidebar-brand strong{font-size:14px;letter-spacing:.01em}.sidebar-brand small{font-size:10px;opacity:.62;white-space:nowrap}
 
 
 /* Portfolio FAQ: ordered two-column accordion with staggered slide-down motion. */
@@ -1360,4 +1360,4 @@ input:focus, textarea:focus, select:focus {
 
 
 /* Compact BC mark in the top navigation */
-.topbar-brand-mark{width:36px;height:36px;flex:0 0 36px;border-radius:10px;object-fit:cover}
+.topbar-brand-mark{width:48px;height:36px;flex:0 0 48px;border-radius:5px;object-fit:contain}

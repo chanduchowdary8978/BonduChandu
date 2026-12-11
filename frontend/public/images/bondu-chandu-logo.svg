@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Bondu Chandu BC developer logo">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11101b"/><stop offset="1" stop-color="#090914"/></linearGradient>
-    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c6a0f5"/><stop offset="1" stop-color="#9560e8"/></linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="88" fill="url(#bg)"/>
-  <path d="M84 151H205C244 151 266 171 266 204C266 225 255 242 237 252C260 262 274 282 274 309C274 348 247 371 204 371H84V151ZM133 194V235H194C210 235 219 228 219 214C219 201 210 194 194 194H133ZM133 277V328H198C217 328 226 319 226 303C226 286 216 277 198 277H133Z" fill="#F5F2F8"/>
-  <path d="M420 174L389 144H317L254 207L254 305L317 368H389L420 338L389 307L374 322H337L301 286V226L337 190H374L389 205Z" fill="url(#violet)" transform="translate(0 0)"/>
-  <path d="M323 229L302 250L323 271M377 229L398 250L377 271M355 218L343 282" fill="none" stroke="#F8F5FC" stroke-width="13" stroke-linecap="square" stroke-linejoin="miter"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 333" role="img" aria-label="Bondu Chandu BC code logo">
+<rect width="448" height="333" fill="#0d0b18"/>
+<path fill="#f7f5f4" d="M50 53H177Q195 53 207 67L220 82Q230 92 230 105V128Q230 143 219 154L209 165L221 178Q232 190 232 207V229Q232 248 217 261L201 276H50L96 226V180H174Q190 180 190 196Q190 207 180 216L96 276H50V180H174Q188 180 188 165Q188 151 174 151H50V136H174Q186 136 186 122Q186 108 174 108H50Z"/>
+<path fill="#b987f1" d="M240 101L289 53H371L418 100L385 125L356 100H307L276 131V198L307 229H356L385 200L418 228L371 276H289L240 227Z"/>
+<path fill="#0d0b18" d="M240 165L290 100H356L402 165L356 229H290Z"/>
+<path d="M314 141L289 165L314 188M369 141L394 165L369 188" fill="none" stroke="#f7f5f4" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+<path d="M348 131L334 199" fill="none" stroke="#b987f1" stroke-width="12" stroke-linecap="square"/>
 </svg>
