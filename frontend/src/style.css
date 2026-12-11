@@ -1207,3 +1207,11 @@ input:focus, textarea:focus, select:focus {
 @media(max-width:420px){
   .skill-logo-grid{grid-template-columns:1fr}
 }
+
+
+/* Distinguish official technology logos from neutral engineering concepts. */
+.skill-mark-wrap{width:34px;height:34px;min-width:34px;flex:0 0 34px;display:grid;place-items:center;overflow:hidden;border-radius:9px}
+.skill-mark-brand{background:#fff;border:1px solid #e7ebf1;padding:4px}
+.skill-mark-concept{background:#edf4fb;border:1px solid #dce8f5;padding:5px}
+.skill-logo{display:block;width:24px;height:24px;max-width:24px;max-height:24px;object-fit:contain;object-position:center}
+.skill-mark-fallback{font-size:14px;font-weight:700;color:#64748b}
