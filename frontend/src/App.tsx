@@ -9,28 +9,74 @@ type Project={slug:string;title:string;category:string;stack:string[];summary:st
 const resume=`${import.meta.env.BASE_URL}Bondu_ChanduResume.pdf`;
 const nav=[['Home',House],['About',UserRound],['Skills',Code2],['Projects',Rocket],['Playground',FlaskConical],['Engineering Notes',BookOpenCheck],['Experience',BriefcaseBusiness],['Education',GraduationCap],['Resume',FileText]] as const;
 
-const skillBrandIcons:Record<string,string>={
-  'C':'c','C++':'cplusplus','Python':'python','SQL':'mysql','Bash':'gnubash','Tcl':'tcl',
-  'PyTorch':'pytorch','TensorFlow':'tensorflow','Keras':'keras','scikit-learn':'scikitlearn','XGBoost':'xgboost','NumPy':'numpy','Pandas':'pandas',
-  'LangChain':'langchain','LangGraph':'langgraph','LangSmith':'langchain','ChromaDB':'chroma','Ollama':'ollama',
-  'OpenAI API':'openai','FastAPI':'fastapi','Pydantic':'pydantic','SQLite':'sqlite','MySQL':'mysql','PostgreSQL':'postgresql',
-  'Docker':'docker','Git':'git','GitHub':'github','Linux':'linux','Visual Studio Code':'visualstudiocode','Visual Studio':'visualstudio','CMake':'cmake'
-};
-const skillConceptIcons:Record<string,string>={
-  'CUDA':'nvidia','POSIX Threads (Pthreads)':'sync','OpenMP':'parallel','AVX2':'cpu-64-bit',
-  'Multithreading':'transit-connection-variant','Concurrency':'sync-circle','Memory Management':'memory',
-  'Performance Profiling':'chart-box','Benchmarking':'speedometer','Operating Systems':'monitor-shimmer',
-  'Computer Architecture':'chip','File Systems':'folder-multiple','Computer Networking':'lan',
-  'Distributed Systems':'cloud-sync','Build Systems':'hammer-wrench','Software Testing & Debugging':'bug-check',
-  'Qwen':'brain','Gemma':'brain','FAISS':'database-search','RAG':'book-search','Text Embeddings':'vector-triangle',
-  'Vector Search':'database-search','HTTP':'web','JSON':'code-json','Windows Subsystem for Linux (WSL)':'linux','PyInstaller':'package-variant'
+type SkillIcon={url:string;kind:'brand'|'concept'};
+const skillIcons:Record<string,SkillIcon>={
+  'C':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg',kind:'brand'},
+  'C++':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg',kind:'brand'},
+  'Python':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg',kind:'brand'},
+  'SQL':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg',kind:'brand'},
+  'Bash':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg',kind:'brand'},
+  'Tcl':{url:'https://api.iconify.design/simple-icons/tcl.svg?color=%23e77325',kind:'brand'},
+  'PyTorch':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg',kind:'brand'},
+  'TensorFlow':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg',kind:'brand'},
+  'Keras':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/keras/keras-original.svg',kind:'brand'},
+  'scikit-learn':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg',kind:'brand'},
+  'XGBoost':{url:'https://api.iconify.design/simple-icons/xgboost.svg?color=%23e2a03f',kind:'brand'},
+  'NumPy':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg',kind:'brand'},
+  'Pandas':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg',kind:'brand'},
+  'LangChain':{url:'https://cdn.simpleicons.org/langchain/1C3C3C',kind:'brand'},
+  'LangGraph':{url:'https://cdn.simpleicons.org/langgraph/1C3C3C',kind:'brand'},
+  'LangSmith':{url:'https://cdn.simpleicons.org/langchain/1C3C3C',kind:'brand'},
+  'ChromaDB':{url:'https://cdn.simpleicons.org/chroma/FF6F61',kind:'brand'},
+  'Ollama':{url:'https://cdn.simpleicons.org/ollama/222222',kind:'brand'},
+  'OpenAI API':{url:'https://cdn.simpleicons.org/openai/412991',kind:'brand'},
+  'Qwen':{url:'https://cdn.simpleicons.org/qwen/615CED',kind:'brand'},
+  'Gemma':{url:'https://api.iconify.design/mdi/google.svg?color=%234285F4',kind:'brand'},
+  'CUDA':{url:'https://cdn.simpleicons.org/nvidia/76B900',kind:'brand'},
+  'FastAPI':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg',kind:'brand'},
+  'Pydantic':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pydantic/pydantic-original.svg',kind:'brand'},
+  'SQLite':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg',kind:'brand'},
+  'MySQL':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg',kind:'brand'},
+  'PostgreSQL':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg',kind:'brand'},
+  'Linux':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg',kind:'brand'},
+  'Docker':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg',kind:'brand'},
+  'Git':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg',kind:'brand'},
+  'GitHub':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg',kind:'brand'},
+  'Visual Studio Code':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg',kind:'brand'},
+  'Visual Studio':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/visualstudio/visualstudio-original.svg',kind:'brand'},
+  'CMake':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cmake/cmake-original.svg',kind:'brand'},
+  'Windows Subsystem for Linux (WSL)':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg',kind:'brand'},
+  'PyInstaller':{url:'https://api.iconify.design/mdi/package-variant-closed.svg?color=%234b83c4',kind:'concept'},
+  'RAG':{url:'https://api.iconify.design/mdi/book-search.svg?color=%234b83c4',kind:'concept'},
+  'Text Embeddings':{url:'https://api.iconify.design/mdi/vector-polyline.svg?color=%234b83c4',kind:'concept'},
+  'Vector Search':{url:'https://api.iconify.design/mdi/database-search.svg?color=%234b83c4',kind:'concept'},
+  'FAISS':{url:'https://api.iconify.design/mdi/database-search.svg?color=%234b83c4',kind:'concept'},
+  'OpenMP':{url:'https://api.iconify.design/mdi/arrow-split-vertical.svg?color=%234b83c4',kind:'concept'},
+  'POSIX Threads (Pthreads)':{url:'https://api.iconify.design/mdi/lan-connect.svg?color=%234b83c4',kind:'concept'},
+  'AVX2':{url:'https://api.iconify.design/mdi/cpu-64-bit.svg?color=%234b83c4',kind:'concept'},
+  'Multithreading':{url:'https://api.iconify.design/mdi/source-branch.svg?color=%234b83c4',kind:'concept'},
+  'Concurrency':{url:'https://api.iconify.design/mdi/sync.svg?color=%234b83c4',kind:'concept'},
+  'Memory Management':{url:'https://api.iconify.design/mdi/memory.svg?color=%234b83c4',kind:'concept'},
+  'Performance Profiling':{url:'https://api.iconify.design/mdi/chart-box.svg?color=%234b83c4',kind:'concept'},
+  'Benchmarking':{url:'https://api.iconify.design/mdi/speedometer.svg?color=%234b83c4',kind:'concept'},
+  'Operating Systems':{url:'https://api.iconify.design/mdi/monitor-dashboard.svg?color=%234b83c4',kind:'concept'},
+  'Computer Architecture':{url:'https://api.iconify.design/mdi/chip.svg?color=%234b83c4',kind:'concept'},
+  'File Systems':{url:'https://api.iconify.design/mdi/folder-multiple.svg?color=%234b83c4',kind:'concept'},
+  'Computer Networking':{url:'https://api.iconify.design/mdi/lan.svg?color=%234b83c4',kind:'concept'},
+  'Distributed Systems':{url:'https://api.iconify.design/mdi/server-network.svg?color=%234b83c4',kind:'concept'},
+  'Build Systems':{url:'https://api.iconify.design/mdi/tools.svg?color=%234b83c4',kind:'concept'},
+  'Software Testing & Debugging':{url:'https://api.iconify.design/mdi/bug-check.svg?color=%234b83c4',kind:'concept'},
+  'HTTP':{url:'https://api.iconify.design/mdi/web.svg?color=%234b83c4',kind:'concept'},
+  'JSON':{url:'https://api.iconify.design/mdi/code-json.svg?color=%234b83c4',kind:'concept'},
+  'RESTful APIs':{url:'https://api.iconify.design/mdi/api.svg?color=%234b83c4',kind:'concept'}
 };
 function SkillMark({name}:{name:string}){
-  const brand=skillBrandIcons[name];
-  const concept=skillConceptIcons[name]||'puzzle';
+  const icon=skillIcons[name];
   const [failed,setFailed]=useState(false);
-  const src=brand&&!failed?'https://cdn.simpleicons.org/'+brand:'https://api.iconify.design/mdi/'+concept+'.svg?color=%234b83c4';
-  return <span className="skill-mark-wrap"><img className="skill-logo" src={src} alt="" loading="lazy" onError={()=>{if(brand&&!failed)setFailed(true)}}/></span>;
+  if(!icon)return <span className="skill-mark-wrap skill-mark-missing" aria-hidden="true">?</span>;
+  return <span className={`skill-mark-wrap ${icon.kind==='brand'?'skill-mark-brand':'skill-mark-concept'}`}>
+    {!failed?<img className="skill-logo" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<span className="skill-mark-fallback" aria-hidden="true">!</span>}
+  </span>;
 }
 const suggestions=['Explain my CppML project and its performance results.','What did I work on during my ISRO internship?','How did I use LSTM for atmospheric forecasting?','Explain my Adaptive Plastic Neural Networks research.','What is my experience with CUDA and GPU computing?','Describe my Local SGD distributed training work.','How did I reduce communication rounds in Local SGD?','Explain my distributed fraud detection project.','What metrics did my fraud detection model achieve?','Tell me about my thermal throttling prediction project.','Which programming languages do I use?','What are my systems and architecture skills?','What machine learning frameworks have I used?','What is my experience with generative AI and RAG?','What HPC and performance engineering work have I done?','Which projects demonstrate C++ expertise?','Which projects demonstrate distributed systems knowledge?','What is my current degree and academic background?','What are my CGPAs?','What was my GATE 2026 rank?','Summarize my strongest technical achievements.','What tools and frameworks do I work with?','What kind of engineering problems do I focus on?','How does my research connect to practical engineering?','Give me a concise professional introduction.'];
 function Inline({s}:{s:string}){const chunks=s.split(/(\*\*.*?\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g);return <>{chunks.map((x,i)=>{const l=x.match(/^\[([^\]]+)\]\(([^)]+)\)$/);if(l)return <a key={i} href={l[2]} target="_blank" rel="noreferrer">{l[1]}</a>;if(x.startsWith('**'))return <strong key={i}>{x.slice(2,-2)}</strong>;if(x.startsWith('*'))return <em key={i}>{x.slice(1,-1)}</em>;if(x.startsWith('`'))return <code key={i}>{x.slice(1,-1)}</code>;return x;})}</>}
