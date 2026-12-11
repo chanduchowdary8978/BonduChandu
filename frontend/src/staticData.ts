@@ -55,39 +55,36 @@ export const STATIC_DATA = {
       "Python",
       "SQL",
       "Bash",
-      "Tcl",
-      "CUDA C++"
+      "Tcl"
     ],
     "Machine Learning & Data Science": [
       "PyTorch",
       "TensorFlow",
-      "Scikit-learn",
+      "Keras",
+      "scikit-learn",
+      "XGBoost",
       "NumPy",
       "Pandas"
     ],
-    "LLM Engineering & Vector Search": [
+    "LLM Engineering & Generative AI": [
       "LangChain",
-      "ChromaDB",
-      "Ollama",
-      "Qwen",
-      "Gemma",
-      "FAISS",
-      "OpenAI API",
-      "RAG",
-      "RAG Pipelines",
       "LangGraph",
       "LangSmith",
-      "Vector Storage",
-      "Local LLM Execution",
-      "Embeddings"
+      "RAG",
+      "Text Embeddings",
+      "Vector Search",
+      "ChromaDB",
+      "FAISS",
+      "Ollama",
+      "OpenAI API",
+      "Qwen",
+      "Gemma"
     ],
-    "Systems Programming & Performance": [
-      "C++",
-      "CUDA C++",
+    "Parallel Computing & Performance": [
+      "CUDA",
       "OpenMP",
-      "Pthreads",
+      "POSIX Threads (Pthreads)",
       "AVX2",
-      "Systems Programming",
       "Multithreading",
       "Concurrency",
       "Memory Management",
@@ -96,7 +93,7 @@ export const STATIC_DATA = {
     ],
     "Backend & Databases": [
       "FastAPI",
-      "REST APIs",
+      "RESTful APIs",
       "HTTP",
       "JSON",
       "Pydantic",
@@ -111,21 +108,20 @@ export const STATIC_DATA = {
       "GitHub",
       "Visual Studio Code",
       "Visual Studio",
-      "WSL",
+      "CMake",
+      "Windows Subsystem for Linux (WSL)",
       "PyInstaller"
     ],
     "Computer Science Fundamentals": [
       "Operating Systems",
       "Computer Architecture",
       "File Systems",
-      "Multithreading and Scheduling",
-      "Networking",
+      "Computer Networking",
       "Distributed Systems",
-      "API Design",
       "Build Systems",
-      "Testing and Debugging"
+      "Software Testing & Debugging"
     ]
-  },
+  }
   "projects": [
     {
       "slug": "cppml",
