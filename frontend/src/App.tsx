@@ -74,7 +74,6 @@ const skillLogoFiles:Record<string,string>={
   'Tcl': 'technical-concept.svg',
   'CUDA C++': 'cuda.svg',
   'Bash': 'linux.svg',
-  'TensorFlow': 'tensorflow.svg',
   'LangChain': 'agent-workflows.svg',
   'LangGraph': 'agent-workflows.svg',
   'LangSmith': 'performance-analysis.svg',
