@@ -1254,3 +1254,22 @@ input:focus, textarea:focus, select:focus {
   .menu-btn{display:block !important}
   .sidebar-content{overflow:hidden !important}
 }
+
+
+/* Intro headline contrast: preserve the original message, make both lines readable. */
+.intro-copy h1{
+  color:#f8fbff !important;
+  -webkit-text-fill-color:#f8fbff !important;
+  -webkit-text-stroke:0 transparent !important;
+  text-shadow:0 2px 18px rgba(0,0,0,.22);
+}
+.intro-copy h1 em{
+  display:inline;
+  background:linear-gradient(90deg,#7de3dc 0%,#a8e9d0 48%,#c8d9ff 100%) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  -webkit-text-stroke:0 transparent !important;
+  text-shadow:none;
+}
