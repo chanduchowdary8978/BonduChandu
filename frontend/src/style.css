@@ -1357,3 +1357,7 @@ input:focus, textarea:focus, select:focus {
     transition: width .22s ease;
   }
 }
+
+
+/* Compact BC mark in the top navigation */
+.topbar-brand-mark{width:36px;height:36px;flex:0 0 36px;border-radius:10px;object-fit:cover}
