@@ -1,6 +1,6 @@
 ﻿import { STATIC_DATA, FAQ_ANSWERS } from './staticData';
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, BriefcaseBusiness, Code2, Download, GraduationCap, House, Linkedin, Mail, Menu, MessageCircle, Rocket, Sparkles, Sun, Moon, UserRound, X, FileText, PanelLeftOpen, Network, Workflow, FlaskConical, BookOpenCheck } from 'lucide-react';
+import { ArrowUpRight, BriefcaseBusiness, Code2, Download, GraduationCap, House, Linkedin, Mail, Menu, MessageCircle, Rocket, Sparkles, Sun, Moon, UserRound, X, FileText, PanelLeftOpen, PanelLeftClose, BookOpen, Network, Workflow, FlaskConical, BookOpenCheck } from 'lucide-react';
 
 type Profile={name:string;headline:string;location:string;summary:string;links:Record<string,string>;achievements:string[]};
 type Education={institution:string;degree:string;field:string;period:string;cgpa:string};
