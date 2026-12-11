@@ -24,13 +24,14 @@ const skillConceptIcons:Record<string,string>={
   'Testing and Debugging':'bug-check','Benchmarking':'speedometer','Performance Profiling':'chart-box','Performance Analysis':'chart-line','WSL':'linux','PyInstaller':'package-variant'
 };
 function SkillMark({name}:{name:string}){
-  const brand:Record<string,string>={
+  const brandIcons:Record<string,string>={
     'C':'c','C++':'cplusplus','Python':'python','SQL':'mysql','Bash':'gnubash','CUDA C++':'nvidia',
     'PyTorch':'pytorch','TensorFlow':'tensorflow','Scikit-learn':'scikitlearn','NumPy':'numpy','Pandas':'pandas',
     'LangChain':'langchain','LangGraph':'langgraph','LangSmith':'langchain','ChromaDB':'chroma','Ollama':'ollama',
     'OpenAI API':'openai','FastAPI':'fastapi','Pydantic':'pydantic','SQLite':'sqlite','MySQL':'mysql','PostgreSQL':'postgresql',
     'Docker':'docker','Git':'git','GitHub':'github','Linux':'linux','Visual Studio Code':'visualstudiocode','Visual Studio':'visualstudio'
-  }[name];
+  };
+  const brand=brandIcons[name];
   const concepts:Record<string,string>={
     'Tcl':'code-braces','Qwen':'brain','Gemma':'brain','FAISS':'database-search','RAG':'book-search','RAG Pipelines':'source-branch',
     'Vector Storage':'database-cog','Local LLM Execution':'brain','Embeddings':'vector-triangle','OpenMP':'parallel','Pthreads':'sync',
