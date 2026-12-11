@@ -121,7 +121,7 @@ export const STATIC_DATA = {
       "Build Systems",
       "Software Testing & Debugging"
     ]
-  }
+  },
   "projects": [
     {
       "slug": "cppml",
