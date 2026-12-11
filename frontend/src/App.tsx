@@ -10,38 +10,24 @@ const resume=`${import.meta.env.BASE_URL}Bondu_ChanduResume.pdf`;
 const nav=[['Home',House],['About',UserRound],['Skills',Code2],['Projects',Rocket],['Playground',FlaskConical],['Engineering Notes',BookOpenCheck],['Experience',BriefcaseBusiness],['Education',GraduationCap],['Resume',FileText]] as const;
 
 const skillBrandIcons:Record<string,string>={
-  'C':'c','C++':'cplusplus','Python':'python','SQL':'mysql','Bash':'gnubash','Tcl':'tcl','CUDA C++':'nvidia',
-  'PyTorch':'pytorch','TensorFlow':'tensorflow','Scikit-learn':'scikitlearn','NumPy':'numpy','Pandas':'pandas',
-  'LangChain':'langchain','LangGraph':'langgraph','LangSmith':'langchain','ChromaDB':'chroma','Ollama':'ollama','Qwen':'qwen','Gemma':'google',
+  'C':'c','C++':'cplusplus','Python':'python','SQL':'mysql','Bash':'gnubash','Tcl':'tcl',
+  'PyTorch':'pytorch','TensorFlow':'tensorflow','Keras':'keras','scikit-learn':'scikitlearn','XGBoost':'xgboost','NumPy':'numpy','Pandas':'pandas',
+  'LangChain':'langchain','LangGraph':'langgraph','LangSmith':'langchain','ChromaDB':'chroma','Ollama':'ollama',
   'OpenAI API':'openai','FastAPI':'fastapi','Pydantic':'pydantic','SQLite':'sqlite','MySQL':'mysql','PostgreSQL':'postgresql',
-  'Docker':'docker','Git':'git','GitHub':'github','Linux':'linux','Visual Studio Code':'visualstudiocode','Visual Studio':'visualstudio'
+  'Docker':'docker','Git':'git','GitHub':'github','Linux':'linux','Visual Studio Code':'visualstudiocode','Visual Studio':'visualstudio','CMake':'cmake'
 };
 const skillConceptIcons:Record<string,string>={
-  'FAISS':'database-search','RAG':'book-search','RAG Pipelines':'source-branch','Vector Storage':'database-cog','Local LLM Execution':'brain','Embeddings':'vector-triangle',
-  'OpenMP':'parallel','Pthreads':'sync','AVX2':'cpu-64-bit','Systems Programming':'memory','Multithreading':'transit-connection-variant','Concurrency':'sync-circle',
-  'Memory Management':'memory','Operating Systems':'monitor-shimmer','Computer Architecture':'chip','File Systems':'folder-tree','Multithreading and Scheduling':'calendar-clock',
-  'Networking':'lan','Distributed Systems':'cloud-sync','API Design':'api','REST APIs':'api','HTTP':'web','JSON':'code-json','Build Systems':'hammer-wrench',
-  'Testing and Debugging':'bug-check','Benchmarking':'speedometer','Performance Profiling':'chart-box','Performance Analysis':'chart-line','WSL':'linux','PyInstaller':'package-variant'
+  'CUDA':'nvidia','POSIX Threads (Pthreads)':'sync','OpenMP':'parallel','AVX2':'cpu-64-bit',
+  'Multithreading':'transit-connection-variant','Concurrency':'sync-circle','Memory Management':'memory',
+  'Performance Profiling':'chart-box','Benchmarking':'speedometer','Operating Systems':'monitor-shimmer',
+  'Computer Architecture':'chip','File Systems':'folder-multiple','Computer Networking':'lan',
+  'Distributed Systems':'cloud-sync','Build Systems':'hammer-wrench','Software Testing & Debugging':'bug-check',
+  'Qwen':'brain','Gemma':'brain','FAISS':'database-search','RAG':'book-search','Text Embeddings':'vector-triangle',
+  'Vector Search':'database-search','HTTP':'web','JSON':'code-json','Windows Subsystem for Linux (WSL)':'linux','PyInstaller':'package-variant'
 };
 function SkillMark({name}:{name:string}){
-  const brandIcons:Record<string,string>={
-    'C':'c','C++':'cplusplus','Python':'python','SQL':'mysql','Bash':'gnubash','CUDA C++':'nvidia',
-    'PyTorch':'pytorch','TensorFlow':'tensorflow','Scikit-learn':'scikitlearn','NumPy':'numpy','Pandas':'pandas',
-    'LangChain':'langchain','LangGraph':'langgraph','LangSmith':'langchain','ChromaDB':'chroma','Ollama':'ollama',
-    'OpenAI API':'openai','FastAPI':'fastapi','Pydantic':'pydantic','SQLite':'sqlite','MySQL':'mysql','PostgreSQL':'postgresql',
-    'Docker':'docker','Git':'git','GitHub':'github','Linux':'linux','Visual Studio Code':'visualstudiocode','Visual Studio':'visualstudio'
-  };
-  const brand=brandIcons[name];
-  const concepts:Record<string,string>={
-    'Tcl':'code-braces','Qwen':'brain','Gemma':'brain','FAISS':'database-search','RAG':'book-search','RAG Pipelines':'source-branch',
-    'Vector Storage':'database-cog','Local LLM Execution':'brain','Embeddings':'vector-triangle','OpenMP':'parallel','Pthreads':'sync',
-    'AVX2':'cpu-64-bit','Systems Programming':'memory','Multithreading':'transit-connection-variant','Concurrency':'sync-circle',
-    'Memory Management':'memory','Operating Systems':'monitor-shimmer','Computer Architecture':'chip','File Systems':'folder-tree',
-    'Multithreading and Scheduling':'calendar-clock','Networking':'lan','Distributed Systems':'cloud-sync','API Design':'api',
-    'REST APIs':'api','HTTP':'web','JSON':'code-json','Build Systems':'hammer-wrench','Testing and Debugging':'bug-check',
-    'Benchmarking':'speedometer','Performance Profiling':'chart-box','Performance Analysis':'chart-line','WSL':'linux','PyInstaller':'package-variant'
-  };
-  const concept=concepts[name]||'puzzle';
+  const brand=skillBrandIcons[name];
+  const concept=skillConceptIcons[name]||'puzzle';
   const [failed,setFailed]=useState(false);
   const src=brand&&!failed?'https://cdn.simpleicons.org/'+brand:'https://api.iconify.design/mdi/'+concept+'.svg?color=%234b83c4';
   return <span className="skill-mark-wrap"><img className="skill-logo" src={src} alt="" loading="lazy" onError={()=>{if(brand&&!failed)setFailed(true)}}/></span>;
