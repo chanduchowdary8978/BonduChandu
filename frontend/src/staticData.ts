@@ -49,66 +49,78 @@ export const STATIC_DATA = {
     "summary": "M.Tech student at NIT Jalandhar focused on high-performance software, ML infrastructure, numerical computing, GPU acceleration, distributed training, and scalable systems."
   },
   "skills": {
-    "Programming & computer science": [
+    "Programming Languages": [
+      "C",
       "C++",
       "Python",
       "SQL",
-      "Data Structures & Algorithms",
-      "Object-Oriented Programming",
-      "Operating Systems",
-      "Computer Architecture",
-      "Computer Networks",
-      "Database Management Systems"
+      "Bash",
+      "Tcl",
+      "CUDA C++"
     ],
-    "Systems & parallel computing": [
-      "Linux",
-      "Multithreading",
-      "Concurrency",
-      "Distributed Systems",
-      "Parallel Computing",
-      "CUDA",
-      "GPU Computing",
-      "High-Performance Computing"
-    ],
-    "Machine learning": [
-      "Machine Learning",
-      "Deep Learning",
-      "Neural Networks",
-      "Distributed Machine Learning",
+    "Machine Learning & Data Science": [
       "PyTorch",
       "TensorFlow",
       "Scikit-learn",
-      "XGBoost",
-      "Model Evaluation"
-    ],
-    "Generative AI & NLP": [
-      "Large Language Models",
-      "Natural Language Processing",
-      "Retrieval-Augmented Generation",
-      "Hugging Face",
-      "Prompt Engineering",
-      "Agent Workflows"
-    ],
-    "Data & numerical computing": [
       "NumPy",
-      "Pandas",
-      "Feature Engineering",
-      "Data Preprocessing",
-      "Time-Series Forecasting",
-      "Numerical Computing",
-      "Matrix Computations"
+      "Pandas"
     ],
-    "Performance & engineering tools": [
+    "LLM Engineering & Vector Search": [
+      "LangChain",
+      "ChromaDB",
+      "Ollama",
+      "Qwen",
+      "Gemma",
+      "FAISS",
+      "OpenAI API",
+      "RAG Pipelines",
+      "Vector Storage",
+      "Local LLM Execution",
+      "Embeddings"
+    ],
+    "Systems Programming & Performance": [
+      "C++",
+      "CUDA C++",
+      "OpenMP",
+      "Pthreads",
+      "AVX2",
+      "Systems Programming",
+      "Multithreading",
+      "Concurrency",
+      "Memory Management",
       "Performance Profiling",
-      "Benchmarking",
-      "Performance Analysis",
-      "Debugging",
+      "Benchmarking"
+    ],
+    "Backend & Databases": [
       "FastAPI",
+      "REST APIs",
+      "HTTP",
+      "JSON",
+      "Pydantic",
+      "SQLite",
+      "MySQL",
+      "PostgreSQL"
+    ],
+    "Developer Tools & Platforms": [
+      "Linux",
       "Docker",
       "Git",
-      "MySQL",
-      "PostgreSQL",
-      "pybind11"
+      "GitHub",
+      "Visual Studio Code",
+      "Visual Studio",
+      "WSL",
+      "PyInstaller"
+    ],
+    "Computer Science Fundamentals": [
+      "Operating Systems",
+      "Computer Architecture",
+      "File Systems",
+      "Multithreading and Scheduling",
+      "Networking",
+      "Distributed Systems",
+      "API Design",
+      "Build Systems",
+      "Testing and Debugging"
     ]
   },
   "projects": [
