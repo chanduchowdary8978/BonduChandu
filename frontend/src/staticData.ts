@@ -73,7 +73,10 @@ export const STATIC_DATA = {
       "Gemma",
       "FAISS",
       "OpenAI API",
+      "RAG",
       "RAG Pipelines",
+      "LangGraph",
+      "LangSmith",
       "Vector Storage",
       "Local LLM Execution",
       "Embeddings"
