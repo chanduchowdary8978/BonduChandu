@@ -1059,3 +1059,22 @@ input:focus, textarea:focus, select:focus {
 
 /* Bondu Chandu brand mark */
 .sidebar-brand{display:flex;align-items:center;gap:12px;padding:8px 10px 22px;margin-bottom:14px;border-bottom:1px solid var(--border,rgba(148,163,184,.16));text-decoration:none;color:inherit}.sidebar-brand img{width:46px;height:46px;flex:0 0 46px;border-radius:13px}.sidebar-brand span{display:flex;flex-direction:column;gap:4px;min-width:0}.sidebar-brand strong{font-size:14px;letter-spacing:.01em}.sidebar-brand small{font-size:10px;opacity:.62;white-space:nowrap}
+
+
+/* Portfolio FAQ: ordered two-column accordion with staggered slide-down motion. */
+.faq-page .section-head{margin-bottom:24px}
+.faq-question-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px 14px}
+.faq-question-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface);animation:faq-slide-in .42s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--faq-order,0)*28ms);transition:border-color .22s ease,background .22s ease,box-shadow .22s ease}
+.faq-question-card.is-open{grid-column:1/-1;border-color:var(--accent);background:var(--surface-raised);box-shadow:0 12px 34px rgba(0,0,0,.13)}
+.faq-question-trigger{width:100%;min-height:64px;display:flex;align-items:center;gap:13px;padding:14px 16px;border:0;background:transparent;color:var(--text);text-align:left;cursor:pointer}
+.faq-number{flex:0 0 30px;color:var(--accent);font:500 11px 'DM Mono',monospace;opacity:.9}
+.faq-question-text{flex:1;min-width:0;font:600 13px/1.5 'DM Sans',sans-serif}
+.faq-toggle{flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--accent);font-size:17px;line-height:1;transition:transform .25s ease,background .25s ease}
+.faq-question-card.is-open .faq-toggle{background:var(--accent-soft);transform:rotate(180deg)}
+.faq-inline-answer{padding:0 20px 20px 59px;animation:faq-answer-reveal .32s ease both}
+.faq-inline-answer .answer-title{margin-bottom:8px;color:var(--accent-strong);font:600 10px 'DM Mono',monospace;letter-spacing:.08em}
+.faq-inline-answer p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.8}
+@keyframes faq-slide-in{from{opacity:.25;transform:translateY(-13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes faq-answer-reveal{from{opacity:0;transform:translateY(-8px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
+@media(max-width:760px){.faq-question-grid{grid-template-columns:1fr;gap:9px}.faq-question-card.is-open{grid-column:auto}.faq-inline-answer{padding:0 16px 17px 49px}}
+@media(prefers-reduced-motion:reduce){.faq-question-card,.faq-inline-answer{animation:none!important;transition:none!important}}
