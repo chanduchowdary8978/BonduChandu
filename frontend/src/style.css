@@ -1215,3 +1215,42 @@ input:focus, textarea:focus, select:focus {
 .skill-mark-concept{background:#edf4fb;border:1px solid #dce8f5;padding:5px}
 .skill-logo{display:block;width:24px;height:24px;max-width:24px;max-height:24px;object-fit:contain;object-position:center}
 .skill-mark-fallback{font-size:14px;font-weight:700;color:#64748b}
+
+
+/* Fixed sidebar: no internal scrolling or chat-history section. */
+.sidebar-content{
+  overflow:hidden !important;
+  overflow-y:hidden !important;
+  scrollbar-width:none !important;
+  padding-bottom:0 !important;
+}
+.sidebar-content::-webkit-scrollbar{display:none !important;width:0 !important}
+.sidebar .nav-item{padding-top:9px;padding-bottom:9px;margin:1px 0}
+.sidebar .quick-label{margin-top:20px}
+.sidebar-brand{padding-bottom:16px;margin-bottom:10px}
+.sidebar-toggle{
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  margin-right:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  color:var(--text);
+  background:var(--surface);
+  cursor:pointer;
+}
+.sidebar-toggle:hover{background:var(--surface-raised)}
+@media(min-width:721px){
+  .sidebar{transition:transform .24s ease,width .24s ease}
+  .main{transition:margin-left .24s ease}
+  .shell.sidebar-collapsed .sidebar{transform:translateX(-100%)}
+  .shell.sidebar-collapsed .main{margin-left:0 !important;max-width:none}
+  .menu-btn{display:none !important}
+}
+@media(max-width:720px){
+  .sidebar-toggle{display:none !important}
+  .menu-btn{display:block !important}
+  .sidebar-content{overflow:hidden !important}
+}
