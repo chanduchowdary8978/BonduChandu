@@ -1148,3 +1148,9 @@ input:focus, textarea:focus, select:focus {
 .skill-logo-item{gap:10px}
 .skill-logo-item:hover .skill-mark-wrap{transform:scale(1.07);transition:transform .2s ease}
 @media(prefers-reduced-motion:reduce){.skill-mark-wrap{transition:none!important}}
+
+/* Skill logo rendering: preserve the complete square brand mark without clipping */
+.skill-mark-wrap{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#f4f7fc;border:1px solid #e3eaf4;overflow:visible;padding:5px}
+.skill-logo{display:block;width:23px;height:23px;max-width:100%;max-height:100%;object-fit:contain;object-position:center;flex:0 0 auto}
+.skill-logo-item{align-items:center;min-height:54px}
+.skill-logo-item>span:last-child{display:block;min-width:0;line-height:1.25;overflow-wrap:anywhere}
