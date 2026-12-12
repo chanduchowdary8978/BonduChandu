@@ -15,27 +15,27 @@ const skillIcons:Record<string,SkillIcon>={
   'C':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg',kind:'brand'},
   'C++':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg',kind:'brand'},
   'Python':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg',kind:'brand'},
-  'SQL':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg',kind:'brand'},
+  'SQL':{url:'https://api.iconify.design/mdi/database-search.svg?color=%234b83c4',kind:'concept'},
   'Bash':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg',kind:'brand'},
-  'Tcl':{url:'https://api.iconify.design/mdi/script-text.svg?color=%234b83c4',kind:'concept'},
+  'Tcl':{url:'https://api.iconify.design/mdi/console-line.svg?color=%234b83c4',kind:'concept'},
   'PyTorch':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg',kind:'brand'},
   'TensorFlow':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg',kind:'brand'},
   'Keras':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/keras/keras-original.svg',kind:'brand'},
   'scikit-learn':{url:'https://cdn.simpleicons.org/scikitlearn/F7931E',kind:'brand'},
   'Scikit-learn':{url:'https://cdn.simpleicons.org/scikitlearn/F7931E',kind:'brand'},
-  'XGBoost':{url:'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/xgboost/default.svg',kind:'brand'},
+  'XGBoost':{url:'https://api.iconify.design/mdi/chart-box-outline.svg?color=%234b83c4',kind:'concept'},
   'NumPy':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg',kind:'brand'},
   'Pandas':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg',kind:'brand'},
   'LangChain':{url:'https://cdn.simpleicons.org/langchain/1C3C3C',kind:'brand'},
   'LangGraph':{url:'https://cdn.simpleicons.org/langgraph/1C3C3C',kind:'brand'},
   'LangSmith':{url:'https://unpkg.com/@lobehub/icons-static-svg@latest/icons/langsmith.svg',kind:'brand'},
-  'ChromaDB':{url:'https://cdn.jsdelivr.net/gh/anoobbacker/hci-rag@main/images/chromadb.svg',kind:'brand'},
+  'ChromaDB':{url:'https://api.iconify.design/mdi/database-search.svg?color=%234b83c4',kind:'concept'},
   'Ollama':{url:'https://cdn.simpleicons.org/ollama/222222',kind:'brand'},
   'OpenAI API':{url:'https://unpkg.com/@lobehub/icons-static-svg@latest/icons/openai.svg',kind:'brand'},
   'Hugging Face':{url:'https://cdn.simpleicons.org/huggingface/FFD21E',kind:'brand'},
-  'Qwen':{url:'https://cdn.simpleicons.org/qwen/615CED',kind:'brand'},
-  'Gemma':{url:'https://api.iconify.design/mdi/google.svg?color=%234285F4',kind:'brand'},
-  'CUDA':{url:'https://cdn.simpleicons.org/nvidia/76B900',kind:'brand'},
+  'Qwen':{url:'https://api.iconify.design/mdi/brain.svg?color=%234b83c4',kind:'concept'},
+  'Gemma':{url:'https://api.iconify.design/mdi/brain-circuit.svg?color=%234b83c4',kind:'concept'},
+  'CUDA':{url:'https://api.iconify.design/mdi/expansion-card-variant.svg?color=%2376B900',kind:'concept'},
   'FastAPI':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg',kind:'brand'},
   'Pydantic':{url:'https://raw.githubusercontent.com/pydantic/brand/main/pydantic-logo-square-1000px-transparent.svg',kind:'brand'},
   'SQLite':{url:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg',kind:'brand'},
@@ -76,9 +76,9 @@ const skillIcons:Record<string,SkillIcon>={
 function SkillMark({name}:{name:string}){
   const icon=skillIcons[name];
   const [failed,setFailed]=useState(false);
-  if(!icon)return <span className="skill-mark-wrap skill-mark-missing" aria-hidden="true">?</span>;
+  if(!icon)return <span className="skill-mark-wrap skill-mark-missing" aria-hidden="true"><Code2 size={18}/></span>;
   return <span className={`skill-mark-wrap ${icon.kind==='brand'?'skill-mark-brand':'skill-mark-concept'}`}>
-    {!failed?<img className="skill-logo" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<span className="skill-mark-fallback" aria-hidden="true">!</span>}
+    {!failed?<img className="skill-logo" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<span className="skill-mark-fallback" aria-hidden="true"><Code2 size={18}/></span>}
   </span>;
 }
 const suggestions=['Explain my CppML project and its performance results.','What did I work on during my ISRO internship?','How did I use LSTM for atmospheric forecasting?','Explain my Adaptive Plastic Neural Networks research.','What is my experience with CUDA and GPU computing?','Describe my Local SGD distributed training work.','How did I reduce communication rounds in Local SGD?','Explain my distributed fraud detection project.','What metrics did my fraud detection model achieve?','Tell me about my thermal throttling prediction project.','Which programming languages do I use?','What are my systems and architecture skills?','What machine learning frameworks have I used?','What is my experience with generative AI and RAG?','What HPC and performance engineering work have I done?','Which projects demonstrate C++ expertise?','Which projects demonstrate distributed systems knowledge?','What is my current degree and academic background?','What are my CGPAs?','What was my GATE 2026 rank?','Summarize my strongest technical achievements.','What tools and frameworks do I work with?','What kind of engineering problems do I focus on?','How does my research connect to practical engineering?','Give me a concise professional introduction.'];
