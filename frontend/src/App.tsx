@@ -38,6 +38,13 @@ const skillGlyphs:Record<string,typeof Code2>={
   'Computer Networking':Network,'Windows Subsystem for Linux (WSL)':Terminal
 };
 const skillColors:Record<string,string>={
+  'C':'#2563EB','C++':'#2563EB','Python':'#3776AB','R':'#276DC3','Linux':'#E95420','Bash':'#16A34A',
+  'CUDA':'#76B900','LangChain':'#16A085','LangGraph':'#0D9488','ChromaDB':'#7C3AED','Qdrant':'#DC244C',
+  'Ollama':'#F97316','Pydantic':'#E92063','FastAPI':'#009688','Docker':'#2496ED','MySQL':'#00758F',
+  'SQLite':'#3976C5','Git':'#F05032','GitHub':'#475569','CMake':'#064F8C','PyTorch':'#EE4C2C',
+  'TensorFlow/Keras':'#FF6F00','TensorFlow':'#FF6F00','Scikit-learn':'#F7931E','scikit-learn':'#F7931E',
+  'NumPy':'#4DABCF','Pandas':'#150458','PostgreSQL':'#336791','Hugging Face':'#F4B400',
+  'Sentence Transformers':'#F4B400',
   'SQL':'#2878C8','Data Structures and Algorithms':'#2878C8','Object-Oriented Programming':'#3976C5',
   'Operating Systems':'#3976C5','Computer Architecture':'#D97706','Computer Networks':'#0D9488',
   'System Design':'#7C3AED','DBMS':'#0D9488','Multithreading':'#2563EB','Distributed Systems':'#0F766E',
@@ -64,7 +71,7 @@ function SkillMark({name}:{name:string}){
   const Glyph=skillGlyphs[name]??Code2;
   const tint=skillColors[name]??'#3976C5';
   return <span className={`skill-mark-wrap ${icon?.kind==='brand'?'skill-mark-brand':'skill-mark-concept'}`}
-    style={!icon?.url||failed?{color:tint,backgroundColor:`${tint}14`,borderColor:`${tint}35`}:undefined}>
+    style={{color:tint,backgroundColor:`${tint}14`,borderColor:`${tint}35`}}>
     {icon?.url&&!failed?<img className="skill-logo" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:skillGlyphs[name]?<Glyph size={20} strokeWidth={2.25}/>:<span className="skill-mark-initials" style={{color:tint}}>{skillInitials[name]??name.slice(0,2).toUpperCase()}</span>}
   </span>;
 }
