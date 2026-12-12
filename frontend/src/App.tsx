@@ -41,6 +41,10 @@ const skillIcons:Record<string,SkillIcon>={
   'PyTorch':dev('pytorch/pytorch-original.svg'),'TensorFlow/Keras':dev('tensorflow/tensorflow-original.svg'),
   'Scikit-learn':simple('scikitlearn','F7931E'),'XGBoost':mdi('chart-box-outline'),
   'NumPy':dev('numpy/numpy-original.svg'),'Pandas':dev('pandas/pandas-original.svg'),
+  'TensorFlow':dev('tensorflow/tensorflow-original.svg'),
+  'scikit-learn':simple('scikitlearn','F7931E'),
+  'PostgreSQL':dev('postgresql/postgresql-original.svg'),
+  'Hugging Face':simple('huggingface','FFD21E'),
   'Deep Learning':mdi('brain-circuit'),'Time-Series Analysis':mdi('chart-timeline-variant'),
   'CUDA Optimization':simple('nvidia','76B900'),'Performance Profiling':mdi('chart-box'),
   'Benchmarking':mdi('speedometer'),'Numerical and Matrix Computations':mdi('matrix')
