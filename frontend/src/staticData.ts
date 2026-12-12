@@ -1,13 +1,13 @@
 export const STATIC_DATA = {
   "profile": {
     "name": "Bondu Chandu",
-    "headline": "M.Tech at NIT Jalandhar | AI, ML Systems & High-Performance Computing",
+    "headline": "M.Tech Mathematics & Computing | AI/ML, Systems & Performance Engineering",
     "location": "NIT Jalandhar, Punjab, India",
     "education": [
       {
         "institution": "Dr. B. R. Ambedkar National Institute of Technology, Jalandhar",
         "degree": "M.Tech",
-        "field": "",
+        "field": "Mathematics and Computing",
         "period": "2025–2027",
         "cgpa": "7.82/10"
       },
@@ -17,6 +17,13 @@ export const STATIC_DATA = {
         "field": "Computer Science and Engineering",
         "period": "",
         "cgpa": "7.66/10"
+      },
+      {
+        "institution": "Sri Chaitanya Junior College",
+        "degree": "Class XII",
+        "field": "",
+        "period": "",
+        "cgpa": "9.71/10"
       }
     ],
     "experience": [
@@ -31,9 +38,9 @@ export const STATIC_DATA = {
           "Pandas"
         ],
         "highlights": [
-          "Developed an LSTM time-series forecasting model using 420K+ observations across 7 atmospheric variables.",
-          "Implemented leakage-free preprocessing and circular encoding of wind-direction features.",
-          "Achieved up to R² = 0.9998 using a 24-hour lookback window and early stopping."
+          "Developed an LSTM-based time-series forecasting model using 420K+ observations across 7 atmospheric variables.",
+          "Implemented leakage-free preprocessing and circular encoding of wind-direction features for temporal representation.",
+          "Achieved up to R² = 0.96 using a 24-hour lookback window and early stopping."
         ]
       }
     ],
@@ -46,7 +53,7 @@ export const STATIC_DATA = {
       "legacy_portfolio": "https://chanduchowdary8978.github.io/Chandu_Portfolio/",
       "email": "chanduchowdary8978@gmail.com"
     },
-    "summary": "M.Tech student at NIT Jalandhar focused on high-performance software, ML infrastructure, numerical computing, GPU acceleration, distributed training, and scalable systems."
+    "summary": "M.Tech student at NIT Jalandhar with a strong foundation in C/C++, Python, Data Structures and Algorithms, and core Computer Science fundamentals. Experienced in building GPU-accelerated applications, distributed computing systems, and performance-oriented software. Hands-on experience with Machine Learning, Generative AI, LLM-based applications, and backend development. Interested in designing scalable, efficient, and reliable software systems."
   },
   "skills": {
     "Programming Languages": [
@@ -54,72 +61,70 @@ export const STATIC_DATA = {
       "C++",
       "Python",
       "SQL",
-      "Bash",
-      "Tcl"
-    ],
-    "Machine Learning & Data Science": [
-      "PyTorch",
-      "TensorFlow",
-      "Keras",
-      "scikit-learn",
-      "XGBoost",
-      "NumPy",
-      "Pandas"
-    ],
-    "LLM Engineering & Generative AI": [
-      "LangChain",
-      "LangGraph",
-      "LangSmith",
-      "RAG",
-      "Text Embeddings",
-      "Vector Search",
-      "ChromaDB",
-      "FAISS",
-      "Ollama",
-      "OpenAI API",
-      "Qwen",
-      "Gemma"
-    ],
-    "Parallel Computing & Performance": [
-      "CUDA",
-      "OpenMP",
-      "POSIX Threads (Pthreads)",
-      "AVX2",
-      "Multithreading",
-      "Concurrency",
-      "Memory Management",
-      "Performance Profiling",
-      "Benchmarking"
-    ],
-    "Backend & Databases": [
-      "FastAPI",
-      "RESTful APIs",
-      "HTTP",
-      "JSON",
-      "Pydantic",
-      "SQLite",
-      "MySQL",
-      "PostgreSQL"
-    ],
-    "Developer Tools & Platforms": [
-      "Linux",
-      "Docker",
-      "Git",
-      "GitHub",
-      "Visual Studio Code",
-      "Visual Studio",
-      "CMake",
-      "Windows Subsystem for Linux (WSL)",
-      "PyInstaller"
+      "R"
     ],
     "Computer Science Fundamentals": [
+      "Data Structures and Algorithms",
+      "Object-Oriented Programming",
       "Operating Systems",
       "Computer Architecture",
-      "File Systems",
-      "Computer Networking",
+      "Computer Networks",
+      "System Design",
+      "DBMS"
+    ],
+    "Systems and Computing": [
+      "Multithreading",
       "Distributed Systems",
-      "Build Systems",
-      "Software Testing & Debugging"
+      "Parallel Computing",
+      "Linux",
+      "Bash",
+      "GPU Computing",
+      "CUDA",
+      "HPC"
+    ],
+    "Generative AI and LLM Engineering": [
+      "LLMs",
+      "RAG",
+      "Agentic AI",
+      "LangChain",
+      "LangGraph",
+      "Prompt Engineering",
+      "Embeddings",
+      "Vector Search",
+      "ChromaDB",
+      "Qdrant",
+      "Sentence Transformers",
+      "Ollama",
+      "Pydantic",
+      "Structured Outputs",
+      "Guardrails",
+      "LLM Evaluation"
+    ],
+    "Backend and Software Development": [
+      "FastAPI",
+      "REST APIs",
+      "Docker",
+      "MySQL",
+      "SQLite",
+      "Git",
+      "GitHub",
+      "CMake"
+    ],
+    "Machine Learning": [
+      "PyTorch",
+      "TensorFlow/Keras",
+      "Scikit-learn",
+      "XGBoost",
+      "NumPy",
+      "Pandas",
+      "Deep Learning",
+      "Time-Series Analysis"
+    ],
+    "Performance Engineering": [
+      "CUDA Optimization",
+      "Performance Profiling",
+      "Benchmarking",
+      "Numerical and Matrix Computations"
     ]
   },
   "projects": [
