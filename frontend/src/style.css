@@ -1752,3 +1752,128 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
   .main .skill-card h3,.main .project-card h3,.main .education-card h3,.main .experience-card h3{font-size:16px}
   .main .tags span{font-size:10px}
 }
+
+
+/* Midnight Teal theme — replaces the previous violet visual identity. */
+:root{
+  --accent:#35d6c2;
+  --accent-strong:#13b8a6;
+  --accent-soft:rgba(38,198,180,.16);
+  --purple:#35d6c2;
+  --page:#071416;
+  --surface:#0d2022;
+  --surface-raised:#142b2d;
+  --panel:#0d2022;
+  --text:#e8f5f3;
+  --muted:#9bb7b4;
+  --line:#244143;
+  --answer-text:#c3d9d6;
+  --answer-heading:#effbf8;
+  --code-bg:#153536;
+  --code-text:#8ce9dc;
+  --link-color:#35d6c2;
+}
+:root body{
+  background:radial-gradient(ellipse at 72% 0%,rgba(17,133,125,.22),transparent 38%),#071416;
+  color:var(--text);
+}
+:root .sidebar{background:#091a1c;border-color:#244143}
+:root .topbar{background:rgba(8,25,27,.94);border-color:#244143}
+:root .brand-mark{background:linear-gradient(135deg,#28cbb7,#087f78)}
+:root .nav-item:hover,:root .nav-item.selected{background:rgba(37,190,174,.13);color:#a6f4e9}
+:root .nav-item.selected{box-shadow:inset 2px 0 #35d6c2}
+:root .avatar-small{background:#153b3b;color:#a6f4e9}
+:root .hero:before{background:radial-gradient(ellipse,rgba(26,190,174,.18),transparent 68%)}
+:root .orb-core{background:linear-gradient(145deg,#174747,#102b2d);border-color:#35b9aa;color:#b5fff3;box-shadow:0 0 55px rgba(34,211,190,.25)}
+:root .orbit{border-color:rgba(53,214,194,.58)}
+:root .orbit-two{border-color:rgba(103,232,219,.38)}
+:root .primary-btn,:root .chat-box button,:root .admin-primary{background:linear-gradient(135deg,#20bfae,#087f78);border-color:#48dfcc;box-shadow:0 7px 22px rgba(20,184,166,.2)}
+:root .secondary-btn,:root .suggestions button{background:#102426;border-color:#2b5554;color:#c6dfdc}
+:root .suggestions button:hover{border-color:#35d6c2;color:#e5fffa}
+:root .chat-box,:root .answer-box{background:#0e2224;border-color:#28504f}
+:root .answer-title{color:#8ce9dc}
+:root .stat-grid div,:root .skill-card,:root .project-card,:root .education-card,:root .experience-card{background:linear-gradient(145deg,#102426,#0b1c1e);border-color:#244748}
+:root .tags span,:root .project-card .metrics>div{background:#153234;border-color:#285654;color:#c6e9e4}
+:root .exp-icon{background:#153b3b;color:#8ce9dc}
+:root .achievement{background:#102b2b;border-color:#28615b;color:#a8eee2}
+:root .stat-grid b,:root .metrics b,:root .education-meta b{color:#72e7d8}
+:root .project-top,:root .skill-mark-concept,:root .skill-mark-fallback,:root .skill-mark-initials{color:#54d9c9}
+:root .main .primary-btn{background:linear-gradient(135deg,#20bfae,#087f78);border-color:#48dfcc;box-shadow:0 7px 22px rgba(20,184,166,.2)}
+:root .main .content-section{border-top-color:#244748}
+:root .main .skill-card,:root .main .project-card,:root .main .education-card,:root .main .experience-card,:root .main .stat-grid>div{border-color:rgba(53,214,194,.24)}
+:root .main .skill-card{background:linear-gradient(145deg,#102426,rgba(19,184,166,.08))}
+:root .main .tags span,:root .main .project-card .metrics>div{background:rgba(19,184,166,.12);border-color:rgba(53,214,194,.3)}
+:root .main .nav-item.selected{background:rgba(37,190,174,.13);color:#8ce9dc}
+:root .main .stat-grid b,:root .main .metrics b,:root .main .education-meta b{color:#72e7d8}
+:root .theme-toggle:hover{border-color:#35d6c2}
+:root .liquid-button:before{background:linear-gradient(135deg,rgba(32,191,174,.3),rgba(80,190,210,.22))}
+:root .border-trace-card:after{background:linear-gradient(120deg,#35d6c2,rgba(80,190,210,.7),#35d6c2) border-box}
+:root .case-study-progress span,:root .sim-bar-row i{background:linear-gradient(90deg,#20bfae,#70d9e8)}
+:root .sim-caveat{border-left-color:#35d6c2;background:rgba(19,184,166,.07)}
+:root .playground-category-card:before{background:radial-gradient(320px circle at 90% 0%,rgba(19,184,166,.16),transparent 65%)}
+:root .playground-category-card:hover,:root .playground-category-card:focus-visible{box-shadow:0 18px 40px rgba(19,184,166,.12)}
+:root .sim-verdict.positive{color:#54c9a2}
+:root .admin-wrap{background:#071416}
+:root .admin-top,:root .content-list,:root .editor-panel,:root .login-card{background:#0d2022;border-color:#244143}
+:root .admin-mark-small,:root .admin-mark{background:#153b3b;color:#8ce9dc}
+:root .admin-primary{background:linear-gradient(135deg,#20bfae,#087f78);border-color:#48dfcc}
+:root .admin-kicker,:root .content-type{color:#54d9c9}
+:root .admin-stats button{background:#102426;border-color:#244748}
+:root .admin-stats b{color:#72e7d8}
+:root .content-row:hover,:root .content-row.chosen{background:#153234;border-color:#2b625d}
+:root .filter-row button.active{border-color:#2b8e83;background:#153b3b;color:#a6f4e9}
+:root .content-form input:focus,:root .content-form textarea:focus,:root .content-form select:focus,:root .login-card input:focus{border-color:#35b9aa}
+:root .content-form .metadata-editor{color:#a6f4e9}
+:root .revision-box h3{color:#a6f4e9}
+:root[data-theme="light"]{
+  --accent:#087f78;
+  --accent-strong:#086b65;
+  --accent-soft:#dff5f1;
+  --purple:#087f78;
+  --page:#f1f8f7;
+  --surface:#ffffff;
+  --surface-raised:#e8f3f1;
+  --panel:#ffffff;
+  --text:#153331;
+  --muted:#526d69;
+  --line:#cfe2de;
+  --answer-text:#35524e;
+  --answer-heading:#153331;
+  --code-bg:#e3f2ef;
+  --code-text:#086b65;
+  --link-color:#087f78;
+}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 75% 0%,rgba(20,184,166,.11),transparent 38%),#f1f8f7;color:var(--text)}
+:root[data-theme="light"] .sidebar{background:#fafffe;border-color:#cfe2de}
+:root[data-theme="light"] .topbar{background:rgba(250,255,254,.94);border-color:#cfe2de}
+:root[data-theme="light"] .brand-mark{background:linear-gradient(135deg,#20bfae,#087f78)}
+:root[data-theme="light"] .nav-item:hover,:root[data-theme="light"] .nav-item.selected{background:#e1f4f0;color:#086b65}
+:root[data-theme="light"] .nav-item.selected{box-shadow:inset 2px 0 #087f78}
+:root[data-theme="light"] .hero:before{background:radial-gradient(ellipse,rgba(20,184,166,.12),transparent 68%)}
+:root[data-theme="light"] .orb-core{background:linear-gradient(145deg,#d7f3ed,#effbf8);border-color:#79cfc2;color:#087f78;box-shadow:0 0 45px rgba(20,184,166,.18)}
+:root[data-theme="light"] .orbit{border-color:rgba(8,127,120,.4)}
+:root[data-theme="light"] .orbit-two{border-color:rgba(8,127,120,.25)}
+:root[data-theme="light"] .primary-btn,:root[data-theme="light"] .chat-box button,:root[data-theme="light"] .admin-primary,:root[data-theme="light"] .main .primary-btn{background:linear-gradient(135deg,#0c9e91,#08716b);border-color:#0c9e91;color:white}
+:root[data-theme="light"] .secondary-btn,:root[data-theme="light"] .suggestions button{background:#f6fcfa;border-color:#c5e1dc;color:#35524e}
+:root[data-theme="light"] .chat-box,:root[data-theme="light"] .answer-box{background:#fff;border-color:#c5e1dc}
+:root[data-theme="light"] .stat-grid div,:root[data-theme="light"] .skill-card,:root[data-theme="light"] .project-card,:root[data-theme="light"] .education-card,:root[data-theme="light"] .experience-card{background:linear-gradient(145deg,#fff,#f1faf8);border-color:#c5e1dc}
+:root[data-theme="light"] .tags span,:root[data-theme="light"] .project-card .metrics>div{background:#e7f6f2;border-color:#c0e4dc;color:#214b46}
+:root[data-theme="light"] .stat-grid b,:root[data-theme="light"] .metrics b,:root[data-theme="light"] .education-meta b{color:#087f78}
+:root[data-theme="light"] .exp-icon{background:#e1f4f0;color:#087f78}
+:root[data-theme="light"] .achievement{background:#e9f7f3;border-color:#b9e1d8;color:#24635b}
+:root[data-theme="light"] .main .content-section{border-top-color:#cfe2de}
+:root[data-theme="light"] .main .skill-card,:root[data-theme="light"] .main .project-card,:root[data-theme="light"] .main .education-card,:root[data-theme="light"] .main .experience-card,:root[data-theme="light"] .main .stat-grid>div{border-color:#c5e1dc;box-shadow:0 8px 26px rgba(16,75,67,.06)}
+:root[data-theme="light"] .main .skill-card{background:linear-gradient(145deg,#fff,#f0faf7)}
+:root[data-theme="light"] .main .tags span,:root[data-theme="light"] .main .project-card .metrics>div{background:#e7f6f2;border-color:#c0e4dc}
+:root[data-theme="light"] .main .nav-item.selected{background:#e1f4f0;color:#086b65}
+:root[data-theme="light"] .admin-wrap{background:#f1f8f7;color:#153331}
+:root[data-theme="light"] .admin-top,:root[data-theme="light"] .content-list,:root[data-theme="light"] .editor-panel,:root[data-theme="light"] .login-card{background:#fff;border-color:#cfe2de}
+:root[data-theme="light"] .admin-mark-small,:root[data-theme="light"] .admin-mark{background:#e1f4f0;color:#087f78}
+:root[data-theme="light"] .admin-stats button{background:#f6fcfa;border-color:#c5e1dc;color:#153331}
+:root[data-theme="light"] .admin-stats b{color:#087f78}
+:root[data-theme="light"] .content-row:hover,:root[data-theme="light"] .content-row.chosen{background:#e7f6f2;border-color:#b9ded6}
+:root[data-theme="light"] .filter-row button.active{border-color:#8ccfc3;background:#e1f4f0;color:#086b65}
+:root[data-theme="light"] .content-form input,:root[data-theme="light"] .content-form textarea,:root[data-theme="light"] .content-form select,:root[data-theme="light"] .login-card input{background:#f8fcfb;border-color:#cfe2de;color:#153331}
+:root[data-theme="light"] .content-form input:focus,:root[data-theme="light"] .content-form textarea:focus,:root[data-theme="light"] .content-form select:focus,:root[data-theme="light"] .login-card input:focus{border-color:#087f78}
+:root[data-theme="light"] .content-form label,:root[data-theme="light"] .login-card label{color:#526d69}
+@media(prefers-reduced-motion:reduce){:root .orbit,:root .orbit-two{animation:none}}
