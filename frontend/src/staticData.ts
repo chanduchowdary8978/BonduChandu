@@ -56,12 +56,36 @@ export const STATIC_DATA = {
     "summary": "M.Tech student at NIT Jalandhar with a strong foundation in C/C++, Python, Data Structures and Algorithms, and core Computer Science fundamentals. Experienced in building GPU-accelerated applications, distributed computing systems, and performance-oriented software. Hands-on experience with Machine Learning, Generative AI, LLM-based applications, and backend development. Interested in designing scalable, efficient, and reliable software systems."
   },
   "skills": {
+    "Generative AI and LLM Engineering": [
+      "LLMs",
+      "RAG",
+      "Agentic AI",
+      "LangChain",
+      "LangGraph",
+      "Prompt Engineering",
+      "Embeddings",
+      "Vector Search",
+      "ChromaDB",
+      "Qdrant",
+      "Sentence Transformers",
+      "Ollama",
+      "Pydantic",
+      "Structured Outputs",
+      "Guardrails",
+      "LLM Evaluation"
+    ],
     "Programming Languages": [
       "C",
       "C++",
       "Python",
       "SQL",
       "R"
+    ],
+    "Performance Engineering": [
+      "CUDA Optimization",
+      "Performance Profiling",
+      "Benchmarking",
+      "Numerical and Matrix Computations"
     ],
     "Computer Science Fundamentals": [
       "Data Structures and Algorithms",
@@ -82,24 +106,6 @@ export const STATIC_DATA = {
       "CUDA",
       "HPC"
     ],
-    "Generative AI and LLM Engineering": [
-      "LLMs",
-      "RAG",
-      "Agentic AI",
-      "LangChain",
-      "LangGraph",
-      "Prompt Engineering",
-      "Embeddings",
-      "Vector Search",
-      "ChromaDB",
-      "Qdrant",
-      "Sentence Transformers",
-      "Ollama",
-      "Pydantic",
-      "Structured Outputs",
-      "Guardrails",
-      "LLM Evaluation"
-    ],
     "Backend and Software Development": [
       "FastAPI",
       "REST APIs",
@@ -119,12 +125,6 @@ export const STATIC_DATA = {
       "Pandas",
       "Deep Learning",
       "Time-Series Analysis"
-    ],
-    "Performance Engineering": [
-      "CUDA Optimization",
-      "Performance Profiling",
-      "Benchmarking",
-      "Numerical and Matrix Computations"
     ]
   },
   "projects": [
