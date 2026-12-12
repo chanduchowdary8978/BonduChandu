@@ -37,6 +37,20 @@ const skillGlyphs:Record<string,typeof Code2>={
   'OpenMP':Workflow,'POSIX Threads (Pthreads)':GitBranch,'PyInstaller':Box,'Text Embeddings':Layers,'FAISS':Search,
   'Computer Networking':Network,'Windows Subsystem for Linux (WSL)':Terminal
 };
+const skillColors:Record<string,string>={
+  'SQL':'#2878C8','Data Structures and Algorithms':'#2878C8','Object-Oriented Programming':'#3976C5',
+  'Operating Systems':'#3976C5','Computer Architecture':'#D97706','Computer Networks':'#0D9488',
+  'System Design':'#7C3AED','DBMS':'#0D9488','Multithreading':'#2563EB','Distributed Systems':'#0F766E',
+  'Parallel Computing':'#7C3AED','GPU Computing':'#76B900','HPC':'#0D9488','LLMs':'#7C3AED','RAG':'#2563EB',
+  'Agentic AI':'#0D9488','Prompt Engineering':'#D97706','Embeddings':'#DB2777','Vector Search':'#2563EB',
+  'Structured Outputs':'#0D9488','Guardrails':'#16A34A','LLM Evaluation':'#D97706','REST APIs':'#2563EB',
+  'XGBoost':'#16A34A','Deep Learning':'#7C3AED','Time-Series Analysis':'#0891B2','CUDA Optimization':'#76B900',
+  'Performance Profiling':'#2563EB','Benchmarking':'#0D9488','Numerical and Matrix Computations':'#D97706',
+  'Concurrency':'#2563EB','Memory Management':'#D97706','AVX2':'#7C3AED','OpenMP':'#0D9488',
+  'POSIX Threads (Pthreads)':'#2563EB','Text Embeddings':'#DB2777','FAISS':'#2563EB','HTTP':'#0D9488',
+  'JSON':'#D97706','File Systems':'#64748B','Build Systems':'#7C3AED','Software Testing & Debugging':'#16A34A',
+  'Windows Subsystem for Linux (WSL)':'#0D9488'
+};
 const skillInitials:Record<string,string>={
   'C':'C','C++':'C++','Python':'Py','SQL':'SQL','R':'R','CUDA':'CUDA','HPC':'HPC',
   'TensorFlow':'TF','TensorFlow/Keras':'TF','Scikit-learn':'sk','scikit-learn':'sk',
@@ -48,8 +62,10 @@ function SkillMark({name}:{name:string}){
   const [failed,setFailed]=useState(false);
   useEffect(()=>setFailed(false),[name,icon?.url]);
   const Glyph=skillGlyphs[name]??Code2;
-  return <span className={`skill-mark-wrap ${icon?.kind==='brand'?'skill-mark-brand':'skill-mark-concept'}`}>
-    {icon?.url&&!failed?<img className="skill-logo" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:skillGlyphs[name]?<Glyph size={18} strokeWidth={2}/>:<span className="skill-mark-initials">{skillInitials[name]??name.slice(0,2).toUpperCase()}</span>}
+  const tint=skillColors[name]??'#3976C5';
+  return <span className={`skill-mark-wrap ${icon?.kind==='brand'?'skill-mark-brand':'skill-mark-concept'}`}
+    style={!icon?.url||failed?{color:tint,backgroundColor:`${tint}14`,borderColor:`${tint}35`}:undefined}>
+    {icon?.url&&!failed?<img className="skill-logo" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:skillGlyphs[name]?<Glyph size={20} strokeWidth={2.25}/>:<span className="skill-mark-initials" style={{color:tint}}>{skillInitials[name]??name.slice(0,2).toUpperCase()}</span>}
   </span>;
 }
 const suggestions=['Explain my CppML project and its performance results.','What did I work on during my ISRO internship?','How did I use LSTM for atmospheric forecasting?','Explain my Adaptive Plastic Neural Networks research.','What is my experience with CUDA and GPU computing?','Describe my Local SGD distributed training work.','How did I reduce communication rounds in Local SGD?','Explain my distributed fraud detection project.','What metrics did my fraud detection model achieve?','Tell me about my thermal throttling prediction project.','Which programming languages do I use?','What are my systems and architecture skills?','What machine learning frameworks have I used?','What is my experience with generative AI and RAG?','What HPC and performance engineering work have I done?','Which projects demonstrate C++ expertise?','Which projects demonstrate distributed systems knowledge?','What is my current degree and academic background?','What are my CGPAs?','What was my GATE 2026 rank?','Summarize my strongest technical achievements.','What tools and frameworks do I work with?','What kind of engineering problems do I focus on?','How does my research connect to practical engineering?','Give me a concise professional introduction.'];
