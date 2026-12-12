@@ -1,7 +1,7 @@
 ﻿import { STATIC_DATA, FAQ_ANSWERS } from './staticData';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUpRight, BriefcaseBusiness, Code2, Download, GraduationCap, House, Linkedin, Mail, Menu, MessageCircle, Rocket, Sparkles, Sun, Moon, UserRound, X, FileText, PanelLeftOpen, PanelLeftClose, BookOpen, Network, Workflow, FlaskConical, BookOpenCheck } from 'lucide-react';
+import { ArrowUpRight, BriefcaseBusiness, Code2, Download, GraduationCap, House, Linkedin, Mail, Menu, MessageCircle, Rocket, Sparkles, Sun, Moon, UserRound, X, FileText, PanelLeftOpen, PanelLeftClose, BookOpen, Network, Workflow, FlaskConical, BookOpenCheck, Brain, BrainCircuit, Bot, Database, Search, GitBranch, Server, Terminal, Cpu, Monitor, Gauge, ShieldCheck, Braces, Calculator, Table, Layers, Activity, Zap, HardDrive, Globe, FileSearch, Settings, MessageSquare, ChartLine } from 'lucide-react';
 
 type Profile={name:string;headline:string;location:string;summary:string;links:Record<string,string>;achievements:string[]};
 type Education={institution:string;degree:string;field:string;period:string;cgpa:string};
@@ -10,51 +10,46 @@ type Project={slug:string;title:string;category:string;stack:string[];summary:st
 const resume=`${import.meta.env.BASE_URL}Bondu_ChanduResume.pdf`;
 const nav=[['Home',House],['About',UserRound],['Skills',Code2],['Projects',Rocket],['Playground',FlaskConical],['Engineering Notes',BookOpenCheck],['Experience',BriefcaseBusiness],['Education',GraduationCap],['Resume',FileText]] as const;
 
-type SkillIcon={url:string;kind:'brand'|'concept'};
-const mdi=(name:string,color='4b83c4')=>({url:`https://api.iconify.design/mdi/${name}.svg?color=%23${color}`,kind:'concept' as const});
+type SkillIcon={url?:string;kind:'brand'|'concept'};
 const dev=(name:string)=>({url:`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name}`,kind:'brand' as const});
 const simple=(slug:string,color?:string)=>({url:`https://cdn.simpleicons.org/${slug}${color?`/${color}`:''}`,kind:'brand' as const});
 const skillIcons:Record<string,SkillIcon>={
-  'C':dev('c/c-original.svg'),'C++':dev('cplusplus/cplusplus-original.svg'),
-  'Python':dev('python/python-original.svg'),'SQL':mdi('database-search'),
-  'R':dev('r/r-original.svg'),
-  'Data Structures and Algorithms':mdi('graph-outline'),'Object-Oriented Programming':mdi('language-cpp'),
-  'Operating Systems':mdi('monitor-dashboard'),'Computer Architecture':mdi('memory'),
-  'Computer Networks':mdi('lan-connect'),'System Design':mdi('sitemap'),'DBMS':mdi('database-cog'),
-  'Multithreading':mdi('source-branch'),'Distributed Systems':mdi('server-network'),
-  'Parallel Computing':mdi('arrow-split-vertical'),'Linux':dev('linux/linux-original.svg'),
-  'Bash':dev('bash/bash-original.svg'),'GPU Computing':mdi('expansion-card-variant','76B900'),
-  'CUDA':simple('nvidia','76B900'),'HPC':mdi('speedometer'),
-  'LLMs':mdi('brain'),'RAG':mdi('book-search'),'Agentic AI':mdi('robot-outline'),
-  'LangChain':simple('langchain','1C3C3C'),'LangGraph':simple('langgraph','1C3C3C'),
-  'Prompt Engineering':mdi('message-text-edit-outline'),'Embeddings':mdi('vector-polyline'),
-  'Vector Search':mdi('database-search'),'ChromaDB':simple('chroma','5B42F3'),
-  'Qdrant':simple('qdrant','DC244C'),'Sentence Transformers':simple('huggingface','FFD21E'),
-  'Ollama':simple('ollama','222222'),
-  'Pydantic':{url:'https://raw.githubusercontent.com/pydantic/brand/main/pydantic-logo-square-1000px-transparent.svg',kind:'brand'},
-  'Structured Outputs':mdi('code-json'),'Guardrails':mdi('shield-check-outline'),
-  'LLM Evaluation':mdi('chart-box-check-outline'),
-  'FastAPI':dev('fastapi/fastapi-original.svg'),'REST APIs':mdi('api'),
-  'Docker':dev('docker/docker-original.svg'),'MySQL':dev('mysql/mysql-original.svg'),
-  'SQLite':dev('sqlite/sqlite-original.svg'),'Git':dev('git/git-original.svg'),
-  'GitHub':dev('github/github-original.svg'),'CMake':dev('cmake/cmake-original.svg'),
-  'PyTorch':dev('pytorch/pytorch-original.svg'),'TensorFlow/Keras':dev('tensorflow/tensorflow-original.svg'),
-  'Scikit-learn':simple('scikitlearn','F7931E'),'XGBoost':mdi('chart-box-outline'),
-  'NumPy':dev('numpy/numpy-original.svg'),'Pandas':dev('pandas/pandas-original.svg'),
-  'TensorFlow':dev('tensorflow/tensorflow-original.svg'),
-  'scikit-learn':simple('scikitlearn','F7931E'),
-  'PostgreSQL':dev('postgresql/postgresql-original.svg'),
-  'Hugging Face':simple('huggingface','FFD21E'),
-  'Deep Learning':mdi('brain-circuit'),'Time-Series Analysis':mdi('chart-timeline-variant'),
-  'CUDA Optimization':simple('nvidia','76B900'),'Performance Profiling':mdi('chart-box'),
-  'Benchmarking':mdi('speedometer'),'Numerical and Matrix Computations':mdi('matrix')
+  'C':dev('c/c-original.svg'),'C++':dev('cplusplus/cplusplus-original.svg'),'Python':dev('python/python-original.svg'),'R':dev('r/r-original.svg'),
+  'Linux':dev('linux/linux-original.svg'),'Bash':dev('bash/bash-original.svg'),'CUDA':simple('nvidia','76B900'),
+  'LangChain':simple('langchain','1C3C3C'),'LangGraph':simple('langgraph','1C3C3C'),'ChromaDB':simple('chroma','5B42F3'),
+  'Qdrant':simple('qdrant','DC244C'),'Ollama':simple('ollama','222222'),'Pydantic':{url:'https://raw.githubusercontent.com/pydantic/brand/main/pydantic-logo-square-1000px-transparent.svg',kind:'brand'},
+  'FastAPI':dev('fastapi/fastapi-original.svg'),'Docker':dev('docker/docker-original.svg'),'MySQL':dev('mysql/mysql-original.svg'),'SQLite':dev('sqlite/sqlite-original.svg'),
+  'Git':dev('git/git-original.svg'),'GitHub':dev('github/github-original.svg'),'CMake':dev('cmake/cmake-original.svg'),
+  'PyTorch':dev('pytorch/pytorch-original.svg'),'TensorFlow/Keras':dev('tensorflow/tensorflow-original.svg'),'TensorFlow':dev('tensorflow/tensorflow-original.svg'),
+  'Scikit-learn':simple('scikitlearn','F7931E'),'scikit-learn':simple('scikitlearn','F7931E'),'NumPy':dev('numpy/numpy-original.svg'),'Pandas':dev('pandas/pandas-original.svg'),
+  'PostgreSQL':dev('postgresql/postgresql-original.svg'),'Hugging Face':simple('huggingface','FFD21E'),'Sentence Transformers':simple('huggingface','FFD21E')
+};
+const skillGlyphs:Record<string,typeof Code2>={
+  'SQL':Database,'Data Structures and Algorithms':GitBranch,'Object-Oriented Programming':Code2,'Operating Systems':Monitor,
+  'Computer Architecture':Cpu,'Computer Networks':Network,'System Design':Workflow,'DBMS':Database,
+  'Multithreading':GitBranch,'Distributed Systems':Server,'Parallel Computing':Workflow,'GPU Computing':Cpu,'HPC':Gauge,
+  'LLMs':Brain,'RAG':FileSearch,'Agentic AI':Bot,'Prompt Engineering':MessageSquare,'Embeddings':Layers,'Vector Search':Search,
+  'Structured Outputs':Braces,'Guardrails':ShieldCheck,'LLM Evaluation':ChartLine,'REST APIs':Globe,
+  'XGBoost':ChartLine,'Deep Learning':BrainCircuit,'Time-Series Analysis':Activity,'CUDA Optimization':Zap,
+  'Performance Profiling':Gauge,'Benchmarking':Gauge,'Numerical and Matrix Computations':Calculator,
+  'RESTful APIs':Globe,'HTTP':Globe,'JSON':Braces,'File Systems':HardDrive,'Build Systems':Settings,
+  'Software Testing & Debugging':Search,'Concurrency':GitBranch,'Memory Management':HardDrive,'AVX2':Cpu,
+  'OpenMP':Workflow,'POSIX Threads (Pthreads)':GitBranch,'PyInstaller':Box,'Text Embeddings':Layers,'FAISS':Search,
+  'Computer Networking':Network,'Windows Subsystem for Linux (WSL)':Terminal
+};
+const skillInitials:Record<string,string>={
+  'C':'C','C++':'C++','Python':'Py','SQL':'SQL','R':'R','CUDA':'CUDA','HPC':'HPC',
+  'TensorFlow':'TF','TensorFlow/Keras':'TF','Scikit-learn':'sk','scikit-learn':'sk',
+  'PostgreSQL':'Pg','Hugging Face':'HF','LangChain':'LC','LangGraph':'LG','ChromaDB':'Ch','Qdrant':'Q','Ollama':'O',
+  'Pydantic':'P','FastAPI':'API','Docker':'D','MySQL':'My','SQLite':'Sq','Git':'Git','GitHub':'GH','CMake':'CM'
 };
 function SkillMark({name}:{name:string}){
   const icon=skillIcons[name];
   const [failed,setFailed]=useState(false);
-  if(!icon)return <span className="skill-mark-wrap skill-mark-missing" aria-hidden="true"><Code2 size={18}/></span>;
-  return <span className={`skill-mark-wrap ${icon.kind==='brand'?'skill-mark-brand':'skill-mark-concept'}`}>
-    {!failed?<img className="skill-logo" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<span className="skill-mark-fallback" aria-hidden="true"><Code2 size={18}/></span>}
+  useEffect(()=>setFailed(false),[name,icon?.url]);
+  const Glyph=skillGlyphs[name]??Code2;
+  return <span className={`skill-mark-wrap ${icon?.kind==='brand'?'skill-mark-brand':'skill-mark-concept'}`}>
+    {icon?.url&&!failed?<img className="skill-logo" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:skillGlyphs[name]?<Glyph size={18} strokeWidth={2}/>:<span className="skill-mark-initials">{skillInitials[name]??name.slice(0,2).toUpperCase()}</span>}
   </span>;
 }
 const suggestions=['Explain my CppML project and its performance results.','What did I work on during my ISRO internship?','How did I use LSTM for atmospheric forecasting?','Explain my Adaptive Plastic Neural Networks research.','What is my experience with CUDA and GPU computing?','Describe my Local SGD distributed training work.','How did I reduce communication rounds in Local SGD?','Explain my distributed fraud detection project.','What metrics did my fraud detection model achieve?','Tell me about my thermal throttling prediction project.','Which programming languages do I use?','What are my systems and architecture skills?','What machine learning frameworks have I used?','What is my experience with generative AI and RAG?','What HPC and performance engineering work have I done?','Which projects demonstrate C++ expertise?','Which projects demonstrate distributed systems knowledge?','What is my current degree and academic background?','What are my CGPAs?','What was my GATE 2026 rank?','Summarize my strongest technical achievements.','What tools and frameworks do I work with?','What kind of engineering problems do I focus on?','How does my research connect to practical engineering?','Give me a concise professional introduction.'];
