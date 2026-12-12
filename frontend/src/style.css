@@ -1668,17 +1668,17 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
 @media(max-width:520px){.sim-metrics{grid-template-columns:1fr}.sim-metrics>div{display:grid;grid-template-columns:1fr auto;align-items:center}.sim-metrics b{grid-column:1;grid-row:2}.sim-metrics span{grid-column:2;grid-row:2;text-align:right}.sim-panel{padding:15px}.sim-bar-row{grid-template-columns:38px minmax(0,1fr) auto;gap:6px}.sim-bar-row>b{min-width:54px;font-size:9px}}
 
 
-/* Skills categories are paired by similar row counts to avoid uneven whitespace.
-   On desktop, regular cards use three skill columns: 5/4, 7/8 and 8/8 items
-   therefore occupy matching two/three-row bands. */
+/* Pair category cards using two skill columns so their row counts stay balanced:
+   Programming (3) with Performance (2), CS Fundamentals (4) with Systems (4),
+   Backend (4) with Machine Learning (4). */
 .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;grid-auto-flow:row}
 .skill-card-featured{grid-column:1/-1}
-.skill-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+.skill-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
 .skill-card-featured .skill-logo-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .skill-logo-item{min-width:0;min-height:64px}
 .skill-mark-wrap{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:8px;background:var(--surface-raised);border:1px solid var(--line)}
 .skill-mark-concept{color:var(--accent-strong)}
 .skill-mark-fallback{display:grid;place-items:center;color:var(--accent-strong)}
 .skill-mark-wrap .skill-logo{width:22px;height:22px;flex:0 0 22px}
-@media(max-width:1100px){.skill-card-featured .skill-logo-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}.skill-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.skill-card-featured .skill-logo-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}}
 @media(max-width:720px){.skill-grid{grid-template-columns:1fr}.skill-card-featured{grid-column:auto}.skill-card-featured .skill-logo-grid,.skill-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
