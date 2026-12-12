@@ -1,7 +1,7 @@
 ﻿import { STATIC_DATA, FAQ_ANSWERS } from './staticData';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUpRight, BriefcaseBusiness, Code2, Download, GraduationCap, House, Linkedin, Mail, Menu, MessageCircle, Rocket, Sparkles, Sun, Moon, UserRound, X, FileText, PanelLeftOpen, PanelLeftClose, BookOpen, Network, Workflow, FlaskConical, BookOpenCheck, Brain, BrainCircuit, Bot, Database, Search, GitBranch, Server, Terminal, Cpu, Monitor, Gauge, ShieldCheck, Braces, Calculator, Table, Layers, Activity, Zap, HardDrive, Globe, FileSearch, Settings, MessageSquare, ChartLine } from 'lucide-react';
+import { ArrowUpRight, BriefcaseBusiness, Code2, Download, GraduationCap, House, Linkedin, Mail, Menu, MessageCircle, Rocket, Sparkles, Sun, Moon, UserRound, X, FileText, PanelLeftOpen, PanelLeftClose, BookOpen, Network, Workflow, FlaskConical, BookOpenCheck, Brain, BrainCircuit, Bot, Database, Search, GitBranch, Server, Terminal, Cpu, Monitor, Gauge, ShieldCheck, Braces, Calculator, Table, Layers, Activity, Zap, HardDrive, Globe, FileSearch, Settings, MessageSquare, ChartLine, Box } from 'lucide-react';
 
 type Profile={name:string;headline:string;location:string;summary:string;links:Record<string,string>;achievements:string[]};
 type Education={institution:string;degree:string;field:string;period:string;cgpa:string};
