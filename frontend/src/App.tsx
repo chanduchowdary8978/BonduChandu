@@ -22,7 +22,8 @@ const skillIcons:Record<string,SkillIcon>={
   'Git':dev('git/git-original.svg'),'GitHub':dev('github/github-original.svg'),'CMake':dev('cmake/cmake-original.svg'),
   'PyTorch':dev('pytorch/pytorch-original.svg'),'TensorFlow/Keras':dev('tensorflow/tensorflow-original.svg'),'TensorFlow':dev('tensorflow/tensorflow-original.svg'),
   'Scikit-learn':simple('scikitlearn','F7931E'),'scikit-learn':simple('scikitlearn','F7931E'),'NumPy':dev('numpy/numpy-original.svg'),'Pandas':dev('pandas/pandas-original.svg'),
-  'PostgreSQL':dev('postgresql/postgresql-original.svg'),'Hugging Face':simple('huggingface','FFD21E'),'Sentence Transformers':simple('huggingface','FFD21E')
+  'PostgreSQL':dev('postgresql/postgresql-original.svg'),'Hugging Face':simple('huggingface','FFD21E'),
+  'XGBoost':dev('xgboost/xgboost-original.svg')
 };
 const skillGlyphs:Record<string,typeof Code2>={
   'SQL':Database,'Data Structures and Algorithms':GitBranch,'Object-Oriented Programming':Code2,'Operating Systems':Monitor,
