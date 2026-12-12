@@ -18,7 +18,7 @@ export const STATIC_DATA = {
         "period": "",
         "cgpa": "7.66/10"
       }
-    }],
+    ],
     "experience": [
       {
         "role": "Machine Learning Intern",
