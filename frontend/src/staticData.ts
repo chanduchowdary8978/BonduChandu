@@ -17,15 +17,8 @@ export const STATIC_DATA = {
         "field": "Computer Science and Engineering",
         "period": "",
         "cgpa": "7.66/10"
-      },
-      {
-        "institution": "Sri Chaitanya Junior College",
-        "degree": "Class XII",
-        "field": "",
-        "period": "",
-        "cgpa": "9.71/10"
       }
-    ],
+    }],
     "experience": [
       {
         "role": "Machine Learning Intern",
