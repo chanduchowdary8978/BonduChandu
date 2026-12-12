@@ -29,7 +29,7 @@ const skillGlyphs:Record<string,typeof Code2>={
   'SQL':Database,'Data Structures and Algorithms':GitBranch,'Object-Oriented Programming':Code2,'Operating Systems':Monitor,
   'Computer Architecture':Cpu,'Computer Networks':Network,'System Design':Workflow,'DBMS':Database,
   'Multithreading':GitBranch,'Distributed Systems':Server,'Parallel Computing':Workflow,'GPU Computing':Cpu,'HPC':Gauge,
-  'LLMs':Brain,'RAG':FileSearch,'Agentic AI':Bot,'Prompt Engineering':MessageSquare,'Embeddings':Layers,'Vector Search':Search,
+  'LLMs':Brain,'RAG':FileSearch,'Agentic AI':Bot,'Prompt Engineering':MessageSquare,'Embeddings':Layers,'Sentence Transformers':Layers,'Vector Search':Search,
   'Structured Outputs':Braces,'Guardrails':ShieldCheck,'LLM Evaluation':ChartLine,'REST APIs':Globe,
   'XGBoost':ChartLine,'Deep Learning':BrainCircuit,'Time-Series Analysis':Activity,'CUDA Optimization':Zap,
   'Performance Profiling':Gauge,'Benchmarking':Gauge,'Numerical and Matrix Computations':Calculator,
