@@ -1,13 +1,13 @@
 export const STATIC_DATA = {
   "profile": {
     "name": "Bondu Chandu",
-    "headline": "M.Tech Mathematics & Computing | AI/ML, Systems & Performance Engineering",
+    "headline": "M.Tech | AI/ML, Systems & Performance Engineering",
     "location": "NIT Jalandhar, Punjab, India",
     "education": [
       {
         "institution": "Dr. B. R. Ambedkar National Institute of Technology, Jalandhar",
         "degree": "M.Tech",
-        "field": "Mathematics and Computing",
+        "field": "",
         "period": "2025–2027",
         "cgpa": "7.82/10"
       },
