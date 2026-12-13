@@ -1877,3 +1877,33 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
 :root[data-theme="light"] .content-form input:focus,:root[data-theme="light"] .content-form textarea:focus,:root[data-theme="light"] .content-form select:focus,:root[data-theme="light"] .login-card input:focus{border-color:#087f78}
 :root[data-theme="light"] .content-form label,:root[data-theme="light"] .login-card label{color:#526d69}
 @media(prefers-reduced-motion:reduce){:root .orbit,:root .orbit-two{animation:none}}
+
+
+/* Pixel-center every skill icon and its framed container against the text row. */
+.main .skill-logo-item{
+  align-items:center !important;
+}
+.main .skill-logo-item > .skill-mark-wrap{
+  align-self:center !important;
+  justify-self:center !important;
+  margin:0 !important;
+  transform:none !important;
+  box-sizing:border-box !important;
+  display:grid !important;
+  place-items:center !important;
+  align-content:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+  line-height:0 !important;
+}
+.main .skill-logo-item > .skill-mark-wrap > .skill-logo,
+.main .skill-logo-item > .skill-mark-wrap > svg{
+  display:block !important;
+  align-self:center !important;
+  justify-self:center !important;
+  margin:0 !important;
+  position:static !important;
+  transform:none !important;
+  object-fit:contain !important;
+  object-position:center !important;
+}
