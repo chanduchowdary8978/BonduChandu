@@ -82,7 +82,7 @@ export const STATIC_DATA = {
       "slug": "cppml",
       "repository": "https://github.com/chanduchowdary8978/CppML",
       "title": "CppML — A C++20 Numerical Computing Library",
-      "category": "High-Performance Computing",
+      "category": "GPU Computing & Numerical Software",
       "stack": [
         "C++20",
         "CUDA",
@@ -144,7 +144,7 @@ export const STATIC_DATA = {
     {
       "slug": "apnn",
       "title": "Adaptive Plastic Neural Networks — Large-Scale Experimental Study",
-      "category": "Research & HPC",
+      "category": "Large-Scale Neural Network Research",
       "stack": [
         "Python",
         "PyTorch",
@@ -197,7 +197,7 @@ export const STATIC_DATA = {
     {
       "slug": "local-sgd",
       "title": "Communication-Efficient Training with Local SGD",
-      "category": "Distributed Machine Learning",
+      "category": "Distributed Model Training",
       "stack": [
         "Python",
         "PyTorch",
@@ -252,7 +252,7 @@ export const STATIC_DATA = {
       "slug": "distributed-fraud-detection",
       "repository": "https://github.com/chanduchowdary8978/Distributed-Fraud-Detection-using-LocalSGD-PyTorch",
       "title": "Distributed Fraud Detection with LocalSGD",
-      "category": "Distributed Systems & ML",
+      "category": "Distributed ML Systems & Fraud Detection",
       "stack": [
         "Python",
         "PyTorch",
@@ -318,7 +318,7 @@ export const STATIC_DATA = {
       "slug": "thermal-throttling",
       "repository": "https://github.com/chanduchowdary8978/Performance-Aware-Thermal-Throttling-Prediction-using-System-Telemetry",
       "title": "Performance-Aware Thermal Throttling Prediction",
-      "category": "ML for Systems",
+      "category": "System Telemetry & Predictive ML",
       "stack": [
         "Python",
         "XGBoost",
