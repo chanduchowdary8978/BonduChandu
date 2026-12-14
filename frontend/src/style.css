@@ -2730,3 +2730,47 @@ footer p,footer small{color:var(--muted)!important}.footer-links a{color:var(--t
 :root[data-theme="dark"] .main .home-hiring-actions button:hover{
  border-color:#a9bcff!important;background:#3a4555!important
 }
+
+
+/* Compact, user-resizable desktop sidebar. */
+@media (min-width:721px){
+  .shell:not(.sidebar-collapsed) .sidebar{
+    width:var(--sidebar-width,224px)!important;
+    min-width:190px!important;
+    max-width:300px!important;
+    transition:width .12s ease-out!important;
+  }
+  .shell:not(.sidebar-collapsed) .main{
+    margin-left:var(--sidebar-width,224px)!important;
+    transition:margin-left .12s ease-out!important;
+  }
+  .sidebar-resize-handle{
+    position:absolute!important;
+    top:0!important;right:-4px!important;bottom:0!important;
+    width:9px!important;
+    z-index:30!important;
+    cursor:col-resize!important;
+    touch-action:none!important;
+    background:transparent!important;
+    border:0!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  .sidebar-resize-handle::after{
+    content:"";
+    position:absolute;
+    top:0;bottom:0;left:4px;width:1px;
+    background:transparent;
+    transition:background .16s ease,width .16s ease;
+  }
+  .sidebar-resize-handle:hover::after,
+  .sidebar-resize-handle:active::after{
+    left:3px;width:3px;
+    background:var(--accent);
+    box-shadow:0 0 10px color-mix(in srgb,var(--accent) 35%,transparent);
+  }
+  .shell.sidebar-collapsed .sidebar-resize-handle{display:none!important}
+}
+@media(max-width:720px){
+  .sidebar-resize-handle{display:none!important}
+}
