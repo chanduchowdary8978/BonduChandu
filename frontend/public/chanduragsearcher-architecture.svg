@@ -1,64 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc">
-<title id="title">ChanduRAGSearcher system architecture</title><desc id="desc">Architecture showing document upload and ingestion through S3, parsing, chunking, OpenAI embeddings and Qdrant, plus LangGraph retrieval and response generation with NVIDIA Nemotron and OpenAI fallback.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" role="img" aria-labelledby="title desc">
+<title id="title">ChanduRAGSearcher — implementation-aligned system architecture</title>
+<desc id="desc">One canonical architecture. The browser requests an upload URL from FastAPI, uploads directly to Amazon S3, and calls the completion endpoint. FastAPI schedules ingestion using in-process BackgroundTasks, not a separate durable queue. The ingestion task extracts PDF, DOCX, TXT or Markdown, chunks text, calls OpenAI embeddings and upserts Qdrant. PostgreSQL stores document metadata, progress, audit, feedback, approvals and conversation history. Chat requests enter a LangGraph workflow, retrieve Qdrant passages using tenant and owner-or-group filters, generate with NVIDIA Nemotron and fall back to OpenAI GPT-4o mini, then validate evidence and output. Optional GlassFlow RIUS tracing is cross-cutting.</desc>
 <defs>
- <linearGradient id="head" x2="1" y2="1"><stop stop-color="#102b50"/><stop offset="1" stop-color="#174c78"/></linearGradient>
- <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#eef5f8"/></linearGradient>
- <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2877bb"/></marker>
- <marker id="arrg" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b887b"/></marker>
+ <linearGradient id="hdr" x2="1" y2="1"><stop stop-color="#142d4d"/><stop offset="1" stop-color="#245c88"/></linearGradient>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3676ad"/></marker>
+ <marker id="green" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#138574"/></marker>
  <style>
- .h{font:700 27px Arial,sans-serif;fill:#14283d}.sub{font:16px Arial,sans-serif;fill:#526779}.num{font:700 25px Arial,sans-serif;fill:white}.title{font:700 23px Arial,sans-serif;fill:#183047}.body{font:17px Arial,sans-serif;fill:#24394c}.small{font:15px Arial,sans-serif;fill:#526779}.tiny{font:13px Arial,sans-serif;fill:#526779}.panel{stroke-width:2;rx:18}.node{stroke-width:1.6;rx:14}.arrow{stroke:#2877bb;stroke-width:4;fill:none;marker-end:url(#arr)}.flow{stroke:#0b887b;stroke-width:3.5;fill:none;marker-end:url(#arrg)}
+ .head{font:700 36px Arial;fill:#fff}.sub{font:18px Arial;fill:#dceafa}.section{font:700 21px Arial;fill:#fff}.title{font:700 21px Arial;fill:#17324c}.body{font:17px Arial;fill:#243d54}.small{font:15px Arial;fill:#526a80}.tiny{font:13px Arial;fill:#526a80}.box{stroke-width:2;rx:16}.arrow{stroke:#3676ad;stroke-width:4;fill:none;marker-end:url(#arr)}.flow{stroke:#138574;stroke-width:4;fill:none;marker-end:url(#green)}.dash{stroke:#9a6b28;stroke-width:3;fill:none;stroke-dasharray:9 7;marker-end:url(#arr)}.tag{font:700 13px Arial;letter-spacing:1px;fill:#526a80}
  </style>
 </defs>
-<rect width="1600" height="1080" fill="url(#bg)"/>
-<rect x="120" y="24" width="1360" height="90" rx="22" fill="url(#head)"/>
-<text x="800" y="65" text-anchor="middle" style="font:700 39px Arial;fill:white">ChanduRAGSearcher — System Architecture</text>
-<text x="800" y="93" text-anchor="middle" style="font:17px Arial;fill:#dceafa">Document ingestion  •  Retrieval-augmented generation  •  Agent workflow</text>
-<!-- top entry -->
-<rect class="panel" x="32" y="142" width="465" height="205" fill="#e9f4ff" stroke="#4b9bd5"/>
-<circle cx="70" cy="180" r="25" fill="#1769aa"/><text class="num" x="70" y="189" text-anchor="middle">1</text>
-<text class="title" x="110" y="188">User / Browser UI</text>
-<rect x="60" y="214" width="116" height="90" rx="10" fill="#fff" stroke="#8bb9db" stroke-width="2"/>
-<rect x="70" y="224" width="96" height="64" rx="5" fill="#dcecff"/>
-<path d="M80 240h70M80 253h58M80 266h65" stroke="#4384bd" stroke-width="5" stroke-linecap="round"/>
-<text class="body" x="198" y="238">FastAPI-served web interface</text><text class="small" x="198" y="266">Upload PDF / DOCX / TXT</text><text class="small" x="198" y="291">Ask questions about documents</text><text class="small" x="198" y="316">View documents and approvals</text>
-<rect class="panel" x="566" y="142" width="468" height="205" fill="#e8f8f3" stroke="#2caa8b"/>
-<circle cx="605" cy="180" r="25" fill="#159675"/><text class="num" x="605" y="189" text-anchor="middle">2</text>
-<text class="title" x="646" y="188">FastAPI REST API</text><text x="600" y="238" style="font:700 34px Arial;fill:#11866e">FastAPI</text>
-<text class="body" x="600" y="275">POST  /api/documents/uploads</text><text class="body" x="600" y="302">POST  /api/documents/complete</text><text class="body" x="600" y="329">POST  /api/chat  •  GET /api/documents</text>
-<rect class="panel" x="1102" y="142" width="466" height="205" fill="#edf3ff" stroke="#638bd0"/>
-<circle cx="1140" cy="180" r="25" fill="#356db9"/><text class="num" x="1140" y="189" text-anchor="middle">3</text><text class="title" x="1180" y="188">Application operations</text>
-<g><rect x="1128" y="216" width="125" height="92" rx="13" fill="#fff" stroke="#b9cce8"/><text x="1190" y="252" text-anchor="middle" style="font:700 18px Arial;fill:#2768ae">UPLOAD</text><text class="small" x="1190" y="280" text-anchor="middle">Documents</text></g>
-<g><rect x="1265" y="216" width="125" height="92" rx="13" fill="#fff" stroke="#b9cce8"/><text x="1327" y="252" text-anchor="middle" style="font:700 18px Arial;fill:#2768ae">CHAT</text><text class="small" x="1327" y="280" text-anchor="middle">Ask / retrieve</text></g>
-<g><rect x="1402" y="216" width="140" height="92" rx="13" fill="#fff" stroke="#b9cce8"/><text x="1472" y="252" text-anchor="middle" style="font:700 18px Arial;fill:#2768ae">APPROVALS</text><text class="small" x="1472" y="280" text-anchor="middle">HITL</text></g>
-<path class="arrow" d="M497 244H558"/><path class="arrow" d="M1034 244H1094"/>
-<!-- ingestion path -->
-<rect x="32" y="375" width="1536" height="338" rx="22" fill="#f1fbf8" stroke="#1b9d87" stroke-width="2"/>
-<rect x="54" y="392" width="390" height="43" rx="12" fill="#087d70"/><text x="249" y="421" text-anchor="middle" style="font:700 22px Arial;fill:white">DOCUMENT INGESTION PATH</text>
-<text class="sub" x="468" y="420">Original file → extract → chunks → vectors</text>
-<!-- nodes 4-8 -->
-<g>
-<rect class="node" x="54" y="456" width="260" height="220" fill="#fff5e9" stroke="#e5a34e"/><circle cx="88" cy="491" r="23" fill="#d87922"/><text class="num" x="88" y="500" text-anchor="middle">4</text><text class="title" x="124" y="499">AWS S3</text><text class="body" x="76" y="540">Original document storage</text><text class="small" x="76" y="574">• Presigned browser upload</text><text class="small" x="76" y="602">• PDF / DOCX / TXT</text><text class="small" x="76" y="630">• Private object storage</text>
-<rect class="node" x="340" y="456" width="300" height="220" fill="#eaf8ff" stroke="#55a6cf"/><circle cx="374" cy="491" r="23" fill="#1689ad"/><text class="num" x="374" y="500" text-anchor="middle">5</text><text class="title" x="410" y="499">Ingestion worker</text><text class="small" x="362" y="540">• Fetch object from S3</text><text class="small" x="362" y="568">• Extract text / page metadata</text><text class="small" x="362" y="596">• Split into chunks</text><text class="small" x="362" y="624">• Embed and upsert vectors</text><text class="small" x="362" y="652">• Update document status</text>
-<rect class="node" x="666" y="456" width="260" height="220" fill="#f2efff" stroke="#9884d5"/><circle cx="700" cy="491" r="23" fill="#7255b8"/><text class="num" x="700" y="500" text-anchor="middle">6</text><text class="title" x="736" y="499">Parse &amp; chunk</text><text class="body" x="690" y="548">PDF / DOCX / TXT</text><text class="small" x="690" y="583">Chunk size: 1,200 chars</text><text class="small" x="690" y="611">Overlap: 180 chars</text><text class="small" x="690" y="645">Page-aware text metadata</text>
-<rect class="node" x="952" y="456" width="285" height="220" fill="#edfaef" stroke="#66b77b"/><circle cx="986" cy="491" r="23" fill="#238a4d"/><text class="num" x="986" y="500" text-anchor="middle">7</text><text class="title" x="1022" y="499">OpenAI embeddings</text><text class="body" x="976" y="548">text-embedding-3-small</text><text class="small" x="976" y="583">1536-dimensional vectors</text><text class="small" x="976" y="611">One vector per chunk</text><text class="small" x="976" y="645">Used for semantic retrieval</text>
-<rect class="node" x="1263" y="456" width="280" height="220" fill="#fff0f3" stroke="#d77d98"/><circle cx="1297" cy="491" r="23" fill="#b63e68"/><text class="num" x="1297" y="500" text-anchor="middle">8</text><text class="title" x="1333" y="499">Qdrant Cloud</text><text class="body" x="1285" y="548">Collection: chanduragsearcher</text><text class="small" x="1285" y="583">• Store chunk vectors</text><text class="small" x="1285" y="611">• Tenant / ACL filtering</text><text class="small" x="1285" y="645">• Similarity search</text>
-</g>
-<path class="flow" d="M314 565H332"/><path class="flow" d="M640 565H658"/><path class="flow" d="M926 565H944"/><path class="flow" d="M1237 565H1255"/>
-<!-- chat flow -->
-<rect x="32" y="741" width="1536" height="235" rx="22" fill="#f2f6ff" stroke="#5284c7" stroke-width="2"/>
-<rect x="54" y="758" width="350" height="43" rx="12" fill="#245c9e"/><text x="229" y="787" text-anchor="middle" style="font:700 22px Arial;fill:white">CHAT / AGENT PATH</text><text class="sub" x="430" y="787">Question → guard → retrieve → generate → validate → answer</text>
-<g>
-<rect class="node" x="54" y="822" width="220" height="126" fill="#e6f3ff" stroke="#70a9d4"/><circle cx="85" cy="854" r="21" fill="#2877bb"/><text class="num" x="85" y="862" text-anchor="middle">9</text><text class="title" x="118" y="861">User query</text><text class="small" x="76" y="897">Question + conversation</text><text class="small" x="76" y="923">history</text>
-<rect class="node" x="298" y="822" width="265" height="126" fill="#f1edff" stroke="#9680d5"/><circle cx="329" cy="854" r="21" fill="#7255b8"/><text class="num" x="329" y="862" text-anchor="middle">10</text><text class="title" x="364" y="861">LangGraph workflow</text><text class="small" x="320" y="897">Input guard → retrieval → route</text><text class="small" x="320" y="923">→ answer generation → validation</text>
-<rect class="node" x="587" y="822" width="230" height="126" fill="#e9f7ff" stroke="#6ba8d0"/><circle cx="618" cy="854" r="21" fill="#2877bb"/><text class="num" x="618" y="862" text-anchor="middle">11</text><text class="title" x="653" y="861">Qdrant retrieval</text><text class="small" x="609" y="897">Query embedding + ACL filter</text><text class="small" x="609" y="923">Relevant passages + sources</text>
-<rect class="node" x="841" y="822" width="250" height="126" fill="#edfaef" stroke="#66b77b"/><circle cx="872" cy="854" r="21" fill="#238a4d"/><text class="num" x="872" y="862" text-anchor="middle">12</text><text class="title" x="907" y="861">LLM routing</text><text class="small" x="863" y="897">Nemotron 3.5 Lightning</text><text class="small" x="863" y="923">Primary → GPT-4o mini fallback</text>
-<rect class="node" x="1115" y="822" width="205" height="126" fill="#fff4e7" stroke="#e6a14d"/><circle cx="1146" cy="854" r="21" fill="#d87922"/><text class="num" x="1146" y="862" text-anchor="middle">13</text><text class="title" x="1181" y="861">Guardrails</text><text class="small" x="1137" y="897">Input &amp; output checks</text><text class="small" x="1137" y="923">Safe response validation</text>
-<rect class="node" x="1344" y="822" width="199" height="126" fill="#e8f7f2" stroke="#55a78c"/><circle cx="1375" cy="854" r="21" fill="#159675"/><text class="num" x="1375" y="862" text-anchor="middle">14</text><text class="title" x="1410" y="861">Answer</text><text class="small" x="1366" y="897">Grounded response</text><text class="small" x="1366" y="923">with source references</text>
-</g>
-<path class="arrow" d="M274 884H290"/><path class="arrow" d="M563 884H579"/><path class="arrow" d="M817 884H833"/><path class="arrow" d="M1091 884H1107"/><path class="arrow" d="M1320 884H1336"/>
-<!-- crosscut bottom -->
-<rect x="32" y="997" width="1536" height="65" rx="16" fill="#e8f0fa" stroke="#7598c1" stroke-width="1.5"/>
-<text class="title" x="56" y="1037">Cross-cutting services:</text>
-<text class="body" x="330" y="1037">PostgreSQL metadata / chat / approvals / feedback / audit</text>
-<text class="body" x="890" y="1037">HITL approval flow</text><text class="body" x="1165" y="1037">GlassFlow RIUS traces &amp; metrics</text>
+<rect width="1600" height="1180" fill="#f4f7fb"/>
+<rect x="45" y="28" width="1510" height="94" rx="22" fill="url(#hdr)"/>
+<text class="head" x="800" y="70" text-anchor="middle">ChanduRAGSearcher — System Architecture</text>
+<text class="sub" x="800" y="99" text-anchor="middle">Implementation-aligned view · ingestion lifecycle · retrieval and answer generation</text>
+
+<!-- Request and upload path -->
+<rect x="45" y="150" width="1510" height="290" rx="22" fill="#eaf3fc" stroke="#79a8d1" stroke-width="2"/>
+<rect x="65" y="168" width="330" height="38" rx="10" fill="#28669c"/><text class="section" x="230" y="194" text-anchor="middle">1 · DOCUMENT UPLOAD & INGESTION</text>
+<rect class="box" x="75" y="230" width="260" height="160" fill="#fff" stroke="#6a9ec8"/>
+<text class="title" x="205" y="268" text-anchor="middle">Browser UI</text><text class="body" x="95" y="306">1. Request upload URL</text><text class="body" x="95" y="337">2. PUT file directly to S3</text><text class="body" x="95" y="368">3. Complete upload</text>
+<rect class="box" x="405" y="230" width="300" height="160" fill="#e8f8f2" stroke="#39a88e"/>
+<text class="title" x="555" y="268" text-anchor="middle">FastAPI application</text><text class="body" x="430" y="306">POST /api/documents/uploads</text><text class="body" x="430" y="337">POST /api/documents/complete</text><text class="small" x="430" y="368">Creates metadata · signs S3 PUT</text>
+<rect class="box" x="775" y="230" width="300" height="160" fill="#fff4e6" stroke="#d59b52"/>
+<text class="title" x="925" y="268" text-anchor="middle">Amazon S3</text><text class="body" x="800" y="306">Original document object</text><text class="small" x="800" y="337">Private bucket · presigned URL</text><text class="small" x="800" y="368">PDF · DOCX · TXT · Markdown</text>
+<rect class="box" x="1145" y="230" width="370" height="160" fill="#fff9e9" stroke="#c49b43"/>
+<text class="title" x="1330" y="268" text-anchor="middle">In-process ingestion task</text><text class="body" x="1170" y="306">FastAPI BackgroundTasks</text><text class="small" x="1170" y="337">Runs process_s3_key in API process</text><text class="small" x="1170" y="368">Not a separate queue / durable worker</text>
+<path class="arrow" d="M335 310H397"/><path class="arrow" d="M705 310H767"/><path class="arrow" d="M1075 310H1137"/>
+<path class="dash" d="M555 390V418H1330V398"/>
+<text class="tiny" x="800" y="428" text-anchor="middle">Completion endpoint schedules the in-process task after verifying document ownership</text>
+
+<!-- Processing -->
+<rect x="45" y="465" width="1510" height="220" rx="22" fill="#eef9f6" stroke="#58a994" stroke-width="2"/>
+<rect x="65" y="483" width="340" height="38" rx="10" fill="#187e70"/><text class="section" x="235" y="509" text-anchor="middle">2 · TEXT PROCESSING & INDEXING</text>
+<rect class="box" x="75" y="545" width="270" height="105" fill="#fff" stroke="#8cb8d1"/>
+<text class="title" x="210" y="580" text-anchor="middle">Extract & validate</text><text class="small" x="95" y="610">pypdf · python-docx · UTF-8</text><text class="small" x="95" y="635">PDF / DOCX / TXT / MD</text>
+<rect class="box" x="405" y="545" width="260" height="105" fill="#f4efff" stroke="#9c89d4"/>
+<text class="title" x="535" y="580" text-anchor="middle">Chunk text</text><text class="small" x="425" y="610">1,200 characters</text><text class="small" x="425" y="635">180-character overlap</text>
+<rect class="box" x="725" y="545" width="300" height="105" fill="#eff8ec" stroke="#8bb77d"/>
+<text class="title" x="875" y="580" text-anchor="middle">OpenAI embeddings</text><text class="small" x="745" y="610">text-embedding-3-small</text><text class="small" x="745" y="635">1,536 dimensions</text>
+<rect class="box" x="1085" y="545" width="250" height="105" fill="#fff0f3" stroke="#d18ba0"/>
+<text class="title" x="1210" y="580" text-anchor="middle">Qdrant Cloud</text><text class="small" x="1105" y="610">Vector points + metadata</text><text class="small" x="1105" y="635">Tenant / owner / group ACL</text>
+<rect class="box" x="1395" y="545" width="120" height="105" fill="#f0f3f8" stroke="#9aa9ba"/>
+<text class="title" x="1455" y="580" text-anchor="middle" style="font-size:16px">Status</text><text class="small" x="1455" y="610" text-anchor="middle">Postgres</text><text class="tiny" x="1455" y="635" text-anchor="middle">ready / failed</text>
+<path class="flow" d="M1330 390V530H210V537"/><path class="flow" d="M345 598H397"/><path class="flow" d="M665 598H717"/><path class="flow" d="M1025 598H1077"/><path class="flow" d="M1335 598H1387"/>
+
+<!-- Query path -->
+<rect x="45" y="710" width="1510" height="300" rx="22" fill="#eef2fc" stroke="#7893c3" stroke-width="2"/>
+<rect x="65" y="728" width="310" height="38" rx="10" fill="#365d99"/><text class="section" x="220" y="754" text-anchor="middle">3 · QUERY & ANSWER PATH</text>
+<rect class="box" x="75" y="795" width="250" height="155" fill="#fff" stroke="#80a8d1"/>
+<text class="title" x="200" y="835" text-anchor="middle">Chat request</text><text class="body" x="95" y="875">POST /api/chat</text><text class="small" x="95" y="906">Principal + question</text><text class="small" x="95" y="930">Conversation context</text>
+<rect class="box" x="390" y="795" width="280" height="155" fill="#f4efff" stroke="#9c89d4"/>
+<text class="title" x="530" y="835" text-anchor="middle">LangGraph workflow</text><text class="body" x="410" y="875">Input / principal checks</text><text class="small" x="410" y="906">Retrieve → generate</text><text class="small" x="410" y="930">Evidence & output checks</text>
+<rect class="box" x="735" y="795" width="270" height="155" fill="#fff0f3" stroke="#d18ba0"/>
+<text class="title" x="870" y="835" text-anchor="middle">Qdrant retrieval</text><text class="body" x="755" y="875">Query embedding</text><text class="small" x="755" y="906">Tenant + (owner OR group)</text><text class="small" x="755" y="930">Relevance-filtered passages</text>
+<rect class="box" x="1070" y="795" width="240" height="155" fill="#eff8ec" stroke="#8bb77d"/>
+<text class="title" x="1190" y="835" text-anchor="middle">LLM routing</text><text class="body" x="1090" y="875">NVIDIA Nemotron</text><text class="small" x="1090" y="906">Primary generation</text><text class="small" x="1090" y="930">OpenAI GPT-4o mini fallback</text>
+<rect class="box" x="1370" y="795" width="145" height="155" fill="#e8f8f2" stroke="#39a88e"/>
+<text class="title" x="1442" y="835" text-anchor="middle" style="font-size:18px">Response</text><text class="small" x="1390" y="875">Guarded</text><text class="small" x="1390" y="906">Evidence</text><text class="small" x="1390" y="930">Sources</text>
+<path class="arrow" d="M325 870H382"/><path class="arrow" d="M670 870H727"/><path class="arrow" d="M1005 870H1062"/><path class="arrow" d="M1310 870H1362"/>
+<path class="dash" d="M870 795V775H1190V787"/>
+
+<!-- Shared data / controls -->
+<rect x="45" y="1035" width="1510" height="112" rx="18" fill="#fff" stroke="#aab6c6" stroke-width="2"/>
+<text class="tag" x="75" y="1068">CROSS-CUTTING STATE & OPERATIONS</text>
+<text class="body" x="75" y="1103">PostgreSQL: document metadata · processing progress · audit events · feedback · approvals · conversation history</text>
+<text class="body" x="75" y="1130">Optional GlassFlow RIUS tracing · approval records require human review and do not execute actions</text>
 </svg>
