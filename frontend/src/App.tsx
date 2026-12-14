@@ -107,7 +107,7 @@ function SkillMark({name}:{name:string}){
   const Glyph=skillGlyphs[name]??Sparkles;
   const tint=skillColors[name]??'#3976C5';
   return <span className={`skill-mark-wrap ${icon?.kind==='brand'?'skill-mark-brand':'skill-mark-concept'}`}
-    style={{color:tint,backgroundColor:`${tint}14`,borderColor:`${tint}35`}}>
+    style={{'--skill-icon-tint':tint} as React.CSSProperties}>
     {icon?.url&&!failed?<img className="skill-logo" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<Glyph size={20} strokeWidth={2.25}/>
   </span>;
 }
