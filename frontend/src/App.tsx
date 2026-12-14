@@ -23,7 +23,13 @@ const skillIcons:Record<string,SkillIcon>={
   'PyTorch':dev('pytorch/pytorch-original.svg'),'TensorFlow/Keras':dev('tensorflow/tensorflow-original.svg'),'TensorFlow':dev('tensorflow/tensorflow-original.svg'),
   'Scikit-learn':simple('scikitlearn','F7931E'),'scikit-learn':simple('scikitlearn','F7931E'),'NumPy':dev('numpy/numpy-original.svg'),'Pandas':dev('pandas/pandas-original.svg'),
   'PostgreSQL':dev('postgresql/postgresql-original.svg'),'Hugging Face':simple('huggingface','FFD21E'),
-  'XGBoost':dev('xgboost/xgboost-original.svg')
+  'XGBoost':dev('xgboost/xgboost-original.svg'),
+  'PostgreSQL':dev('postgresql/postgresql-original.svg'),'Kotlin':dev('kotlin/kotlin-original.svg'),
+  'Android':dev('android/android-original.svg'),'VS Code':dev('vscode/vscode-original.svg'),
+  'AWS S3':simple('amazons3','569A31'),'Qdrant Cloud':simple('qdrant','DC244C'),
+  'OpenAI API':simple('openai','412991'),'NVIDIA API':simple('nvidia','76B900'),
+  'pytest':simple('pytest','0A9EDC'),'GitHub Actions':simple('githubactions','2088FF'),
+  'PowerShell':simple('powershell','5391FE')
 };
 const skillGlyphs:Record<string,typeof Code2>={
   'SQL':Database,'Data Structures and Algorithms':GitBranch,'Object-Oriented Programming':Code2,'Operating Systems':Monitor,
@@ -36,7 +42,11 @@ const skillGlyphs:Record<string,typeof Code2>={
   'RESTful APIs':Globe,'HTTP':Globe,'JSON':Braces,'File Systems':HardDrive,'Build Systems':Settings,
   'Software Testing & Debugging':Search,'Concurrency':GitBranch,'Memory Management':HardDrive,'AVX2':Cpu,
   'OpenMP':Workflow,'POSIX Threads (Pthreads)':GitBranch,'PyInstaller':Box,'Text Embeddings':Layers,'FAISS':Search,
-  'Computer Networking':Network,'Windows Subsystem for Linux (WSL)':Terminal
+  'Computer Networking':Network,'Windows Subsystem for Linux (WSL)':Terminal,
+  'Windows Subsystem for Linux':Terminal,'Boto3':Database,'Uvicorn':Server,
+  'PySide6':Monitor,'PyInstaller':Box,'Google Benchmark':Gauge,'GoogleTest':ShieldCheck,
+  'Eigen':Calculator,'vcpkg':Box,'Ninja':Workflow,'MSVC':Code2,'pytest':ShieldCheck,
+  'GitHub Actions':Workflow,'pypdf':FileText,'PyMuPDF':FileSearch,'python-docx':FileText
 };
 const skillColors:Record<string,string>={
   'C':'#2563EB','C++':'#2563EB','Python':'#3776AB','R':'#276DC3','Linux':'#E95420','Bash':'#16A34A',
@@ -57,12 +67,24 @@ const skillColors:Record<string,string>={
   'Concurrency':'#2563EB','Memory Management':'#D97706','AVX2':'#7C3AED','OpenMP':'#0D9488',
   'POSIX Threads (Pthreads)':'#2563EB','Text Embeddings':'#DB2777','FAISS':'#2563EB','HTTP':'#0D9488',
   'JSON':'#D97706','File Systems':'#64748B','Build Systems':'#7C3AED','Software Testing & Debugging':'#16A34A',
-  'Windows Subsystem for Linux (WSL)':'#0D9488'
+  'Windows Subsystem for Linux (WSL)':'#0D9488','Windows Subsystem for Linux':'#0D9488',
+  'PostgreSQL':'#336791','Kotlin':'#7F52FF','Android':'#3DDC84','VS Code':'#007ACC',
+  'AWS S3':'#569A31','Boto3':'#E6A23C','Qdrant Cloud':'#DC244C',
+  'OpenAI API':'#412991','NVIDIA API':'#76B900','Uvicorn':'#4051B5',
+  'PySide6':'#41CD52','PyInstaller':'#E34F26','Google Benchmark':'#4285F4',
+  'GoogleTest':'#4285F4','Eigen':'#00599C','vcpkg':'#154F9B','Ninja':'#246BCE',
+  'MSVC':'#5C2D91','VS Code':'#007ACC','pytest':'#0A9EDC','GitHub Actions':'#2088FF',
+  'PowerShell':'#5391FE','pypdf':'#B23A48','PyMuPDF':'#009688','python-docx':'#3776AB'
 };
 const skillInitials:Record<string,string>={
   'C':'C','C++':'C++','Python':'Py','SQL':'SQL','R':'R','CUDA':'CUDA','HPC':'HPC',
   'TensorFlow':'TF','TensorFlow/Keras':'TF','Scikit-learn':'sk','scikit-learn':'sk',
-  'PostgreSQL':'Pg','Hugging Face':'HF','LangChain':'LC','LangGraph':'LG','ChromaDB':'Ch','Qdrant':'Q','Ollama':'O',
+  'PostgreSQL':'Pg','Hugging Face':'HF','Kotlin':'Kt','Android':'An','VS Code':'VS',
+  'AWS S3':'S3','Boto3':'B3','Qdrant Cloud':'Q','OpenAI API':'AI','NVIDIA API':'NV',
+  'Uvicorn':'Uv','PySide6':'P6','PyInstaller':'PI','Google Benchmark':'GB',
+  'GoogleTest':'GT','Eigen':'Eg','vcpkg':'vp','Ninja':'Nj','MSVC':'VC',
+  'pytest':'pt','GitHub Actions':'GA','PowerShell':'PS','pypdf':'PDF',
+  'PyMuPDF':'Mu','python-docx':'Doc','LangChain':'LC','LangGraph':'LG','ChromaDB':'Ch','Qdrant':'Q','Ollama':'O',
   'Pydantic':'P','FastAPI':'API','Docker':'D','MySQL':'My','SQLite':'Sq','Git':'Git','GitHub':'GH','CMake':'CM'
 };
 function SkillMark({name}:{name:string}){
