@@ -2119,3 +2119,31 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
  .main .rag-decision-grid{grid-template-columns:1fr}
  .main .rag-implementation-notes li{font-size:13px}
 }
+
+
+/* Clean full-bleed architecture image and compact engineering tables. */
+.main .rag-infographic-wrap{width:100%;margin:0 auto 24px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+.main .workspace-architecture-image{display:block;width:100%;height:auto;max-width:none;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border:0!important;border-radius:0!important;clip-path:none;box-shadow:none!important;background:transparent}
+.main .workspace-project-detail{width:100%;max-width:none}
+.main .workspace-project-caption{max-width:1120px;margin:20px auto 30px}
+.main .workspace-project-caption h1{font-size:clamp(30px,3.4vw,42px);letter-spacing:-.035em}
+.main .workspace-project-caption p{font-size:15px;line-height:1.65}
+.main .rag-explain-section{max-width:1120px;margin:42px auto 0}
+.main .rag-explain-section h2{margin-bottom:18px;font-size:clamp(23px,2.5vw,30px)}
+.main .rag-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.main .rag-flow-table{width:100%;border-collapse:collapse;text-align:left}
+.main .rag-flow-table th{padding:13px 15px;background:var(--surface-raised);color:var(--muted);font:700 10px/1.4 'JetBrains Mono',monospace;letter-spacing:.09em;text-transform:uppercase}
+.main .rag-flow-table td{padding:14px 15px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.55;vertical-align:top}
+.main .rag-flow-table td:first-child{width:48px;color:var(--accent-strong);font:700 11px 'JetBrains Mono',monospace}
+.main .rag-flow-table td:nth-child(2){min-width:155px;color:var(--text);font-weight:700}
+.main .rag-flow-table td:nth-child(3){min-width:270px}
+.main .rag-flow-table td:nth-child(4){min-width:230px}
+.main .rag-flow-table tbody tr:hover{background:var(--surface-raised)}
+@media(max-width:760px){
+ .main .rag-infographic-wrap{margin-bottom:18px}
+ .main .workspace-architecture-image{width:100%;border-radius:0!important}
+ .main .workspace-project-caption{margin:16px auto 24px}
+ .main .rag-explain-section{margin-top:32px}
+ .main .rag-flow-table{min-width:760px}
+ .main .rag-flow-table td{padding:11px 12px;font-size:12px}
+}
