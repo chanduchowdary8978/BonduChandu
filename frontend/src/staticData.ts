@@ -43,7 +43,7 @@ export const STATIC_DATA = {
     ],
     "links": {
       "github": "https://github.com/chanduchowdary8978",
-      "linkedin": "https://www.linkedin.com/in/bondu-chandu/",
+      "linkedin": "https://in.linkedin.com/in/bondu-chandu",
       "legacy_portfolio": "https://chanduchowdary8978.github.io/Chandu_Portfolio/",
       "email": "chanduchowdary8978@gmail.com"
     },
