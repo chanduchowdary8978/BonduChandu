@@ -1,5 +1,4 @@
 ﻿import { STATIC_DATA, FAQ_ANSWERS } from './staticData';
-import chanduRagArchitecture from './assets/chanduragsearcher-architecture.jpg';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, BriefcaseBusiness, Code2, Download, GraduationCap, House, Linkedin, Mail, Menu, MessageCircle, Rocket, Sparkles, Sun, Moon, UserRound, X, FileText, PanelLeftOpen, PanelLeftClose, BookOpen, Network, Workflow, FlaskConical, BookOpenCheck, Brain, BrainCircuit, Bot, Database, Search, GitBranch, Server, Terminal, Cpu, Monitor, Gauge, ShieldCheck, Braces, Calculator, Table, Layers, Activity, Zap, HardDrive, Globe, FileSearch, Settings, MessageSquare, ChartLine, Box } from 'lucide-react';
@@ -114,7 +113,7 @@ function RAGStepList({steps}:{steps:{title:string;what:string;why:string}[]}){
 }
 function ChanduRAGProjectDetails(){
  return <div className="workspace-project-detail">
-  <div className="rag-infographic-wrap"><img className="workspace-architecture-image" src={chanduRagArchitecture} alt="ChanduRAGSearcher system architecture infographic"/></div>
+  <div className="rag-infographic-wrap"><img className="workspace-architecture-image" src={`${import.meta.env.BASE_URL}chanduragsearcher-architecture.svg`} alt="Canonical ChanduRAGSearcher architecture: browser direct upload to S3, FastAPI-coordinated in-process background ingestion, PostgreSQL state, OpenAI embeddings, Qdrant retrieval with tenant and document ACL filters, LangGraph orchestration, NVIDIA Nemotron with OpenAI fallback, guardrails and optional tracing." loading="lazy" decoding="async"/></div>
   <header className="workspace-project-caption">
    <div className="ai-hub-kicker">WORKSPACE / PROJECT 01</div><h1>ChanduRAGSearcher</h1>
    <p>Document ingestion, permission-aware retrieval and grounded AI answers in one cloud-native RAG workflow.</p>
