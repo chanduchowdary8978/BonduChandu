@@ -58,7 +58,7 @@ export const STATIC_DATA = {
     "Programming Languages": ["C", "C++", "Python", "SQL", "R", "Kotlin"],
     "Performance Engineering": [
       "CUDA Optimization", "Performance Profiling", "Benchmarking",
-      "Numerical and Matrix Computations", "Google Benchmark", "GoogleTest", "Eigen"
+      "Numerical and Matrix Computations", "Google Benchmark", "GoogleTest", "Eigen", "pybind11"
     ],
     "Computer Science Fundamentals": [
       "Data Structures and Algorithms", "Object-Oriented Programming", "Operating Systems",
@@ -79,7 +79,7 @@ export const STATIC_DATA = {
     ],
     "Cloud & Data Infrastructure": ["AWS S3", "Boto3", "Qdrant Cloud"],
     "Document Processing": ["pypdf", "PyMuPDF", "python-docx"],
-    "Application Development": ["Android", "Kotlin"]
+    "Application Development": ["Android"]
   },
   "projects": [
     {
