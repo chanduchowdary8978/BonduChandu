@@ -2569,3 +2569,164 @@ footer p,footer small{color:var(--muted)!important}.footer-links a{color:var(--t
 .main .home-hiring-note h2 em{color:#79e6d1!important}
 .main .home-hiring-note p{color:#c2d8d7!important}
 .main .home-hiring-note .home-section-eyebrow{color:#79e6d1!important}
+
+
+/* DARK MODE REDESIGN v2 — graphite, soft-white and electric blue.
+   Deliberately replaces the previous navy/teal-heavy appearance. */
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --page:#101216;
+ --surface:#191d24;
+ --surface-raised:#222832;
+ --sidebar-bg:#14181e;
+ --text:#f2f4f7;
+ --muted:#c0c7d1;
+ --subtle:#929dab;
+ --line:#343c48;
+ --accent:#8ba8ff;
+ --accent-strong:#7395f5;
+ --accent-soft:#252f48;
+ --purple:#b49aff;
+ --panel:#191d24;
+ --answer-text:#d4dae3;
+ --answer-heading:#f6f7fa;
+ --code-bg:#202630;
+ --code-text:#c5d3ff;
+ --link-color:#a9bcff;
+ --success-bg:#1c332b;
+ --success-text:#a8e2c2;
+ --danger-bg:#3b2528;
+ --danger-text:#ffb9bd;
+ background:var(--page)!important;
+ color:var(--text)!important;
+}
+:root[data-theme="dark"] html,
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root,
+:root[data-theme="dark"] .shell,
+:root[data-theme="dark"] .main,
+:root[data-theme="dark"] .home-screen{
+ background:var(--page)!important;color:var(--text)!important
+}
+:root[data-theme="dark"] .sidebar{
+ background:var(--sidebar-bg)!important;border-color:#2c333e!important
+}
+:root[data-theme="dark"] .topbar{
+ background:rgba(16,18,22,.96)!important;border-color:#2d3540!important
+}
+:root[data-theme="dark"] .nav-item{color:#c0c7d1!important}
+:root[data-theme="dark"] .nav-item:hover,
+:root[data-theme="dark"] .nav-item.selected{
+ color:#f5f7fb!important;background:#252d3b!important
+}
+:root[data-theme="dark"] .nav-item.selected{
+ box-shadow:inset 3px 0 #8ba8ff!important
+}
+:root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .icon-btn,
+:root[data-theme="dark"] .sidepanel-control,
+:root[data-theme="dark"] .menu-btn{
+ background:#202630!important;color:#e8edf5!important;border-color:#3a4350!important
+}
+:root[data-theme="dark"] .theme-toggle:hover,
+:root[data-theme="dark"] .icon-btn:hover,
+:root[data-theme="dark"] .sidepanel-control:hover,
+:root[data-theme="dark"] .menu-btn:hover{
+ background:#2a3340!important;border-color:#8ba8ff!important
+}
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .skill-card,
+:root[data-theme="dark"] .education-card,
+:root[data-theme="dark"] .experience-card,
+:root[data-theme="dark"] .stat-grid div,
+:root[data-theme="dark"] .answer-box,
+:root[data-theme="dark"] .jd-panel,
+:root[data-theme="dark"] .jd-report,
+:root[data-theme="dark"] .resume-frame,
+:root[data-theme="dark"] .home-stats,
+:root[data-theme="dark"] .ai-hub-panel,
+:root[data-theme="dark"] .rag-step,
+:root[data-theme="dark"] .rag-decision-grid article{
+ background:#191e26!important;border-color:#343d49!important;color:#f2f4f7!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.16)
+}
+:root[data-theme="dark"] .project-card:hover,
+:root[data-theme="dark"] .skill-card:hover{
+ border-color:#647fc2!important;box-shadow:0 12px 30px rgba(0,0,0,.24)
+}
+:root[data-theme="dark"] .tags span,
+:root[data-theme="dark"] .workspace-project-tags span,
+:root[data-theme="dark"] .jd-pill{
+ background:#252c37!important;border:1px solid #414b5b!important;color:#dce3ee!important
+}
+:root[data-theme="dark"] .project-category,
+:root[data-theme="dark"] .project-grid-featured .project-category{
+ background:#252f45!important;border-color:#465a83!important;color:#b7c8ff!important
+}
+:root[data-theme="dark"] .stat-grid b,
+:root[data-theme="dark"] .metrics b,
+:root[data-theme="dark"] .metrics strong,
+:root[data-theme="dark"] .home-stats strong,
+:root[data-theme="dark"] .answer-title,
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .welcome-kicker,
+:root[data-theme="dark"] .rag-section-eyebrow{
+ color:#a9bcff!important
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] .chat-box,
+:root[data-theme="dark"] .chat-box input{
+ background:#191e26!important;color:#f2f4f7!important;border-color:#3a4350!important
+}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder,
+:root[data-theme="dark"] .chat-box input::placeholder{color:#929dab!important}
+:root[data-theme="dark"] .suggestions button,
+:root[data-theme="dark"] .secondary-btn,
+:root[data-theme="dark"] .home-shortcuts button{
+ background:#202630!important;color:#e7ebf2!important;border-color:#3a4350!important
+}
+:root[data-theme="dark"] .suggestions button:hover,
+:root[data-theme="dark"] .secondary-btn:hover,
+:root[data-theme="dark"] .home-shortcuts button:hover{
+ background:#2a3340!important;border-color:#8ba8ff!important
+}
+:root[data-theme="dark"] .primary-btn,
+:root[data-theme="dark"] .home-primary-action,
+:root[data-theme="dark"] .home-composer .chat-box button{
+ background:#7898f6!important;border-color:#7898f6!important;color:#111827!important
+}
+:root[data-theme="dark"] a{color:#a9bcff}
+:root[data-theme="dark"] a:hover{color:#d0daff!important}
+:root[data-theme="dark"] .markdown-answer code,
+:root[data-theme="dark"] .markdown-answer pre,
+:root[data-theme="dark"] .md-table,
+:root[data-theme="dark"] .md-table th,
+:root[data-theme="dark"] .md-table td{
+ background:#222832!important;color:#e5eaf2!important;border-color:#3b4552!important
+}
+:root[data-theme="dark"] .modal-backdrop{background:rgba(0,0,0,.78)!important}
+:root[data-theme="dark"] .case-modal{background:#191e26!important;color:#f2f4f7!important;border-color:#3a4350!important}
+
+/* Home engineering statement: neutral graphite gradient with blue highlight. */
+:root[data-theme="dark"] .main .home-hiring-note{
+ background:linear-gradient(115deg,#202832 0%,#252b38 58%,#292b3b 100%)!important;
+ border:1px solid #414b5b!important;
+ color:#f2f4f7!important;
+ box-shadow:0 16px 36px rgba(0,0,0,.24)!important
+}
+:root[data-theme="dark"] .main .home-hiring-note h2{color:#f5f6f9!important}
+:root[data-theme="dark"] .main .home-hiring-note h2 em{color:#a9bcff!important}
+:root[data-theme="dark"] .main .home-hiring-note p{color:#c5ccd6!important}
+:root[data-theme="dark"] .main .home-hiring-note .home-section-eyebrow{color:#a9bcff!important}
+:root[data-theme="dark"] .main .home-hiring-actions a{
+ background:#91aaff!important;border-color:#91aaff!important;color:#101827!important
+}
+:root[data-theme="dark"] .main .home-hiring-actions button{
+ background:#303947!important;border-color:#566171!important;color:#f4f6fa!important
+}
+:root[data-theme="dark"] .main .home-hiring-actions button:hover{
+ border-color:#a9bcff!important;background:#3a4555!important
+}
