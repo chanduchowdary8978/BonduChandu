@@ -28,7 +28,14 @@ const skillIcons:Record<string,SkillIcon>={
   'Android':dev('android/android-original.svg'),'VS Code':dev('vscode/vscode-original.svg'),
   'AWS S3':simple('amazons3','569A31'),'Qdrant Cloud':simple('qdrant','DC244C'),
   'OpenAI API':simple('openai','412991'),'NVIDIA API':simple('nvidia','76B900'),
-  'PowerShell':simple('powershell','5391FE')
+  'PowerShell':simple('powershell','5391FE'),
+  // Additional verified project / ecosystem brand marks.
+  'Sentence Transformers':simple('huggingface','FFD21E'),
+  'Windows Subsystem for Linux':dev('linux/linux-original.svg'),
+  'GPU Computing':simple('nvidia','76B900'),
+  'CUDA Optimization':simple('nvidia','76B900'),
+  'pypdf':{url:'https://raw.githubusercontent.com/py-pdf/pypdf/main/docs/_static/logo.png',kind:'brand'},
+  'PyMuPDF':{url:'https://raw.githubusercontent.com/pymupdf/PyMuPDF/main/docs/images/pymupdf-logo.png',kind:'brand'}
 };
 const localSkill=(file:string)=>({url:`${import.meta.env.BASE_URL}images/skills/${file}.svg`,kind:'brand' as const});
 const localSkillAssets:Record<string,SkillIcon>={
