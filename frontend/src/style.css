@@ -2806,3 +2806,28 @@ footer p,footer small{color:var(--muted)!important}.footer-links a{color:var(--t
 :root[data-theme="dark"] .skill-logo{filter:none!important}
 .skill-logo-item{gap:11px!important}
 .skill-logo-item>span:last-child{color:var(--text)!important;font-weight:600!important}
+
+
+/* Project actions: explicit buttons on every card; repository links live in a body portal. */
+.project-open-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:40px;margin-top:18px;padding:10px 15px;
+ border:1px solid var(--accent-strong);border-radius:9px;
+ background:var(--accent-soft);color:var(--accent-strong);
+ font:700 12px 'Inter',sans-serif;cursor:pointer;
+ transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.project-open-button:hover{transform:translateY(-2px);background:var(--surface-raised);box-shadow:0 5px 16px rgba(0,0,0,.10)}
+.project-open-button:focus-visible,.case-repository-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.project-open-button svg,.case-repository-link svg{flex:none}
+.case-modal .case-repository-link{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+ width:max-content;max-width:100%;min-height:42px;margin:18px 0 4px;padding:11px 16px!important;
+ border:1px solid var(--accent-strong)!important;border-radius:9px!important;
+ background:var(--accent-soft)!important;color:var(--accent-strong)!important;
+ font:700 12px 'Inter',sans-serif!important;text-decoration:none!important;
+ box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;
+ transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.case-modal .case-repository-link:hover{transform:translateY(-2px);background:var(--surface-raised)!important;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+@media(max-width:560px){.project-open-button{width:100%}.case-modal .case-repository-link{width:100%;box-sizing:border-box}}
