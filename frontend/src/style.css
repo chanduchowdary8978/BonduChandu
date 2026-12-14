@@ -2147,3 +2147,8 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
  .main .rag-flow-table{min-width:760px}
  .main .rag-flow-table td{padding:11px 12px;font-size:12px}
 }
+
+/* Full-width repository action below the workspace project description */
+.main .workspace-repo-button{display:flex;box-sizing:border-box;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;margin-top:12px;padding:12px 18px;border:1px solid var(--accent-strong);border-radius:10px;background:var(--accent-strong);color:#fff!important;font:700 11px/1.2 'JetBrains Mono',monospace;letter-spacing:.12em;text-align:center;text-decoration:none;transition:filter .2s ease,transform .2s ease,box-shadow .2s ease}
+.main .workspace-repo-button:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 8px 22px rgba(15,23,42,.14)}
+.main .workspace-repo-button svg{flex:0 0 auto}
