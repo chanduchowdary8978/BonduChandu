@@ -110,35 +110,18 @@ const ragQuerySteps=[
  {title:"Validate and return",what:"Input, retrieved evidence and model output pass deterministic guardrail checks. If no authorized evidence remains, the graph returns a no-evidence response instead of guessing.",why:"This creates a fail-closed answer path: unsupported questions should not be answered as if the documents contained proof."}
 ];
 function RAGStepList({steps}:{steps:{title:string;what:string;why:string}[]}){
- return <div className="rag-step-list">{steps.map((step,i)=><article className="rag-step" key={step.title}><div className="rag-step-index">{String(i+1).padStart(2,"0")}</div><div className="rag-step-copy"><h4>{step.title}</h4><p><b>What happens</b> — {step.what}</p><p><b>Why this choice</b> — {step.why}</p></div></article>)}</div>;
+ return <div className="rag-table-wrap"><table className="rag-flow-table"><thead><tr><th>#</th><th>Stage</th><th>What happens</th><th>Purpose</th></tr></thead><tbody>{steps.map((step,i)=><tr key={step.title}><td>{String(i+1).padStart(2,"0")}</td><td>{step.title}</td><td>{step.what}</td><td>{step.why}</td></tr>)}</tbody></table></div>;
 }
 function ChanduRAGProjectDetails(){
  return <div className="workspace-project-detail">
   <div className="rag-infographic-wrap"><img className="workspace-architecture-image" src={chanduRagArchitecture} alt="ChanduRAGSearcher system architecture infographic"/></div>
-  <div className="workspace-project-caption">
+  <header className="workspace-project-caption">
    <div className="ai-hub-kicker">WORKSPACE / PROJECT 01</div><h1>ChanduRAGSearcher</h1>
-   <p>A document-grounded search and chat system. It keeps original files in S3, turns extracted text into overlapping chunks, indexes embeddings in Qdrant, and uses a LangGraph workflow to retrieve only authorized evidence before generating an answer.</p>
-   <div className="workspace-project-tags"><span>FastAPI</span><span>LangGraph</span><span>AWS S3</span><span>pypdf</span><span>python-docx</span><span>OpenAI Embeddings</span><span>Qdrant Cloud</span><span>PostgreSQL</span><span>NVIDIA Nemotron</span><span>GlassFlow RIUS</span></div>
-  </div>
-  <section className="rag-explain-section"><div className="rag-section-eyebrow">01 / DOCUMENT LIFECYCLE</div><h2>How a document becomes searchable</h2><p className="rag-section-intro">The ingestion path is asynchronous: accept the upload, persist the original, process it into chunks, index those chunks, and only then mark the document ready.</p><RAGStepList steps={ragIngestionSteps}/></section>
-  <section className="rag-explain-section"><div className="rag-section-eyebrow">02 / QUESTION LIFECYCLE</div><h2>How a question becomes an answer</h2><p className="rag-section-intro">The chat path is evidence-first. It validates identity, retrieves only permitted passages, and sends those passages—not the whole library—to the language model.</p><RAGStepList steps={ragQuerySteps}/></section>
-  <section className="rag-explain-section rag-design-decisions"><div className="rag-section-eyebrow">03 / ENGINEERING DECISIONS</div><h2>Why these components?</h2>
-   <div className="rag-decision-grid">
-    <article><h3>Why S3?</h3><p>Original documents are binary objects; S3 stores and serves them independently of the API and vector index. The code uses presigned uploads so file bytes go directly from browser to S3.</p></article>
-    <article><h3>Why Qdrant?</h3><p>PostgreSQL stores structured application records. Qdrant handles nearest-vector search over chunk embeddings and supports payload filters used for tenant and document-level access control.</p></article>
-    <article><h3>Why PostgreSQL too?</h3><p>Vectors are not the source of truth for application state. PostgreSQL tracks document status/progress, chat history, approvals, feedback and audit records.</p></article>
-    <article><h3>Why 1,200 / 180 chunks?</h3><p>The worker uses 1,200 characters per chunk with 180 characters of overlap. This bounds retrieval units while retaining some neighbouring context. These are configured implementation values, not universally optimal settings.</p></article>
-    <article><h3>Why tenant filters?</h3><p>Every vector query is constrained to the caller's tenant and then to a matching allowed group or owner. Similarity scores never replace authorization checks.</p></article>
-    <article><h3>Why a fallback LLM?</h3><p>Nemotron is attempted first; if that call fails, the code attempts GPT-4o mini. This improves provider resilience, but both providers still need valid credentials and network access.</p></article>
-   </div>
-  </section>
-  <section className="rag-implementation-notes"><h2>Implementation notes & honest limits</h2><ul>
-   <li><b>Background execution:</b> ingestion is scheduled with FastAPI BackgroundTasks in the current code; it is not a durable queue such as Celery, SQS or Temporal.</li>
-   <li><b>PDF support:</b> text extraction uses pypdf. Scanned/image-only PDFs need OCR, which the worker explicitly reports as unsupported when no text is extracted.</li>
-   <li><b>HITL:</b> approval records support review decisions. The approval endpoint records the decision; it does not automatically execute a destructive action.</li>
-   <li><b>Security:</b> deterministic guardrails are defense-in-depth and do not replace authentication, IAM or authorization.</li>
-   <li><b>Operational proof:</b> source code demonstrates the designed flow. Live cloud throughput, production security and full browser-to-answer end-to-end behaviour should be reported only after separate deployment tests.</li>
-  </ul></section>
+   <p>Document ingestion, permission-aware retrieval and grounded AI answers in one cloud-native RAG workflow.</p>
+   <div className="workspace-project-tags"><span>FastAPI</span><span>LangGraph</span><span>AWS S3</span><span>OpenAI Embeddings</span><span>Qdrant</span><span>PostgreSQL</span><span>NVIDIA Nemotron</span></div>
+  </header>
+  <section className="rag-explain-section"><div className="rag-section-eyebrow">01 / INGESTION</div><h2>Document → Searchable knowledge</h2><RAGStepList steps={ragIngestionSteps}/></section>
+  <section className="rag-explain-section"><div className="rag-section-eyebrow">02 / QUERY</div><h2>Question → Grounded answer</h2><RAGStepList steps={ragQuerySteps}/></section>
  </div>;
 }
 function SkillPanel({group,items}:{group:string;items:string[]}){
