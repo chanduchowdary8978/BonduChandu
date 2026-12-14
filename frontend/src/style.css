@@ -2300,3 +2300,31 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
 /* Skip navigation target and accessible focus treatment. */
 .skip-link{position:fixed;z-index:1000;top:10px;left:10px;padding:11px 15px;border-radius:8px;background:var(--accent-strong);color:#fff;font:700 13px Inter,sans-serif;transform:translateY(-160%);transition:transform .18s ease}.skip-link:focus{transform:translateY(0)}
 #main-content:focus{outline:none}
+
+
+/* Layout correction: preserve a readable single-column profile at laptop widths. */
+.section-head > div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.page-panel .section-head h2{margin:0;line-height:1.12}
+.page-panel .section-head .eyebrow{line-height:1.4}
+.about-profile-layout{grid-template-columns:minmax(0,1fr) minmax(260px,.72fr);gap:clamp(22px,3vw,42px)}
+.about-profile-layout .about-intro{min-width:0}
+.about-page{min-width:0}
+.about-page .about-lead,.about-page .about-copy{overflow-wrap:anywhere}
+.topbar{min-width:0;gap:clamp(10px,1.5vw,22px)}
+.topbar-brand-mark{flex:0 0 48px}
+.top-identity{flex:1 1 auto;min-width:0;max-width:100%;overflow:hidden}
+.top-identity strong,.top-identity span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-right{flex:0 0 auto}
+@media(max-width:1150px){
+ .about-profile-layout{grid-template-columns:minmax(0,1fr);gap:22px}
+ .about-profile-layout .about-portrait{grid-row:2;justify-self:start;width:min(100%,340px);height:380px;min-height:0}
+ .about-profile-layout .about-portrait img{height:100%;min-height:0;max-height:none}
+ .about-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .about-profile-layout .about-portrait{grid-row:1;width:min(100%,300px);height:min(78vw,380px)}
+ .about-focus-grid{grid-template-columns:minmax(0,1fr)}
+ .topbar{gap:9px}
+ .top-identity{padding-left:10px}
+ .top-identity span{font-size:11px}
+}
