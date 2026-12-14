@@ -2288,3 +2288,11 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
 .main .case-repository-link:hover,.main .experience-repository-link:hover{transform:translateY(-1px);background:var(--surface)}
 .main .experience-repository-link{margin-top:17px}
 @media(max-width:560px){.main .case-repository-link,.main .experience-repository-link{width:100%;justify-content:center}}
+
+
+/* Theme control and global motion/accessibility refinements. */
+.main .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font:600 11px 'Inter',sans-serif;cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.main .theme-toggle:hover{border-color:var(--accent-strong);background:var(--surface-raised)}
+.main .theme-toggle:focus-visible,.main button:focus-visible,.sidebar button:focus-visible,.sidebar a:focus-visible,.main a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:560px){.main .theme-toggle{width:36px;padding:0}.main .theme-toggle span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
