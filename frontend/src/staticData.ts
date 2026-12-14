@@ -75,8 +75,7 @@ export const STATIC_DATA = {
       "Deep Learning", "Time-Series Analysis"
     ],
     "Cloud & Data Infrastructure": ["AWS S3", "Qdrant Cloud"],
-    "Document Processing": ["pypdf", "PyMuPDF", "python-docx"],
-    "Application Development": ["Android"]
+    "Document Processing": ["pypdf", "PyMuPDF", "python-docx"]
   },
   "projects": [
     {
