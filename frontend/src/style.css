@@ -1909,28 +1909,44 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
 }
 
 
-/* Skills: only the Generative AI panel stays full-width; the rest adapt to available space. */
+/* Compact masonry-style skill panels: no row-height voids; featured AI panel spans full width. */
 .main .skill-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
-  gap:14px;
-  align-items:start;
+  display:block;
+  columns:340px;
+  column-gap:14px;
+  column-fill:balance;
 }
-.main .skill-card-featured{grid-column:1 / -1}
-.main .skill-card{min-width:0;padding:18px}
+.main .skill-card{
+  display:inline-block;
+  vertical-align:top;
+  width:100%;
+  min-width:0;
+  margin:0 0 14px;
+  padding:18px;
+  break-inside:avoid;
+  -webkit-column-break-inside:avoid;
+}
+.main .skill-card-featured{
+  display:block;
+  width:100%;
+  column-span:all;
+  -webkit-column-span:all;
+  margin:0 0 14px;
+}
 .main .skill-card h3{min-height:0;line-height:1.25;margin:0 0 12px}
 .main .skill-logo-grid,.main .skill-card-featured .skill-logo-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
+  align-content:start;
   gap:8px;
 }
-.main .skill-logo-item{min-width:0;min-height:54px;padding:8px 10px;gap:9px;font-size:12px}
+.main .skill-logo-item{min-width:0;min-height:50px;padding:7px 9px;gap:8px;font-size:12px}
 .main .skill-logo-item span{min-width:0;overflow-wrap:anywhere}
 .main .skill-mark-wrap{width:30px;height:30px;flex:0 0 30px}
 .main .skill-mark-wrap .skill-logo{width:21px;height:21px}
 .main .skill-mark-initials{font-size:9px}
 @media(max-width:720px){
-  .main .skill-grid{grid-template-columns:minmax(0,1fr);gap:12px}
-  .main .skill-card-featured{grid-column:1}
+  .main .skill-grid{columns:1;column-gap:0}
+  .main .skill-card,.main .skill-card-featured{display:block;width:100%;margin:0 0 12px}
   .main .skill-logo-grid,.main .skill-card-featured .skill-logo-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
 }
