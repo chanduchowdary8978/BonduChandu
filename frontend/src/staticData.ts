@@ -50,75 +50,36 @@ export const STATIC_DATA = {
   },
   "skills": {
     "Generative AI and LLM Engineering": [
-      "LLMs",
-      "RAG",
-      "Agentic AI",
-      "LangChain",
-      "LangGraph",
-      "Prompt Engineering",
-      "Embeddings",
-      "Vector Search",
-      "ChromaDB",
-      "Qdrant",
-      "Sentence Transformers",
-      "Ollama",
-      "Pydantic",
-      "Structured Outputs",
-      "Guardrails",
-      "LLM Evaluation"
+      "LLMs", "RAG", "Agentic AI", "LangChain", "LangGraph", "Prompt Engineering",
+      "Embeddings", "Vector Search", "ChromaDB", "Qdrant", "Sentence Transformers",
+      "Ollama", "Pydantic", "Structured Outputs", "Guardrails", "LLM Evaluation",
+      "OpenAI API", "NVIDIA API"
     ],
-    "Programming Languages": [
-      "C",
-      "C++",
-      "Python",
-      "SQL",
-      "R"
-    ],
+    "Programming Languages": ["C", "C++", "Python", "SQL", "R", "Kotlin"],
     "Performance Engineering": [
-      "CUDA Optimization",
-      "Performance Profiling",
-      "Benchmarking",
-      "Numerical and Matrix Computations"
+      "CUDA Optimization", "Performance Profiling", "Benchmarking",
+      "Numerical and Matrix Computations", "Google Benchmark", "GoogleTest", "Eigen"
     ],
     "Computer Science Fundamentals": [
-      "Data Structures and Algorithms",
-      "Object-Oriented Programming",
-      "Operating Systems",
-      "Computer Architecture",
-      "Computer Networks",
-      "System Design",
-      "DBMS"
+      "Data Structures and Algorithms", "Object-Oriented Programming", "Operating Systems",
+      "Computer Architecture", "Computer Networks", "System Design", "DBMS"
     ],
     "Systems and Computing": [
-      "Multithreading",
-      "Distributed Systems",
-      "Parallel Computing",
-      "Linux",
-      "Bash",
-      "GPU Computing",
-      "CUDA",
-      "HPC"
+      "Multithreading", "Distributed Systems", "Parallel Computing", "Linux", "Bash",
+      "GPU Computing", "CUDA", "HPC", "Windows Subsystem for Linux", "PowerShell"
     ],
     "Backend and Software Development": [
-      "FastAPI",
-      "REST APIs",
-      "Docker",
-      "MySQL",
-      "SQLite",
-      "Git",
-      "GitHub",
-      "CMake"
+      "FastAPI", "Uvicorn", "REST APIs", "Docker", "PySide6", "PyInstaller",
+      "MySQL", "SQLite", "PostgreSQL", "Git", "GitHub", "CMake", "vcpkg",
+      "Ninja", "MSVC", "VS Code", "pytest", "GitHub Actions"
     ],
     "Machine Learning": [
-      "PyTorch",
-      "TensorFlow/Keras",
-      "Scikit-learn",
-      "XGBoost",
-      "NumPy",
-      "Pandas",
-      "Deep Learning",
-      "Time-Series Analysis"
-    ]
+      "PyTorch", "TensorFlow/Keras", "Scikit-learn", "XGBoost", "NumPy", "Pandas",
+      "Deep Learning", "Time-Series Analysis"
+    ],
+    "Cloud & Data Infrastructure": ["AWS S3", "Boto3", "Qdrant Cloud"],
+    "Document Processing": ["pypdf", "PyMuPDF", "python-docx"],
+    "Application Development": ["Android", "Kotlin"]
   },
   "projects": [
     {
