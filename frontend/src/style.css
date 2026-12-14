@@ -1950,3 +1950,23 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
   .main .skill-card,.main .skill-card-featured{display:block;width:100%;margin:0 0 12px}
   .main .skill-logo-grid,.main .skill-card-featured .skill-logo-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
 }
+
+
+/* Content-balanced skill layout: keep the featured panel full-width and pack
+   the remaining panels into the shorter column to prevent dead whitespace. */
+.main .skill-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.main .skill-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.main .skill-column{display:flex;flex-direction:column;gap:14px;min-width:0}
+.main .skill-layout .skill-card{display:block;width:100%;min-width:0;margin:0;padding:18px;break-inside:avoid}
+.main .skill-layout .skill-card h3{min-height:0;margin:0 0 12px;line-height:1.25}
+.main .skill-layout .skill-logo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;align-content:start}
+.main .skill-layout .skill-logo-item{min-width:0;min-height:50px;padding:7px 9px;gap:8px;font-size:12px}
+.main .skill-layout .skill-logo-item span{min-width:0;overflow-wrap:anywhere}
+.main .skill-layout .skill-mark-wrap{width:30px;height:30px;flex:0 0 30px}
+.main .skill-layout .skill-mark-wrap .skill-logo{width:21px;height:21px}
+@media(max-width:760px){
+ .main .skill-columns{grid-template-columns:minmax(0,1fr);gap:12px}
+ .main .skill-column{gap:12px}
+ .main .skill-layout{gap:12px}
+ .main .skill-layout .skill-logo-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+}
