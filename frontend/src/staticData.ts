@@ -55,11 +55,10 @@ export const STATIC_DATA = {
       "Ollama", "Pydantic", "Structured Outputs", "Guardrails", "LLM Evaluation",
       "OpenAI API", "NVIDIA API"
     ],
-    "Programming Languages": ["C", "C++", "Python", "SQL", "R", "Kotlin"],
+    "Programming Languages": ["C", "C++", "Python", "SQL", "R"],
     "Performance Engineering": [
       "CUDA Optimization", "Performance Profiling", "Benchmarking",
-      "Numerical and Matrix Computations", "Google Benchmark", "GoogleTest", "Eigen", "pybind11"
-    ],
+      "Numerical and Matrix Computations"],
     "Computer Science Fundamentals": [
       "Data Structures and Algorithms", "Object-Oriented Programming", "Operating Systems",
       "Computer Architecture", "Computer Networks", "System Design", "DBMS"
@@ -69,15 +68,13 @@ export const STATIC_DATA = {
       "GPU Computing", "CUDA", "HPC", "Windows Subsystem for Linux", "PowerShell"
     ],
     "Backend and Software Development": [
-      "FastAPI", "Uvicorn", "REST APIs", "Docker", "PySide6", "PyInstaller",
-      "MySQL", "SQLite", "PostgreSQL", "Git", "GitHub", "CMake", "vcpkg",
-      "Ninja", "MSVC", "VS Code", "pytest", "GitHub Actions"
-    ],
+      "FastAPI", "REST APIs", "Docker",
+      "MySQL", "SQLite", "PostgreSQL", "Git", "GitHub", "CMake", "VS Code"],
     "Machine Learning": [
       "PyTorch", "TensorFlow/Keras", "Scikit-learn", "XGBoost", "NumPy", "Pandas",
       "Deep Learning", "Time-Series Analysis"
     ],
-    "Cloud & Data Infrastructure": ["AWS S3", "Boto3", "Qdrant Cloud"],
+    "Cloud & Data Infrastructure": ["AWS S3", "Qdrant Cloud"],
     "Document Processing": ["pypdf", "PyMuPDF", "python-docx"],
     "Application Development": ["Android"]
   },
