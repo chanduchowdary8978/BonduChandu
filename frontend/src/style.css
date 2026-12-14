@@ -1970,3 +1970,32 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
  .main .skill-layout{gap:12px}
  .main .skill-layout .skill-logo-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
 }
+
+
+/* AI Things: dedicated workspace and NVIDIA exploration panels above core skills. */
+.main .ai-things-section{margin:0 0 28px}
+.main .ai-things-heading{margin-bottom:14px}
+.main .ai-things-heading h2,.main .skills-section-heading h2{margin:0}
+.main .ai-things-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.main .ai-thing-card{min-width:0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 8px 24px rgba(10,25,35,.045)}
+.main .ai-thing-kicker{margin-bottom:9px;color:var(--accent-strong);font:700 10px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em}
+.main .ai-thing-card h3{margin:0 0 9px;color:var(--text);font:700 20px/1.25 'Space Grotesk',sans-serif}
+.main .ai-thing-summary{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.65}
+.main .ai-thing-flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 13px}
+.main .ai-thing-flow span,.main .ai-thing-stack span{padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface-raised);color:var(--text);font-size:11px;font-weight:600}
+.main .ai-thing-flow i{color:var(--accent-strong);font-style:normal;font-size:13px}
+.main .ai-thing-points{display:grid;gap:7px;margin:0 0 13px;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.55}
+.main .ai-thing-stack{display:flex;flex-wrap:wrap;gap:6px}
+.main .ai-thing-stack span{font-size:10px}
+.main .ai-thing-validation{display:grid;gap:4px;margin-top:14px;padding:10px 12px;border-left:3px solid var(--accent-strong);border-radius:7px;background:var(--surface-raised)}
+.main .ai-thing-validation b{color:var(--text);font-size:11px}
+.main .ai-thing-validation span{color:var(--muted);font-size:10px;line-height:1.5}
+.main .nvidia-topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.main .nvidia-topic{display:flex;align-items:center;gap:9px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--surface-raised)}
+.main .nvidia-topic>div{display:grid;gap:3px;min-width:0}
+.main .nvidia-topic b{color:var(--text);font-size:11px;line-height:1.3}
+.main .nvidia-topic span:not(.skill-mark-wrap){color:var(--muted);font-size:10px;line-height:1.35}
+.main .nvidia-topic .skill-mark-wrap{width:30px;height:30px;flex:0 0 30px}
+.main .skills-section-heading{margin:0 0 14px}
+@media(max-width:900px){.main .ai-things-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.main .ai-thing-card{padding:16px}.main .nvidia-topic-list{grid-template-columns:1fr}.main .ai-things-section{margin-bottom:22px}}
