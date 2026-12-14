@@ -30,6 +30,9 @@ jobs:
       - name: Build static portfolio
         working-directory: frontend
         run: npm run build
+      - name: Prepare SPA fallback
+        working-directory: frontend
+        run: cp dist/index.html dist/404.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
