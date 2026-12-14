@@ -23,6 +23,7 @@ export const STATIC_DATA = {
       {
         "role": "Machine Learning Intern",
         "organisation": "ISRO – SDSC SHAR",
+        "repository": "https://github.com/chanduchowdary8978/LSTM-Weather-Prediction",
         "technologies": [
           "Python",
           "TensorFlow/Keras",
@@ -79,6 +80,7 @@ export const STATIC_DATA = {
   "projects": [
     {
       "slug": "cppml",
+      "repository": "https://github.com/chanduchowdary8978/CppML",
       "title": "CppML — A C++20 Numerical Computing Library",
       "category": "High-Performance Computing",
       "stack": [
@@ -248,6 +250,7 @@ export const STATIC_DATA = {
     },
     {
       "slug": "distributed-fraud-detection",
+      "repository": "https://github.com/chanduchowdary8978/Distributed-Fraud-Detection-using-LocalSGD-PyTorch",
       "title": "Distributed Fraud Detection with LocalSGD",
       "category": "Distributed Systems & ML",
       "stack": [
@@ -313,6 +316,7 @@ export const STATIC_DATA = {
     },
     {
       "slug": "thermal-throttling",
+      "repository": "https://github.com/chanduchowdary8978/Performance-Aware-Thermal-Throttling-Prediction-using-System-Telemetry",
       "title": "Performance-Aware Thermal Throttling Prediction",
       "category": "ML for Systems",
       "stack": [
