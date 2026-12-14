@@ -2831,3 +2831,36 @@ footer p,footer small{color:var(--muted)!important}.footer-links a{color:var(--t
 }
 .case-modal .case-repository-link:hover{transform:translateY(-2px);background:var(--surface-raised)!important;box-shadow:0 6px 18px rgba(0,0,0,.12)}
 @media(max-width:560px){.project-open-button{width:100%}.case-modal .case-repository-link{width:100%;box-sizing:border-box}}
+
+
+/* Colour-first skill icon system: no monochrome glyph tiles or bulb placeholders. */
+.skill-mark-concept{
+ position:relative!important;isolation:isolate!important;
+ color:#fff!important;
+ background:linear-gradient(135deg,var(--skill-icon-tint,#3976c5) 0%,#7c3aed 54%,#06b6d4 100%)!important;
+ border:1px solid rgba(255,255,255,.38)!important;
+ box-shadow:0 3px 9px rgba(42,65,130,.20),inset 0 1px 0 rgba(255,255,255,.24)!important;
+}
+.skill-mark-concept::before{
+ content:"";position:absolute;inset:3px;border-radius:7px;
+ background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.02));
+ z-index:-1;
+}
+.skill-mark-concept svg{
+ width:21px!important;height:21px!important;
+ color:#fff!important;stroke:#fff!important;
+ filter:drop-shadow(0 1px 1px rgba(20,25,50,.24));
+}
+.skill-mark-brand{
+ background:linear-gradient(145deg,#fff 0%,#f3f7ff 100%)!important;
+ border:1px solid #d7e3f4!important;
+ box-shadow:0 3px 9px rgba(42,65,130,.12),inset 0 1px 0 #fff!important;
+}
+:root[data-theme="dark"] .skill-mark-brand{
+ background:linear-gradient(145deg,#fff 0%,#edf4ff 100%)!important;
+ border-color:#cbd8ea!important;
+}
+:root[data-theme="dark"] .skill-mark-concept,
+:root[data-theme="light"] .skill-mark-concept{
+ color:#fff!important;
+}
