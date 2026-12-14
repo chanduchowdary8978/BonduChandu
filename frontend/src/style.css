@@ -2774,3 +2774,35 @@ footer p,footer small{color:var(--muted)!important}.footer-links a{color:var(--t
 @media(max-width:720px){
   .sidebar-resize-handle{display:none!important}
 }
+
+
+/* Skill icon contrast: stable in both themes, with no dark-mode logo filters. */
+.skill-mark-wrap{
+ display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+ min-width:36px!important;flex:0 0 36px!important;border-radius:10px!important;overflow:hidden!important;padding:5px!important
+}
+.skill-mark-brand{background:#fff!important;border:1px solid #dce4ec!important;box-shadow:0 1px 3px rgba(15,23,42,.07)}
+.skill-mark-brand .skill-logo{
+ display:block!important;width:25px!important;height:25px!important;max-width:25px!important;max-height:25px!important;
+ object-fit:contain!important;filter:none!important;opacity:1!important
+}
+.skill-mark-concept{
+ color:var(--skill-icon-tint,#3976c5)!important;
+ background:color-mix(in srgb,var(--skill-icon-tint,#3976c5) 12%,var(--surface-raised))!important;
+ border:1px solid color-mix(in srgb,var(--skill-icon-tint,#3976c5) 30%,var(--line))!important
+}
+.skill-mark-concept svg{width:21px!important;height:21px!important;stroke:currentColor!important}
+:root[data-theme="dark"] .skill-mark-brand{background:#fff!important;border-color:#e1e7ee!important}
+:root[data-theme="dark"] .skill-mark-concept{
+ color:color-mix(in srgb,var(--skill-icon-tint,#3976c5) 58%,#fff)!important;
+ background:color-mix(in srgb,var(--skill-icon-tint,#3976c5) 18%,#17232c)!important;
+ border-color:color-mix(in srgb,var(--skill-icon-tint,#3976c5) 42%,#34434d)!important
+}
+:root[data-theme="light"] .skill-mark-concept{
+ color:var(--skill-icon-tint,#2563eb)!important;
+ background:color-mix(in srgb,var(--skill-icon-tint,#2563eb) 10%,#fff)!important;
+ border-color:color-mix(in srgb,var(--skill-icon-tint,#2563eb) 28%,#d7e1e9)!important
+}
+:root[data-theme="dark"] .skill-logo{filter:none!important}
+.skill-logo-item{gap:11px!important}
+.skill-logo-item>span:last-child{color:var(--text)!important;font-weight:600!important}
