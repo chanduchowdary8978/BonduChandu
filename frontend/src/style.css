@@ -1907,3 +1907,24 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
   object-fit:contain !important;
   object-position:center !important;
 }
+
+
+/* Seven balanced skill panels: consistent card hierarchy across desktop and mobile. */
+.main .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.main .skill-card-featured{grid-column:auto}
+.main .skill-card{min-width:0;padding:20px}
+.main .skill-card h3{min-height:2.4em;line-height:1.25;margin-bottom:12px}
+.main .skill-logo-grid,.main .skill-card-featured .skill-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.main .skill-logo-item{min-height:58px;padding:9px 10px;gap:9px;font-size:12px}
+.main .skill-mark-wrap{width:30px;height:30px;flex:0 0 30px}
+.main .skill-mark-wrap .skill-logo{width:21px;height:21px}
+.main .skill-mark-initials{font-size:9px}
+@media(max-width:900px){
+  .main .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .main .skill-logo-grid,.main .skill-card-featured .skill-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .main .skill-grid{grid-template-columns:1fr}
+  .main .skill-card h3{min-height:0}
+  .main .skill-logo-grid,.main .skill-card-featured .skill-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
