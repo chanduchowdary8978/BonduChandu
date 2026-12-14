@@ -51,15 +51,18 @@ The repository's Pages build source must be set to GitHub Actions.
 
 ```text
 frontend/
-  public/             Static images, icons, resume, robots.txt, sitemap.xml
+  public/             Static assets, canonical project diagrams, icons, resume,
+                      robots.txt, sitemap.xml, web manifest
   src/
-    assets/           Project illustrations
     App.tsx           Single-page portfolio UI and interactive playgrounds
     staticData.ts     Portfolio profile, project records and fixed FAQ answers
     style.css         Layout, responsive rules, themes and interaction styles
     main.tsx          React entry point
-  index.html          HTML metadata and structured data
+  index.html          HTML metadata, social previews and structured data
 ```
+
+**Architecture illustration source of truth:** `frontend/public/chanduragsearcher-architecture.svg`.
+The portfolio renders this one canonical SVG; duplicate JPG/SVG copies are intentionally not maintained.
 
 The site is intentionally static. It does not require a backend, database, visitor account, API key or server-side runtime. Theme preference is stored locally in the visitor's browser.
 
