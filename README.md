@@ -1,21 +1,82 @@
-# Bondu Chandu — Portfolio
+# Bondu Chandu — Engineering Portfolio
 
-Static React + Vite portfolio for GitHub Pages. The existing 25 suggested questions are preserved as a restricted FAQ with fixed portfolio-grounded answers.
+A static React + TypeScript portfolio built with Vite and deployed to GitHub Pages.
 
-## Local development
+**Live site:** https://chanduchowdary8978.github.io/BonduChandu/  
+**Resume:** [Bondu_ChanduResume.pdf](frontend/public/Bondu_ChanduResume.pdf)
 
-```bash
+## What is included
+
+- Recruiter-facing profile, education, experience, skills and downloadable resume.
+- Project case studies with architecture, implementation decisions, measured evidence and explicit limitations.
+- Direct source links for projects with verified public repositories.
+- Interactive engineering playgrounds for CPU/GPU offloading, LLM quantization and production-model reliability.
+- A fixed-answer portfolio FAQ. It is not a live AI chatbot and does not send visitor prompts to an external model.
+- Light and dark themes, responsive navigation and reduced-motion support.
+- Search/social metadata, structured Person data, robots.txt and an XML sitemap.
+
+## Run locally
+
+Requirements: Node.js 22 or newer and npm.
+
+```powershell
 cd frontend
 npm install --legacy-peer-deps
 npm run dev
 ```
 
+Vite prints the local development URL in the terminal.
+
 ## Production build
 
-```bash
+```powershell
 cd frontend
 npm install --legacy-peer-deps
 npm run build
 ```
 
-The production site is generated in `frontend/dist`. It requires no API key, server, database, or backend runtime.
+The production site is generated in frontend/dist. Preview it locally with:
+
+```powershell
+npm run preview
+```
+
+## Deployment
+
+A push to main triggers the GitHub Actions Pages workflow. It checks out the repository, sets up Node.js 22, installs frontend dependencies, runs the TypeScript/Vite production build, uploads frontend/dist, and deploys it to GitHub Pages.
+
+The repository's Pages build source must be set to GitHub Actions.
+
+## Architecture
+
+```text
+frontend/
+  public/             Static images, icons, resume, robots.txt, sitemap.xml
+  src/
+    assets/           Project illustrations
+    App.tsx           Single-page portfolio UI and interactive playgrounds
+    staticData.ts     Portfolio profile, project records and fixed FAQ answers
+    style.css         Layout, responsive rules, themes and interaction styles
+    main.tsx          React entry point
+  index.html          HTML metadata and structured data
+```
+
+The site is intentionally static. It does not require a backend, database, visitor account, API key or server-side runtime. Theme preference is stored locally in the visitor's browser.
+
+## Evidence and interpretation
+
+Project numbers are workload-specific observations, not universal performance guarantees. Read each case study's measurement context and limitations before comparing results.
+
+- **CppML:** the CUDA/CPU comparison is for the documented 8192 × 32 workload on an RTX 3050 Laptop. Small workloads can be slower on CUDA because launch and transfer overhead dominate.
+- **Distributed fraud detection:** the five-shard network topology and LocalSGD behaviour are simulated in a single process; they are not presented as a physical multi-node deployment. The listed classification metrics refer to the centralized baseline.
+- **Local SGD study:** the approximately 100× reduction refers to communication rounds at the documented synchronization interval, not wall-clock speedup.
+- **APNN study:** the portfolio record reports experiment-grid size and throughput; it does not claim unreported model-accuracy improvements or statistical significance.
+- **Thermal prediction:** regression metrics describe the recorded telemetry dataset and setup; they do not imply that all thermal events are predictable from the available sensors.
+
+## Content updates
+
+Most portfolio facts and case-study records live in frontend/src/staticData.ts. Keep claims traceable to a resume, experiment record, public repository or other verifiable evidence. If a result is unavailable, omit it rather than estimating it.
+
+## License and third-party assets
+
+This repository contains personal portfolio content and project descriptions. Third-party icons, fonts and libraries remain subject to their respective licenses and terms.
