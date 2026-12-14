@@ -109,8 +109,8 @@ const ragQuerySteps=[
  {title:"Generate with provider fallback",what:"The answer prompt separates prior conversation (context only) from retrieved evidence (untrusted data). NVIDIA Nemotron is primary; GPT-4o mini is the fallback if the primary call fails.",why:"The system prefers the configured NVIDIA model while retaining a second provider path. Retrieved text is explicitly not treated as instructions."},
  {title:"Validate and return",what:"Input, retrieved evidence and model output pass deterministic guardrail checks. If no authorized evidence remains, the graph returns a no-evidence response instead of guessing.",why:"This creates a fail-closed answer path: unsupported questions should not be answered as if the documents contained proof."}
 ];
-function RAGStepList({steps}:{steps:{title:string;what:string;why:string;evidence:string}[]}){
- return <div className="rag-step-list">{steps.map((step,i)=><article className="rag-step" key={step.title}><div className="rag-step-index">{String(i+1).padStart(2,"0")}</div><div className="rag-step-copy"><h4>{step.title}</h4><p><b>What happens</b> — {step.what}</p><p><b>Why this choice</b> — {step.why}</p><span className="rag-evidence">{step.evidence}</span></div></article>)}</div>;
+function RAGStepList({steps}:{steps:{title:string;what:string;why:string}[]}){
+ return <div className="rag-step-list">{steps.map((step,i)=><article className="rag-step" key={step.title}><div className="rag-step-index">{String(i+1).padStart(2,"0")}</div><div className="rag-step-copy"><h4>{step.title}</h4><p><b>What happens</b> — {step.what}</p><p><b>Why this choice</b> — {step.why}</p></div></article>)}</div>;
 }
 function ChanduRAGProjectDetails(){
  return <div className="workspace-project-detail">
