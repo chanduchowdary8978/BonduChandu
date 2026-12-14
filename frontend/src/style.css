@@ -2043,3 +2043,26 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
 @keyframes nvidia-hub-float{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-5px) rotateY(12deg)}}
 @media(max-width:760px){.main .ai-hub-panels{grid-template-columns:1fr}.main .ai-hub-panel{min-height:230px;border-radius:20px}.main .ai-hub-empty{min-height:48vh;padding:30px 18px}}
 @media(prefers-reduced-motion:reduce){.main .ai-hub-panel,.main .ai-hub-panel::after,.main .nvidia-hub-logo{transition:none;animation:none}}
+
+
+/* Workspace project shelf: compact video-style preview, no empty framed canvas. */
+.main .workspace-project-area{position:relative;min-height:0;padding-top:42px}
+.main .workspace-video-card{display:flex;width:min(360px,100%);flex-direction:column;align-items:stretch;gap:0;padding:0;border:0;border-radius:14px;background:transparent;color:var(--text);text-align:left;cursor:pointer;overflow:hidden;transition:transform .24s ease}
+.main .workspace-video-card:hover{transform:translateY(-4px)}
+.main .workspace-video-thumb{position:relative;display:block;aspect-ratio:16/10;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#eef4f8;box-shadow:0 8px 22px rgba(15,35,45,.09)}
+.main .workspace-video-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .35s ease}
+.main .workspace-video-card:hover .workspace-video-thumb img{transform:scale(1.035)}
+.main .workspace-play{position:absolute;right:12px;bottom:12px;display:grid;width:38px;height:38px;place-items:center;border-radius:50%;background:rgba(12,31,49,.88);color:white;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.main .workspace-video-meta{display:grid;gap:6px;padding:12px 2px 2px}
+.main .workspace-video-title{color:var(--text);font:700 17px/1.25 'Space Grotesk',sans-serif}
+.main .workspace-video-description{color:var(--muted);font-size:11px;line-height:1.55}
+.main .workspace-video-hint{margin-top:3px;color:var(--accent-strong);font:700 9px/1.4 'JetBrains Mono',monospace;letter-spacing:.1em}
+.main .workspace-project-detail{display:block;padding:0;margin:0}
+.main .workspace-project-back{display:block;margin:0 0 16px;padding:0;border:0;background:transparent;color:var(--muted);font:600 12px 'Inter',sans-serif;cursor:pointer}
+.main .workspace-architecture-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:top center;border:0;border-radius:0;background:transparent;box-shadow:none}
+.main .workspace-project-caption{max-width:1040px;margin:22px auto 0;padding:0 0 12px}
+.main .workspace-project-caption h1{margin:6px 0 10px;color:var(--text);font:700 clamp(26px,3vw,38px)/1.12 'Space Grotesk',sans-serif}
+.main .workspace-project-caption p{max-width:900px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.main .workspace-project-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.main .workspace-project-tags span{padding:6px 9px;border:1px solid var(--line);border-radius:7px;color:var(--text);font-size:10px;font-weight:600}
+@media(max-width:640px){.main .workspace-video-card{width:min(100%,420px)}.main .workspace-project-caption{margin-top:16px}.main .workspace-architecture-image{width:100%}}
