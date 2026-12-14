@@ -2018,3 +2018,28 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
 @keyframes nvidia-hero-arrive{0%{opacity:0;transform:perspective(500px) rotateY(-100deg) scale(.55)}70%{opacity:1;transform:perspective(500px) rotateY(18deg) scale(1.06)}100%{opacity:1;transform:perspective(500px) rotateY(0) scale(1)}}
 @keyframes ai-tab-title-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.sidebar .nvidia-nav-mark,.main .nvidia-hero-mark,.main .ai-empty-heading h1,.main .nvidia-empty-content h1{animation:none!important;transition:none!important}}
+
+
+/* AI Things hub: two large, soft-edged clickable destinations. */
+.main .ai-things-hub{min-height:68vh}
+.main .ai-hub-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:24px}
+.main .ai-hub-panel{position:relative;display:flex;min-height:clamp(260px,34vw,410px);flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;overflow:hidden;padding:clamp(24px,3.5vw,46px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,var(--surface),var(--surface-raised));color:var(--text);text-align:left;cursor:pointer;box-shadow:0 12px 34px rgba(15,35,45,.055);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.main .ai-hub-panel::after{position:absolute;inset:auto -45px -90px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,var(--hub-glow,rgba(31,145,133,.13)),transparent 68%);content:"";pointer-events:none;transition:transform .45s ease}
+.main .ai-hub-panel:hover{transform:translateY(-5px);border-color:var(--accent-strong);box-shadow:0 18px 44px rgba(15,35,45,.10)}
+.main .ai-hub-panel:hover::after{transform:scale(1.25)}
+.main .workspace-hub{--hub-glow:rgba(24,145,132,.16)}
+.main .nvidia-hub{--hub-glow:rgba(118,185,0,.2);border-color:rgba(118,185,0,.22)}
+.main .ai-hub-kicker{color:var(--muted);font:700 10px/1.5 'JetBrains Mono',monospace;letter-spacing:.16em}
+.main .ai-hub-title{color:var(--text);font:700 clamp(27px,3vw,42px)/1.12 'Space Grotesk',sans-serif}
+.main .ai-hub-open{display:inline-flex;align-items:center;gap:7px;margin-top:14px;color:var(--accent-strong);font-size:12px;font-weight:700}
+.main .nvidia-hub .ai-hub-open{color:#589400}
+.main .nvidia-hub-logo{display:grid;place-items:center;width:68px;height:68px;border:1px solid rgba(118,185,0,.28);border-radius:20px;background:rgba(118,185,0,.08);animation:nvidia-hub-float 3.5s ease-in-out infinite}
+.main .nvidia-hub-logo img{width:42px;height:42px;object-fit:contain}
+.main .ai-hub-empty{position:relative;display:grid;min-height:52vh;place-content:center;justify-items:center;gap:18px;border:1px solid var(--line);border-radius:24px;background:var(--surface);padding:40px}
+.main .ai-hub-empty h1{margin:0;color:var(--text);font:700 clamp(30px,4vw,48px)/1.1 'Space Grotesk',sans-serif;animation:ai-tab-title-in .55s ease both}
+.main .ai-hub-back{position:absolute;top:20px;left:22px;border:0;background:transparent;color:var(--muted);font:600 12px 'Inter',sans-serif;cursor:pointer}
+.main .ai-hub-empty .nvidia-hub-logo.large{width:94px;height:94px;border-radius:26px}
+.main .ai-hub-empty .nvidia-hub-logo.large img{width:58px;height:58px}
+@keyframes nvidia-hub-float{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-5px) rotateY(12deg)}}
+@media(max-width:760px){.main .ai-hub-panels{grid-template-columns:1fr}.main .ai-hub-panel{min-height:230px;border-radius:20px}.main .ai-hub-empty{min-height:48vh;padding:30px 18px}}
+@media(prefers-reduced-motion:reduce){.main .ai-hub-panel,.main .ai-hub-panel::after,.main .nvidia-hub-logo{transition:none;animation:none}}
