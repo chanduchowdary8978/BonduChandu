@@ -17,7 +17,7 @@ const simple=(slug:string,color?:string)=>({url:`https://cdn.simpleicons.org/${s
 const skillIcons:Record<string,SkillIcon>={
   'C':dev('c/c-original.svg'),'C++':dev('cplusplus/cplusplus-original.svg'),'Python':dev('python/python-original.svg'),'R':dev('r/r-original.svg'),
   'Linux':dev('linux/linux-original.svg'),'Bash':dev('bash/bash-original.svg'),'CUDA':simple('nvidia','76B900'),
-  'LangChain':simple('langchain','1C3C3C'),'LangGraph':{url:`${import.meta.env.BASE_URL}images/langgraph.svg`,kind:'brand'},'ChromaDB':simple('chroma','5B42F3'),
+  'LangChain':simple('langchain','1C3C3C'),'LangGraph':simple('langgraph','1C3C3C'),'ChromaDB':simple('chroma','5B42F3'),
   'Qdrant':simple('qdrant','DC244C'),'Ollama':simple('ollama','222222'),'Pydantic':{url:'https://raw.githubusercontent.com/pydantic/brand/main/pydantic-logo-square-1000px-transparent.svg',kind:'brand'},
   'FastAPI':dev('fastapi/fastapi-original.svg'),'Docker':dev('docker/docker-original.svg'),'MySQL':dev('mysql/mysql-original.svg'),'SQLite':dev('sqlite/sqlite-original.svg'),
   'Git':dev('git/git-original.svg'),'GitHub':dev('github/github-original.svg'),'CMake':dev('cmake/cmake-original.svg'),
