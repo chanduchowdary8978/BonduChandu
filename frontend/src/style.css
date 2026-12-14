@@ -2357,3 +2357,64 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
 /* Header identity without the brand mark or its separator. */
 .topbar-brand-mark{display:none!important}
 .top-identity{padding-left:0!important;border-left:0!important}
+
+
+/* Brand-free sidebar with an integrated, consistent navigation control. */
+.sidebar-brand,
+.sidebar-brand img,
+.topbar-brand-mark{display:none!important}
+.sidepanel-control{
+  display:flex!important;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  width:100%;
+  min-height:44px;
+  margin:0 0 20px;
+  padding:0 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface-raised);
+  color:var(--text);
+  font:600 12px/1.2 'Inter',sans-serif;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.sidepanel-control:hover{
+  background:var(--surface);
+  border-color:var(--accent);
+}
+.sidepanel-control:active{transform:scale(.985)}
+.sidepanel-control svg{flex:0 0 18px;opacity:.82}
+.sidepanel-mobile-icon{display:none}
+.shell.sidebar-collapsed .sidepanel-control-label{display:none}
+@media(min-width:721px){
+  .shell.sidebar-collapsed .sidepanel-control{
+    width:48px!important;
+    min-height:44px;
+    height:44px;
+    margin:0 auto 16px!important;
+    padding:0!important;
+    justify-content:center!important;
+  }
+  .shell.sidebar-collapsed .sidepanel-control svg{margin:0!important}
+}
+@media(max-width:720px){
+  .sidepanel-control{
+    position:sticky!important;
+    top:0!important;
+    align-self:flex-end!important;
+    flex:0 0 42px!important;
+    width:42px!important;
+    min-height:42px!important;
+    height:42px!important;
+    margin:10px 12px 14px auto!important;
+    padding:0!important;
+    justify-content:center!important;
+    z-index:6!important;
+    background:var(--surface-raised)!important;
+  }
+  .sidepanel-control-label{display:none!important}
+  .sidepanel-desktop-icon{display:none!important}
+  .sidepanel-mobile-icon{display:block!important}
+}
