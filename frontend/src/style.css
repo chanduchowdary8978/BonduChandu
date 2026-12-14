@@ -2893,3 +2893,20 @@ footer p,footer small{color:var(--muted)!important}.footer-links a{color:var(--t
 .skill-mark-wrap.skill-mark-concept svg{width:29px!important;height:29px!important;color:var(--skill-icon-tint,#6477db)!important;stroke:var(--skill-icon-tint,#6477db)!important;fill:none!important;filter:none!important}
 .skill-mark-wrap.skill-mark-brand{background:transparent!important;border:0!important;box-shadow:none!important}
 :root[data-theme="dark"] .skill-mark-wrap,:root[data-theme="light"] .skill-mark-wrap{background:transparent!important;border:0!important;box-shadow:none!important}
+
+
+/* Theme-specific skill marks: preserve original artwork in light mode;
+   use colourful semantic vector glyphs in dark mode for reliable contrast. */
+.skill-logo-dark{display:none;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;
+  color:var(--skill-icon-tint,#5b9cff);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--skill-icon-tint,#5b9cff) 20%,transparent),rgba(124,58,237,.13));
+  border:1px solid color-mix(in srgb,var(--skill-icon-tint,#5b9cff) 42%,transparent);
+  box-shadow:0 3px 12px color-mix(in srgb,var(--skill-icon-tint,#5b9cff) 16%,transparent);
+}
+.skill-logo-dark svg{display:block;stroke:currentColor;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--skill-icon-tint,#5b9cff) 24%,transparent))}
+:root[data-theme="dark"] .skill-mark-wrap .skill-logo-light{display:none!important}
+:root[data-theme="dark"] .skill-mark-wrap .skill-logo-dark{display:flex!important}
+:root[data-theme="dark"] .skill-mark-wrap{width:36px!important;height:36px!important;flex:0 0 36px!important;overflow:visible!important}
+:root[data-theme="dark"] .skill-mark-wrap .skill-logo-dark{width:34px;height:34px}
+:root[data-theme="light"] .skill-mark-wrap .skill-logo-dark{display:none!important}
+:root[data-theme="light"] .skill-mark-wrap .skill-logo-light{display:block}
