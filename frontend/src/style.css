@@ -2352,3 +2352,8 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
  .main .project-grid-featured .tags{gap:7px}
  .main .project-grid-featured .tags span{min-height:33px;padding:7px 10px;font-size:11px}
 }
+
+
+/* Header identity without the brand mark or its separator. */
+.topbar-brand-mark{display:none!important}
+.top-identity{padding-left:0!important;border-left:0!important}
