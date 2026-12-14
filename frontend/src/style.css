@@ -2562,3 +2562,10 @@ footer p,footer small{color:var(--muted)!important}.footer-links a{color:var(--t
 :root[data-theme="dark"] [class*="muted"]{color:var(--muted)}
 :root[data-theme="light"] [class*="muted"]{color:var(--muted)}
 ::selection{background:var(--accent-soft);color:var(--text)}
+
+
+/* Contrast fix: the engineering statement sits on its own dark gradient panel. */
+.main .home-hiring-note h2{color:#f4fffc!important}
+.main .home-hiring-note h2 em{color:#79e6d1!important}
+.main .home-hiring-note p{color:#c2d8d7!important}
+.main .home-hiring-note .home-section-eyebrow{color:#79e6d1!important}
