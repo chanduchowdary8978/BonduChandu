@@ -1,0 +1,18 @@
+{
+  "name": "Bondu Chandu | AI & Systems Engineering",
+  "short_name": "Bondu Chandu",
+  "description": "AI engineering, C++/CUDA performance and systems engineering portfolio.",
+  "start_url": "/BonduChandu/",
+  "scope": "/BonduChandu/",
+  "display": "standalone",
+  "background_color": "#17191e",
+  "theme_color": "#17191e",
+  "icons": [
+    {
+      "src": "/BonduChandu/images/bondu-chandu-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
