@@ -52,7 +52,7 @@ const localSkillAssets:Record<string,SkillIcon>={
  'Hugging Face':localSkill('hugging-face'),'PostgreSQL':localSkill('postgresql'),
  'FastAPI':localSkill('fastapi'),'Windows Subsystem for Linux':localSkill('linux'),
  'Concurrency':localSkill('concurrency'),'pypdf':localSkill('technical-concept'),
- 'PyMuPDF':localSkill('technical-concept'),'python-docx':localSkill('technical-concept')
+ 'PyMuPDF':localSkill('technical-concept'),'python-docx':localSkill('technical-concept'),
 };
 const skillGlyphs:Record<string,typeof Code2>={
   'SQL':Database,'Data Structures and Algorithms':GitBranch,'Object-Oriented Programming':Code2,'Operating Systems':Monitor,
