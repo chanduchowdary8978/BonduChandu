@@ -30,6 +30,30 @@ const skillIcons:Record<string,SkillIcon>={
   'OpenAI API':simple('openai','412991'),'NVIDIA API':simple('nvidia','76B900'),
   'PowerShell':simple('powershell','5391FE')
 };
+const localSkill=(file:string)=>({url:`${import.meta.env.BASE_URL}images/skills/${file}.svg`,kind:'brand' as const});
+const localSkillAssets:Record<string,SkillIcon>={
+ 'C':localSkill('c'),'C++':localSkill('cpp'),'Python':localSkill('python'),
+ 'CUDA':localSkill('cuda'),'RAG':localSkill('retrieval-augmented-generation'),'LLMs':localSkill('large-language-models'),
+ 'Agentic AI':localSkill('agent-workflows'),'Prompt Engineering':localSkill('prompt-engineering'),
+ 'Sentence Transformers':localSkill('neural-networks'),'LLM Evaluation':localSkill('model-evaluation'),
+ 'SQL':localSkill('sql'),'Deep Learning':localSkill('deep-learning'),'Time-Series Analysis':localSkill('time-series-forecasting'),
+ 'Data Structures and Algorithms':localSkill('data-structures-and-algorithms'),
+ 'Object-Oriented Programming':localSkill('object-oriented-programming'),'Operating Systems':localSkill('operating-systems'),
+ 'Computer Architecture':localSkill('computer-architecture'),'Computer Networks':localSkill('computer-networks'),
+ 'DBMS':localSkill('dbms'),'Multithreading':localSkill('multithreading'),
+ 'Distributed Systems':localSkill('distributed-systems'),'Parallel Computing':localSkill('parallel-computing'),
+ 'GPU Computing':localSkill('gpu-computing'),'HPC':localSkill('high-performance-computing'),
+ 'Linux':localSkill('linux'),'CUDA Optimization':localSkill('cuda'),
+ 'Performance Profiling':localSkill('performance-profiling'),'Benchmarking':localSkill('benchmarking'),
+ 'Numerical and Matrix Computations':localSkill('matrix-computations'),
+ 'REST APIs':localSkill('rest-apis'),'Docker':localSkill('docker'),'MySQL':localSkill('mysql'),
+ 'Git':localSkill('git'),'GitHub':localSkill('github'),'Pandas':localSkill('pandas'),
+ 'PyTorch':localSkill('pytorch'),'TensorFlow/Keras':localSkill('keras'),'XGBoost':localSkill('xgboost'),
+ 'Hugging Face':localSkill('hugging-face'),'PostgreSQL':localSkill('postgresql'),
+ 'FastAPI':localSkill('fastapi'),'Windows Subsystem for Linux':localSkill('linux'),
+ 'Concurrency':localSkill('concurrency'),'pypdf':localSkill('technical-concept'),
+ 'PyMuPDF':localSkill('technical-concept'),'python-docx':localSkill('technical-concept')
+};
 const skillGlyphs:Record<string,typeof Code2>={
   'SQL':Database,'Data Structures and Algorithms':GitBranch,'Object-Oriented Programming':Code2,'Operating Systems':Monitor,
   'Computer Architecture':Cpu,'Computer Networks':Network,'System Design':Workflow,'DBMS':Database,
@@ -77,14 +101,14 @@ const skillInitials:Record<string,string>={
   'Pydantic':'P','FastAPI':'API','Docker':'D','MySQL':'My','SQLite':'Sq','Git':'Git','GitHub':'GH','CMake':'CM'
 };
 function SkillMark({name}:{name:string}){
-  const icon=skillIcons[name];
+  const icon=localSkillAssets[name]??skillIcons[name];
   const [failed,setFailed]=useState(false);
   useEffect(()=>setFailed(false),[name,icon?.url]);
-  const Glyph=skillGlyphs[name]??Code2;
+  const Glyph=skillGlyphs[name]??Sparkles;
   const tint=skillColors[name]??'#3976C5';
   return <span className={`skill-mark-wrap ${icon?.kind==='brand'?'skill-mark-brand':'skill-mark-concept'}`}
     style={{color:tint,backgroundColor:`${tint}14`,borderColor:`${tint}35`}}>
-    {icon?.url&&!failed?<img className="skill-logo" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:skillGlyphs[name]?<Glyph size={20} strokeWidth={2.25}/>:<span className="skill-mark-initials" style={{color:tint}}>{skillInitials[name]??name.slice(0,2).toUpperCase()}</span>}
+    {icon?.url&&!failed?<img className="skill-logo" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<Glyph size={20} strokeWidth={2.25}/>
   </span>;
 }
 const suggestions=['Explain my CppML project and its performance results.','What did I work on during my ISRO internship?','How did I use LSTM for atmospheric forecasting?','Explain my Adaptive Plastic Neural Networks research.','What is my experience with CUDA and GPU computing?','Describe my Local SGD distributed training work.','How did I reduce communication rounds in Local SGD?','Explain my distributed fraud detection project.','What metrics did my fraud detection model achieve?','Tell me about my thermal throttling prediction project.','Which programming languages do I use?','What are my systems and architecture skills?','What machine learning frameworks have I used?','What is my experience with generative AI and RAG?','What HPC and performance engineering work have I done?','Which projects demonstrate C++ expertise?','Which projects demonstrate distributed systems knowledge?','What is my current degree and academic background?','What are my CGPAs?','What was my GATE 2026 rank?','Summarize my strongest technical achievements.','What tools and frameworks do I work with?','What kind of engineering problems do I focus on?','How does my research connect to practical engineering?','Give me a concise professional introduction.'];
