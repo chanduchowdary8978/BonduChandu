@@ -49,33 +49,32 @@ export const STATIC_DATA = {
     "summary": "M.Tech student at NIT Jalandhar with a strong foundation in C/C++, Python, Data Structures and Algorithms, and core Computer Science fundamentals. Experienced in building GPU-accelerated applications, distributed computing systems, and performance-oriented software. Hands-on experience with Machine Learning, Generative AI, LLM-based applications, and backend development. Interested in designing scalable, efficient, and reliable software systems."
   },
   "skills": {
-    "Generative AI and LLM Engineering": [
+    "Generative AI & LLM Engineering": [
       "LLMs", "RAG", "Agentic AI", "LangChain", "LangGraph", "Prompt Engineering",
       "Embeddings", "Vector Search", "ChromaDB", "Qdrant", "Sentence Transformers",
       "Ollama", "Pydantic", "Structured Outputs", "Guardrails", "LLM Evaluation",
       "OpenAI API", "NVIDIA API"
     ],
     "Programming Languages": ["C", "C++", "Python", "SQL", "R"],
-    "Performance Engineering": [
-      "CUDA Optimization", "Performance Profiling", "Benchmarking",
-      "Numerical and Matrix Computations"],
+    "Machine Learning & Data Science": [
+      "PyTorch", "TensorFlow/Keras", "Scikit-learn", "XGBoost", "NumPy", "Pandas",
+      "Deep Learning", "Time-Series Analysis"
+    ],
     "Computer Science Fundamentals": [
       "Data Structures and Algorithms", "Object-Oriented Programming", "Operating Systems",
       "Computer Architecture", "Computer Networks", "System Design", "DBMS"
     ],
-    "Systems and Computing": [
+    "Systems, GPU & Performance": [
       "Multithreading", "Distributed Systems", "Parallel Computing", "Linux", "Bash",
-      "GPU Computing", "CUDA", "HPC", "Windows Subsystem for Linux", "PowerShell"
+      "GPU Computing", "CUDA", "HPC", "Windows Subsystem for Linux", "PowerShell",
+      "CUDA Optimization", "Performance Profiling", "Benchmarking",
+      "Numerical and Matrix Computations"
     ],
-    "Backend and Software Development": [
-      "FastAPI", "REST APIs", "Docker",
-      "MySQL", "SQLite", "PostgreSQL", "Git", "GitHub", "CMake", "VS Code"],
-    "Machine Learning": [
-      "PyTorch", "TensorFlow/Keras", "Scikit-learn", "XGBoost", "NumPy", "Pandas",
-      "Deep Learning", "Time-Series Analysis"
+    "Backend & Data Engineering": [
+      "FastAPI", "REST APIs", "Docker", "MySQL", "SQLite", "PostgreSQL",
+      "Git", "GitHub", "CMake", "VS Code", "pypdf", "PyMuPDF", "python-docx"
     ],
-    "Cloud & Data Infrastructure": ["AWS S3", "Qdrant Cloud"],
-    "Document Processing": ["pypdf", "PyMuPDF", "python-docx"]
+    "Cloud Infrastructure": ["AWS S3", "Qdrant Cloud"]
   },
   "projects": [
     {
