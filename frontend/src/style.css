@@ -2281,3 +2281,10 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
  .main .portfolio-footer{padding:30px 22px 20px}
 }
 @media(prefers-reduced-motion:reduce){.main .home-featured-card{transition:none}}
+
+
+/* Source-code actions: make claims verifiable with a single click. */
+.main .case-repository-link,.main .experience-repository-link{display:inline-flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin-top:16px;padding:11px 14px;border:1px solid var(--accent-strong);border-radius:9px;background:var(--surface-raised);color:var(--accent-strong);font-size:11px;font-weight:750;transition:background .18s ease,transform .18s ease}
+.main .case-repository-link:hover,.main .experience-repository-link:hover{transform:translateY(-1px);background:var(--surface)}
+.main .experience-repository-link{margin-top:17px}
+@media(max-width:560px){.main .case-repository-link,.main .experience-repository-link{width:100%;justify-content:center}}
