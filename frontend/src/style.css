@@ -2066,3 +2066,56 @@ button:active,.primary-btn:active,.secondary-btn:active{transform:scale(.965)}
 .main .workspace-project-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
 .main .workspace-project-tags span{padding:6px 9px;border:1px solid var(--line);border-radius:7px;color:var(--text);font-size:10px;font-weight:600}
 @media(max-width:640px){.main .workspace-video-card{width:min(100%,420px)}.main .workspace-project-caption{margin-top:16px}.main .workspace-architecture-image{width:100%}}
+
+
+/* Workspace project card: clean editorial thumbnail; no play-button overlay. */
+.main .workspace-video-card{width:min(440px,100%);gap:0}
+.main .workspace-video-thumb{aspect-ratio:16/10;border-radius:10px}
+.main .workspace-video-thumb img{object-fit:contain;background:#f4f7fb}
+.main .workspace-video-meta{gap:8px;padding:14px 2px 4px}
+.main .workspace-video-title{font-size:21px}
+.main .workspace-video-description{font-size:14px;line-height:1.65}
+.main .workspace-video-hint{font-size:10px}
+.main .workspace-project-detail{width:100%;max-width:none}
+.main .rag-infographic-wrap{width:100%;margin:0 auto 26px}
+.main .workspace-architecture-image{width:100%;height:auto;display:block;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:transparent}
+.main .workspace-project-caption{max-width:1120px;margin:26px auto 34px;padding:0}
+.main .workspace-project-caption h1{font-size:clamp(32px,4vw,48px);margin:9px 0 14px}
+.main .workspace-project-caption p{max-width:1050px;font-size:16px;line-height:1.8}
+.main .workspace-project-tags{gap:9px;margin-top:20px}
+.main .workspace-project-tags span{font-size:12px;padding:8px 11px}
+.main .rag-explain-section{max-width:1120px;margin:52px auto 0}
+.main .rag-section-eyebrow{margin-bottom:10px;color:var(--accent-strong);font:700 10px/1.5 'JetBrains Mono',monospace;letter-spacing:.16em}
+.main .rag-explain-section h2,.main .rag-implementation-notes h2{margin:0 0 12px;color:var(--text);font:700 clamp(25px,3vw,34px)/1.2 'Space Grotesk',sans-serif}
+.main .rag-section-intro{max-width:900px;margin:0 0 24px;color:var(--muted);font-size:15px;line-height:1.8}
+.main .rag-step-list{display:grid;gap:0}
+.main .rag-step{display:grid;grid-template-columns:54px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.main .rag-step-index{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--surface-raised);color:var(--accent-strong);font:700 14px 'JetBrains Mono',monospace}
+.main .rag-step-copy h4{margin:0 0 10px;color:var(--text);font:700 18px/1.3 'Space Grotesk',sans-serif}
+.main .rag-step-copy p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.75}
+.main .rag-step-copy p b{color:var(--text)}
+.main .rag-evidence{display:inline-block;margin-top:4px;color:var(--accent-strong);font:600 10px/1.6 'JetBrains Mono',monospace;letter-spacing:.025em}
+.main .rag-design-decisions{margin-top:56px}
+.main .rag-decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.main .rag-decision-grid article{padding:20px 0;border-top:1px solid var(--line)}
+.main .rag-decision-grid h3{margin:0 0 8px;color:var(--text);font:700 17px 'Space Grotesk',sans-serif}
+.main .rag-decision-grid p{margin:0 0 9px;color:var(--muted);font-size:14px;line-height:1.75}
+.main .rag-decision-grid span{color:var(--accent-strong);font:600 10px/1.5 'JetBrains Mono',monospace}
+.main .rag-implementation-notes{max-width:1120px;margin:48px auto 20px;padding:24px 0;border-top:1px solid var(--line)}
+.main .rag-implementation-notes ul{display:grid;gap:12px;margin:16px 0 0;padding-left:20px}
+.main .rag-implementation-notes li{padding-left:4px;color:var(--muted);font-size:14px;line-height:1.75}
+.main .rag-implementation-notes li b{color:var(--text)}
+@media(max-width:720px){
+ .main .workspace-video-card{width:min(100%,440px)}
+ .main .workspace-video-title{font-size:19px}
+ .main .workspace-video-description{font-size:13px}
+ .main .workspace-project-caption{margin:20px auto 26px;padding:0 2px}
+ .main .workspace-project-caption p{font-size:14px}
+ .main .rag-explain-section{margin-top:38px}
+ .main .rag-step{grid-template-columns:38px minmax(0,1fr);gap:11px;padding:18px 0}
+ .main .rag-step-index{width:34px;height:34px;border-radius:10px;font-size:12px}
+ .main .rag-step-copy h4{font-size:16px}
+ .main .rag-step-copy p{font-size:13px}
+ .main .rag-decision-grid{grid-template-columns:1fr}
+ .main .rag-implementation-notes li{font-size:13px}
+}
