@@ -34,7 +34,7 @@ const localSkill=(file:string)=>({url:`${import.meta.env.BASE_URL}images/skills/
 const localSkillAssets:Record<string,SkillIcon>={
  'C':localSkill('c'),'C++':localSkill('cpp'),'Python':localSkill('python'),
  'CUDA':localSkill('cuda'),'RAG':localSkill('retrieval-augmented-generation'),'LLMs':localSkill('large-language-models'),
- 'Agentic AI':localSkill('agent-workflows'),'LangGraph':localSkill('agent-workflows'),'Prompt Engineering':localSkill('prompt-engineering'),
+ 'Agentic AI':localSkill('agent-workflows'),'LangGraph':localSkill('langgraph'),'LangChain':localSkill('langchain'),'ChromaDB':localSkill('chromadb'),'Ollama':localSkill('ollama'),'Prompt Engineering':localSkill('prompt-engineering'),
  'Sentence Transformers':localSkill('neural-networks'),'LLM Evaluation':localSkill('model-evaluation'),
  'SQL':localSkill('sql'),'Deep Learning':localSkill('deep-learning'),'Time-Series Analysis':localSkill('time-series-forecasting'),
  'Data Structures and Algorithms':localSkill('data-structures-and-algorithms'),
