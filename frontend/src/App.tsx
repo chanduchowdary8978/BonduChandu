@@ -46,7 +46,7 @@ const skillGlyphs:Record<string,typeof Code2>={
   'Windows Subsystem for Linux':Terminal,'Boto3':Database,'Uvicorn':Server,
   'PySide6':Monitor,'Google Benchmark':Gauge,'GoogleTest':ShieldCheck,
   'Eigen':Calculator,'vcpkg':Box,'Ninja':Workflow,'MSVC':Code2,'pytest':ShieldCheck,
-  'GitHub Actions':Workflow,'pypdf':FileText,'PyMuPDF':FileSearch,'python-docx':FileText
+  'GitHub Actions':Workflow,'pybind11':Braces,'pypdf':FileText,'PyMuPDF':FileSearch,'python-docx':FileText
 };
 const skillColors:Record<string,string>={
   'C':'#2563EB','C++':'#2563EB','Python':'#3776AB','R':'#276DC3','Linux':'#E95420','Bash':'#16A34A',
@@ -72,7 +72,7 @@ const skillColors:Record<string,string>={
   'AWS S3':'#569A31','Boto3':'#E6A23C','Qdrant Cloud':'#DC244C',
   'OpenAI API':'#412991','NVIDIA API':'#76B900','Uvicorn':'#4051B5',
   'PySide6':'#41CD52','PyInstaller':'#E34F26','Google Benchmark':'#4285F4',
-  'GoogleTest':'#4285F4','Eigen':'#00599C','vcpkg':'#154F9B','Ninja':'#246BCE',
+  'GoogleTest':'#4285F4','Eigen':'#00599C','pybind11':'#3776AB','vcpkg':'#154F9B','Ninja':'#246BCE',
   'MSVC':'#5C2D91','pytest':'#0A9EDC','GitHub Actions':'#2088FF',
   'PowerShell':'#5391FE','pypdf':'#B23A48','PyMuPDF':'#009688','python-docx':'#3776AB'
 };
@@ -82,7 +82,7 @@ const skillInitials:Record<string,string>={
   'PostgreSQL':'Pg','Hugging Face':'HF','Kotlin':'Kt','Android':'An','VS Code':'VS',
   'AWS S3':'S3','Boto3':'B3','Qdrant Cloud':'Q','OpenAI API':'AI','NVIDIA API':'NV',
   'Uvicorn':'Uv','PySide6':'P6','PyInstaller':'PI','Google Benchmark':'GB',
-  'GoogleTest':'GT','Eigen':'Eg','vcpkg':'vp','Ninja':'Nj','MSVC':'VC',
+  'GoogleTest':'GT','Eigen':'Eg','pybind11':'py,'vcpkg':'vp','Ninja':'Nj','MSVC':'VC',
   'pytest':'pt','GitHub Actions':'GA','PowerShell':'PS','pypdf':'PDF',
   'PyMuPDF':'Mu','python-docx':'Doc','LangChain':'LC','LangGraph':'LG','ChromaDB':'Ch','Qdrant':'Q','Ollama':'O',
   'Pydantic':'P','FastAPI':'API','Docker':'D','MySQL':'My','SQLite':'Sq','Git':'Git','GitHub':'GH','CMake':'CM'
