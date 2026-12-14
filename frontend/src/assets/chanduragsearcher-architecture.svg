@@ -1,64 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc">
-<title id="title">ChanduRAGSearcher system architecture</title><desc id="desc">Architecture showing document upload and ingestion through S3, parsing, chunking, OpenAI embeddings and Qdrant, plus LangGraph retrieval and response generation with NVIDIA Nemotron and OpenAI fallback.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1251" height="693" viewBox="0 0 1251 693">
 <defs>
- <linearGradient id="head" x2="1" y2="1"><stop stop-color="#102b50"/><stop offset="1" stop-color="#174c78"/></linearGradient>
- <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#eef5f8"/></linearGradient>
- <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2877bb"/></marker>
- <marker id="arrg" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b887b"/></marker>
+ <linearGradient id="top" x2="1" y2="0"><stop stop-color="#123d70"/><stop offset="1" stop-color="#174d83"/></linearGradient>
  <style>
- .h{font:700 27px Arial,sans-serif;fill:#14283d}.sub{font:16px Arial,sans-serif;fill:#526779}.num{font:700 25px Arial,sans-serif;fill:white}.title{font:700 23px Arial,sans-serif;fill:#183047}.body{font:17px Arial,sans-serif;fill:#24394c}.small{font:15px Arial,sans-serif;fill:#526779}.tiny{font:13px Arial,sans-serif;fill:#526779}.panel{stroke-width:2;rx:18}.node{stroke-width:1.6;rx:14}.arrow{stroke:#2877bb;stroke-width:4;fill:none;marker-end:url(#arr)}.flow{stroke:#0b887b;stroke-width:3.5;fill:none;marker-end:url(#arrg)}
+ .t{font:700 19px Arial,sans-serif;fill:#1b3047}.b{font:14px Arial,sans-serif;fill:#293d50}.s{font:12px Arial,sans-serif;fill:#526477}.n{font:700 20px Arial,sans-serif;fill:white}.bar{font:700 17px Arial,sans-serif;fill:white}.panel{stroke-width:1.5}.box{stroke-width:1.2}.arr{stroke:#2875b7;stroke-width:3;fill:none;marker-end:url(#a)}.flow{stroke:#168b7d;stroke-width:3;fill:none;marker-end:url(#g)}
  </style>
+ <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2875b7"/></marker>
+ <marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#168b7d"/></marker>
 </defs>
-<rect width="1600" height="1080" fill="url(#bg)"/>
-<rect x="120" y="24" width="1360" height="90" rx="22" fill="url(#head)"/>
-<text x="800" y="65" text-anchor="middle" style="font:700 39px Arial;fill:white">ChanduRAGSearcher — System Architecture</text>
-<text x="800" y="93" text-anchor="middle" style="font:17px Arial;fill:#dceafa">Document ingestion  •  Retrieval-augmented generation  •  Agent workflow</text>
-<!-- top entry -->
-<rect class="panel" x="32" y="142" width="465" height="205" fill="#e9f4ff" stroke="#4b9bd5"/>
-<circle cx="70" cy="180" r="25" fill="#1769aa"/><text class="num" x="70" y="189" text-anchor="middle">1</text>
-<text class="title" x="110" y="188">User / Browser UI</text>
-<rect x="60" y="214" width="116" height="90" rx="10" fill="#fff" stroke="#8bb9db" stroke-width="2"/>
-<rect x="70" y="224" width="96" height="64" rx="5" fill="#dcecff"/>
-<path d="M80 240h70M80 253h58M80 266h65" stroke="#4384bd" stroke-width="5" stroke-linecap="round"/>
-<text class="body" x="198" y="238">FastAPI-served web interface</text><text class="small" x="198" y="266">Upload PDF / DOCX / TXT</text><text class="small" x="198" y="291">Ask questions about documents</text><text class="small" x="198" y="316">View documents and approvals</text>
-<rect class="panel" x="566" y="142" width="468" height="205" fill="#e8f8f3" stroke="#2caa8b"/>
-<circle cx="605" cy="180" r="25" fill="#159675"/><text class="num" x="605" y="189" text-anchor="middle">2</text>
-<text class="title" x="646" y="188">FastAPI REST API</text><text x="600" y="238" style="font:700 34px Arial;fill:#11866e">FastAPI</text>
-<text class="body" x="600" y="275">POST  /api/documents/uploads</text><text class="body" x="600" y="302">POST  /api/documents/complete</text><text class="body" x="600" y="329">POST  /api/chat  •  GET /api/documents</text>
-<rect class="panel" x="1102" y="142" width="466" height="205" fill="#edf3ff" stroke="#638bd0"/>
-<circle cx="1140" cy="180" r="25" fill="#356db9"/><text class="num" x="1140" y="189" text-anchor="middle">3</text><text class="title" x="1180" y="188">Application operations</text>
-<g><rect x="1128" y="216" width="125" height="92" rx="13" fill="#fff" stroke="#b9cce8"/><text x="1190" y="252" text-anchor="middle" style="font:700 18px Arial;fill:#2768ae">UPLOAD</text><text class="small" x="1190" y="280" text-anchor="middle">Documents</text></g>
-<g><rect x="1265" y="216" width="125" height="92" rx="13" fill="#fff" stroke="#b9cce8"/><text x="1327" y="252" text-anchor="middle" style="font:700 18px Arial;fill:#2768ae">CHAT</text><text class="small" x="1327" y="280" text-anchor="middle">Ask / retrieve</text></g>
-<g><rect x="1402" y="216" width="140" height="92" rx="13" fill="#fff" stroke="#b9cce8"/><text x="1472" y="252" text-anchor="middle" style="font:700 18px Arial;fill:#2768ae">APPROVALS</text><text class="small" x="1472" y="280" text-anchor="middle">HITL</text></g>
-<path class="arrow" d="M497 244H558"/><path class="arrow" d="M1034 244H1094"/>
-<!-- ingestion path -->
-<rect x="32" y="375" width="1536" height="338" rx="22" fill="#f1fbf8" stroke="#1b9d87" stroke-width="2"/>
-<rect x="54" y="392" width="390" height="43" rx="12" fill="#087d70"/><text x="249" y="421" text-anchor="middle" style="font:700 22px Arial;fill:white">DOCUMENT INGESTION PATH</text>
-<text class="sub" x="468" y="420">Original file → extract → chunks → vectors</text>
-<!-- nodes 4-8 -->
+<rect width="1251" height="693" fill="#f8fbff"/>
+<rect x="88" y="5" width="1075" height="75" rx="20" fill="url(#top)"/>
+<text x="625" y="38" text-anchor="middle" style="font:700 31px Arial;fill:white">ChanduRAGSearcher — System Architecture</text>
+<text x="625" y="64" text-anchor="middle" style="font:16px Arial;fill:#e3efff">Document Ingestion • Retrieval-Augmented Generation • Agent Workflow</text>
+<!-- top API row -->
+<rect class="panel" x="16" y="94" width="374" height="165" rx="17" fill="#eaf4ff" stroke="#5596c9"/>
+<circle cx="47" cy="125" r="21" fill="#246fae"/><text class="n" x="47" y="132" text-anchor="middle">1</text>
+<text class="t" x="79" y="132">User / Browser UI</text>
+<rect x="39" y="151" width="94" height="83" rx="10" fill="#fff" stroke="#9dc4e4"/><rect x="49" y="162" width="74" height="59" rx="5" fill="#dcecff"/>
+<path d="M60 176h53M60 188h45M60 200h50" stroke="#4388bf" stroke-width="4" stroke-linecap="round"/>
+<text class="b" x="150" y="166">FastAPI-served web interface</text><text class="s" x="150" y="190">Upload PDF / DOCX / TXT</text><text class="s" x="150" y="211">Ask questions about documents</text><text class="s" x="150" y="232">View documents and approvals</text>
+<rect class="panel" x="444" y="94" width="376" height="165" rx="17" fill="#e8f8f2" stroke="#39a88e"/>
+<circle cx="476" cy="125" r="21" fill="#168c78"/><text class="n" x="476" y="132" text-anchor="middle">2</text><text class="t" x="508" y="132">FastAPI REST API</text>
+<text x="472" y="184" style="font:700 29px Arial;fill:#168c78">FastAPI</text><text class="s" x="472" y="211">POST /api/documents/uploads</text><text class="s" x="472" y="231">POST /api/documents/complete</text><text class="s" x="472" y="251">POST /api/chat • GET /api/documents</text>
+<rect class="panel" x="874" y="94" width="374" height="165" rx="17" fill="#edf3ff" stroke="#7196ce"/>
+<circle cx="906" cy="125" r="21" fill="#356eb3"/><text class="n" x="906" y="132" text-anchor="middle">3</text><text class="t" x="938" y="132">Application operations</text>
+<g><rect class="box" x="894" y="153" width="105" height="86" rx="12" fill="white" stroke="#c2d1e5"/><text x="946" y="184" text-anchor="middle" style="font:700 14px Arial;fill:#286ba8">UPLOAD</text><text class="s" x="946" y="208" text-anchor="middle">Documents</text></g>
+<g><rect class="box" x="1008" y="153" width="105" height="86" rx="12" fill="white" stroke="#c2d1e5"/><text x="1060" y="184" text-anchor="middle" style="font:700 14px Arial;fill:#286ba8">CHAT</text><text class="s" x="1060" y="208" text-anchor="middle">Ask / retrieve</text></g>
+<g><rect class="box" x="1122" y="153" width="105" height="86" rx="12" fill="white" stroke="#c2d1e5"/><text x="1174" y="184" text-anchor="middle" style="font:700 14px Arial;fill:#286ba8">APPROVALS</text><text class="s" x="1174" y="208" text-anchor="middle">HITL</text></g>
+<path class="arr" d="M390 175H436"/><path class="arr" d="M820 175H866"/>
+<!-- ingestion band -->
+<rect class="panel" x="16" y="279" width="1232" height="225" rx="18" fill="#f0fbf8" stroke="#209987"/>
+<rect x="34" y="292" width="313" height="34" rx="10" fill="#0c8275"/><text class="bar" x="190" y="315" text-anchor="middle">DOCUMENT INGESTION PATH</text><text class="s" x="365" y="314">Original file → extract → chunks → embeddings → vector store</text>
 <g>
-<rect class="node" x="54" y="456" width="260" height="220" fill="#fff5e9" stroke="#e5a34e"/><circle cx="88" cy="491" r="23" fill="#d87922"/><text class="num" x="88" y="500" text-anchor="middle">4</text><text class="title" x="124" y="499">AWS S3</text><text class="body" x="76" y="540">Original document storage</text><text class="small" x="76" y="574">• Presigned browser upload</text><text class="small" x="76" y="602">• PDF / DOCX / TXT</text><text class="small" x="76" y="630">• Private object storage</text>
-<rect class="node" x="340" y="456" width="300" height="220" fill="#eaf8ff" stroke="#55a6cf"/><circle cx="374" cy="491" r="23" fill="#1689ad"/><text class="num" x="374" y="500" text-anchor="middle">5</text><text class="title" x="410" y="499">Ingestion worker</text><text class="small" x="362" y="540">• Fetch object from S3</text><text class="small" x="362" y="568">• Extract text / page metadata</text><text class="small" x="362" y="596">• Split into chunks</text><text class="small" x="362" y="624">• Embed and upsert vectors</text><text class="small" x="362" y="652">• Update document status</text>
-<rect class="node" x="666" y="456" width="260" height="220" fill="#f2efff" stroke="#9884d5"/><circle cx="700" cy="491" r="23" fill="#7255b8"/><text class="num" x="700" y="500" text-anchor="middle">6</text><text class="title" x="736" y="499">Parse &amp; chunk</text><text class="body" x="690" y="548">PDF / DOCX / TXT</text><text class="small" x="690" y="583">Chunk size: 1,200 chars</text><text class="small" x="690" y="611">Overlap: 180 chars</text><text class="small" x="690" y="645">Page-aware text metadata</text>
-<rect class="node" x="952" y="456" width="285" height="220" fill="#edfaef" stroke="#66b77b"/><circle cx="986" cy="491" r="23" fill="#238a4d"/><text class="num" x="986" y="500" text-anchor="middle">7</text><text class="title" x="1022" y="499">OpenAI embeddings</text><text class="body" x="976" y="548">text-embedding-3-small</text><text class="small" x="976" y="583">1536-dimensional vectors</text><text class="small" x="976" y="611">One vector per chunk</text><text class="small" x="976" y="645">Used for semantic retrieval</text>
-<rect class="node" x="1263" y="456" width="280" height="220" fill="#fff0f3" stroke="#d77d98"/><circle cx="1297" cy="491" r="23" fill="#b63e68"/><text class="num" x="1297" y="500" text-anchor="middle">8</text><text class="title" x="1333" y="499">Qdrant Cloud</text><text class="body" x="1285" y="548">Collection: chanduragsearcher</text><text class="small" x="1285" y="583">• Store chunk vectors</text><text class="small" x="1285" y="611">• Tenant / ACL filtering</text><text class="small" x="1285" y="645">• Similarity search</text>
+<rect class="box" x="34" y="342" width="209" height="143" rx="13" fill="#fff6e9" stroke="#e4a34e"/><circle cx="61" cy="370" r="18" fill="#d7832c"/><text class="n" x="61" y="377" text-anchor="middle">4</text><text class="t" x="88" y="376">AWS S3</text><text class="b" x="52" y="407">Original document storage</text><text class="s" x="52" y="434">• Presigned browser upload</text><text class="s" x="52" y="456">• PDF / DOCX / TXT</text><text class="s" x="52" y="478">• Private object storage</text>
+<rect class="box" x="263" y="342" width="241" height="143" rx="13" fill="#eaf8ff" stroke="#59a8ca"/><circle cx="290" cy="370" r="18" fill="#238da9"/><text class="n" x="290" y="377" text-anchor="middle">5</text><text class="t" x="317" y="376">Ingestion worker</text><text class="s" x="281" y="407">• Fetch object from S3</text><text class="s" x="281" y="428">• Extract text / page metadata</text><text class="s" x="281" y="449">• Split into chunks</text><text class="s" x="281" y="470">• Embed, index and update status</text>
+<rect class="box" x="524" y="342" width="209" height="143" rx="13" fill="#f3efff" stroke="#9c89d4"/><circle cx="551" cy="370" r="18" fill="#725bb9"/><text class="n" x="551" y="377" text-anchor="middle">6</text><text class="t" x="578" y="376">Parse & chunk</text><text class="b" x="542" y="411">PDF / DOCX / TXT</text><text class="s" x="542" y="438">Chunk size: 1,200 chars</text><text class="s" x="542" y="460">Overlap: 180 chars</text><text class="s" x="542" y="480">Page-aware metadata</text>
+<rect class="box" x="753" y="342" width="229" height="143" rx="13" fill="#eff9ef" stroke="#78b982"/><circle cx="780" cy="370" r="18" fill="#27894d"/><text class="n" x="780" y="377" text-anchor="middle">7</text><text class="t" x="807" y="376">OpenAI embeddings</text><text class="b" x="771" y="411">text-embedding-3-small</text><text class="s" x="771" y="438">1,536-dimensional vectors</text><text class="s" x="771" y="460">One vector per chunk</text><text class="s" x="771" y="480">Semantic retrieval</text>
+<rect class="box" x="1002" y="342" width="225" height="143" rx="13" fill="#fff0f4" stroke="#d68aa3"/><circle cx="1029" cy="370" r="18" fill="#b7436d"/><text class="n" x="1029" y="377" text-anchor="middle">8</text><text class="t" x="1056" y="376">Qdrant Cloud</text><text class="b" x="1020" y="411">Vector collection</text><text class="s" x="1020" y="438">• Store chunk vectors</text><text class="s" x="1020" y="460">• Tenant / ACL filtering</text><text class="s" x="1020" y="480">• Similarity search</text>
 </g>
-<path class="flow" d="M314 565H332"/><path class="flow" d="M640 565H658"/><path class="flow" d="M926 565H944"/><path class="flow" d="M1237 565H1255"/>
-<!-- chat flow -->
-<rect x="32" y="741" width="1536" height="235" rx="22" fill="#f2f6ff" stroke="#5284c7" stroke-width="2"/>
-<rect x="54" y="758" width="350" height="43" rx="12" fill="#245c9e"/><text x="229" y="787" text-anchor="middle" style="font:700 22px Arial;fill:white">CHAT / AGENT PATH</text><text class="sub" x="430" y="787">Question → guard → retrieve → generate → validate → answer</text>
+<path class="flow" d="M243 414H255"/><path class="flow" d="M504 414H516"/><path class="flow" d="M733 414H745"/><path class="flow" d="M982 414H994"/>
+<!-- query band -->
+<rect class="panel" x="16" y="523" width="1232" height="154" rx="18" fill="#f1f5ff" stroke="#5282bd"/>
+<rect x="34" y="536" width="280" height="33" rx="10" fill="#245d9d"/><text class="bar" x="174" y="559" text-anchor="middle">CHAT / AGENT PATH</text><text class="s" x="331" y="558">Question → guard → retrieve → generate → validate → answer</text>
 <g>
-<rect class="node" x="54" y="822" width="220" height="126" fill="#e6f3ff" stroke="#70a9d4"/><circle cx="85" cy="854" r="21" fill="#2877bb"/><text class="num" x="85" y="862" text-anchor="middle">9</text><text class="title" x="118" y="861">User query</text><text class="small" x="76" y="897">Question + conversation</text><text class="small" x="76" y="923">history</text>
-<rect class="node" x="298" y="822" width="265" height="126" fill="#f1edff" stroke="#9680d5"/><circle cx="329" cy="854" r="21" fill="#7255b8"/><text class="num" x="329" y="862" text-anchor="middle">10</text><text class="title" x="364" y="861">LangGraph workflow</text><text class="small" x="320" y="897">Input guard → retrieval → route</text><text class="small" x="320" y="923">→ answer generation → validation</text>
-<rect class="node" x="587" y="822" width="230" height="126" fill="#e9f7ff" stroke="#6ba8d0"/><circle cx="618" cy="854" r="21" fill="#2877bb"/><text class="num" x="618" y="862" text-anchor="middle">11</text><text class="title" x="653" y="861">Qdrant retrieval</text><text class="small" x="609" y="897">Query embedding + ACL filter</text><text class="small" x="609" y="923">Relevant passages + sources</text>
-<rect class="node" x="841" y="822" width="250" height="126" fill="#edfaef" stroke="#66b77b"/><circle cx="872" cy="854" r="21" fill="#238a4d"/><text class="num" x="872" y="862" text-anchor="middle">12</text><text class="title" x="907" y="861">LLM routing</text><text class="small" x="863" y="897">Nemotron 3.5 Lightning</text><text class="small" x="863" y="923">Primary → GPT-4o mini fallback</text>
-<rect class="node" x="1115" y="822" width="205" height="126" fill="#fff4e7" stroke="#e6a14d"/><circle cx="1146" cy="854" r="21" fill="#d87922"/><text class="num" x="1146" y="862" text-anchor="middle">13</text><text class="title" x="1181" y="861">Guardrails</text><text class="small" x="1137" y="897">Input &amp; output checks</text><text class="small" x="1137" y="923">Safe response validation</text>
-<rect class="node" x="1344" y="822" width="199" height="126" fill="#e8f7f2" stroke="#55a78c"/><circle cx="1375" cy="854" r="21" fill="#159675"/><text class="num" x="1375" y="862" text-anchor="middle">14</text><text class="title" x="1410" y="861">Answer</text><text class="small" x="1366" y="897">Grounded response</text><text class="small" x="1366" y="923">with source references</text>
+<rect class="box" x="34" y="584" width="176" height="76" rx="12" fill="#e8f4ff" stroke="#8db5d7"/><circle cx="57" cy="607" r="15" fill="#2879b8"/><text class="n" x="57" y="614" text-anchor="middle" style="font-size:15px">9</text><text class="t" x="80" y="612" style="font-size:16px">User query</text><text class="s" x="50" y="638">Question + chat history</text>
+<rect class="box" x="226" y="584" width="208" height="76" rx="12" fill="#f2efff" stroke="#9c89d4"/><circle cx="249" cy="607" r="15" fill="#725bb9"/><text class="n" x="249" y="614" text-anchor="middle" style="font-size:15px">10</text><text class="t" x="272" y="612" style="font-size:16px">LangGraph workflow</text><text class="s" x="242" y="638">Guard → retrieve → route → answer</text>
+<rect class="box" x="450" y="584" width="180" height="76" rx="12" fill="#eaf8ff" stroke="#77afce"/><circle cx="473" cy="607" r="15" fill="#2879b8"/><text class="n" x="473" y="614" text-anchor="middle" style="font-size:15px">11</text><text class="t" x="496" y="612" style="font-size:16px">Qdrant retrieval</text><text class="s" x="466" y="638">Top relevant, ACL-filtered chunks</text>
+<rect class="box" x="646" y="584" width="184" height="76" rx="12" fill="#eff9ef" stroke="#78b982"/><circle cx="669" cy="607" r="15" fill="#27894d"/><text class="n" x="669" y="614" text-anchor="middle" style="font-size:15px">12</text><text class="t" x="692" y="612" style="font-size:16px">LLM routing</text><text class="s" x="662" y="638">Nemotron primary → GPT-4o mini</text>
+<rect class="box" x="846" y="584" width="178" height="76" rx="12" fill="#fff6e9" stroke="#e4a34e"/><circle cx="869" cy="607" r="15" fill="#d7832c"/><text class="n" x="869" y="614" text-anchor="middle" style="font-size:15px">13</text><text class="t" x="892" y="612" style="font-size:16px">Guardrails</text><text class="s" x="862" y="638">Input / output validation</text>
+<rect class="box" x="1040" y="584" width="187" height="76" rx="12" fill="#e9f8f2" stroke="#76b69e"/><circle cx="1063" cy="607" r="15" fill="#168c78"/><text class="n" x="1063" y="614" text-anchor="middle" style="font-size:15px">14</text><text class="t" x="1086" y="612" style="font-size:16px">Grounded answer</text><text class="s" x="1056" y="638">Response with sources</text>
 </g>
-<path class="arrow" d="M274 884H290"/><path class="arrow" d="M563 884H579"/><path class="arrow" d="M817 884H833"/><path class="arrow" d="M1091 884H1107"/><path class="arrow" d="M1320 884H1336"/>
-<!-- crosscut bottom -->
-<rect x="32" y="997" width="1536" height="65" rx="16" fill="#e8f0fa" stroke="#7598c1" stroke-width="1.5"/>
-<text class="title" x="56" y="1037">Cross-cutting services:</text>
-<text class="body" x="330" y="1037">PostgreSQL metadata / chat / approvals / feedback / audit</text>
-<text class="body" x="890" y="1037">HITL approval flow</text><text class="body" x="1165" y="1037">GlassFlow RIUS traces &amp; metrics</text>
+<path class="arr" d="M210 622H220"/><path class="arr" d="M434 622H444"/><path class="arr" d="M630 622H640"/><path class="arr" d="M830 622H840"/><path class="arr" d="M1024 622H1034"/>
 </svg>
