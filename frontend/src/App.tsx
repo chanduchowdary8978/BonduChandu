@@ -82,7 +82,7 @@ const skillInitials:Record<string,string>={
   'PostgreSQL':'Pg','Hugging Face':'HF','Kotlin':'Kt','Android':'An','VS Code':'VS',
   'AWS S3':'S3','Boto3':'B3','Qdrant Cloud':'Q','OpenAI API':'AI','NVIDIA API':'NV',
   'Uvicorn':'Uv','PySide6':'P6','PyInstaller':'PI','Google Benchmark':'GB',
-  'GoogleTest':'GT','Eigen':'Eg','pybind11':'py,'vcpkg':'vp','Ninja':'Nj','MSVC':'VC',
+  'GoogleTest':'GT','Eigen':'Eg','pybind11':'py','vcpkg':'vp','Ninja':'Nj','MSVC':'VC',
   'pytest':'pt','GitHub Actions':'GA','PowerShell':'PS','pypdf':'PDF',
   'PyMuPDF':'Mu','python-docx':'Doc','LangChain':'LC','LangGraph':'LG','ChromaDB':'Ch','Qdrant':'Q','Ollama':'O',
   'Pydantic':'P','FastAPI':'API','Docker':'D','MySQL':'My','SQLite':'Sq','Git':'Git','GitHub':'GH','CMake':'CM'
