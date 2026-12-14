@@ -66,7 +66,7 @@ const skillGlyphs:Record<string,typeof Code2>={
   'Software Testing & Debugging':Search,'Concurrency':GitBranch,'Memory Management':HardDrive,'AVX2':Cpu,
   'OpenMP':Workflow,'POSIX Threads (Pthreads)':GitBranch,'Text Embeddings':Layers,'FAISS':Search,
   'Computer Networking':Network,'Windows Subsystem for Linux (WSL)':Terminal,
-  'Windows Subsystem for Linux':Terminal,'pypdf':FileText,'PyMuPDF':FileSearch,'python-docx':FileText
+  'Windows Subsystem for Linux':Terminal,'pypdf':FileText,'PyMuPDF':FileSearch,'python-docx':FileText,
   'LangChain':Workflow,
   'LangGraph':Network,
   'ChromaDB':Database,
