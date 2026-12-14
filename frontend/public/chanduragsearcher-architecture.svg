@@ -16,7 +16,7 @@
 
 <!-- Request and upload path -->
 <rect x="45" y="150" width="1510" height="290" rx="22" fill="#eaf3fc" stroke="#79a8d1" stroke-width="2"/>
-<rect x="65" y="168" width="330" height="38" rx="10" fill="#28669c"/><text class="section" x="230" y="194" text-anchor="middle">1 · DOCUMENT UPLOAD & INGESTION</text>
+<rect x="65" y="168" width="330" height="38" rx="10" fill="#28669c"/><text class="section" x="230" y="194" text-anchor="middle">1 · DOCUMENT UPLOAD &amp; INGESTION</text>
 <rect class="box" x="75" y="230" width="260" height="160" fill="#fff" stroke="#6a9ec8"/>
 <text class="title" x="205" y="268" text-anchor="middle">Browser UI</text><text class="body" x="95" y="306">1. Request upload URL</text><text class="body" x="95" y="337">2. PUT file directly to S3</text><text class="body" x="95" y="368">3. Complete upload</text>
 <rect class="box" x="405" y="230" width="300" height="160" fill="#e8f8f2" stroke="#39a88e"/>
@@ -31,9 +31,9 @@
 
 <!-- Processing -->
 <rect x="45" y="465" width="1510" height="220" rx="22" fill="#eef9f6" stroke="#58a994" stroke-width="2"/>
-<rect x="65" y="483" width="340" height="38" rx="10" fill="#187e70"/><text class="section" x="235" y="509" text-anchor="middle">2 · TEXT PROCESSING & INDEXING</text>
+<rect x="65" y="483" width="340" height="38" rx="10" fill="#187e70"/><text class="section" x="235" y="509" text-anchor="middle">2 · TEXT PROCESSING &amp; INDEXING</text>
 <rect class="box" x="75" y="545" width="270" height="105" fill="#fff" stroke="#8cb8d1"/>
-<text class="title" x="210" y="580" text-anchor="middle">Extract & validate</text><text class="small" x="95" y="610">pypdf · python-docx · UTF-8</text><text class="small" x="95" y="635">PDF / DOCX / TXT / MD</text>
+<text class="title" x="210" y="580" text-anchor="middle">Extract &amp; validate</text><text class="small" x="95" y="610">pypdf · python-docx · UTF-8</text><text class="small" x="95" y="635">PDF / DOCX / TXT / MD</text>
 <rect class="box" x="405" y="545" width="260" height="105" fill="#f4efff" stroke="#9c89d4"/>
 <text class="title" x="535" y="580" text-anchor="middle">Chunk text</text><text class="small" x="425" y="610">1,200 characters</text><text class="small" x="425" y="635">180-character overlap</text>
 <rect class="box" x="725" y="545" width="300" height="105" fill="#eff8ec" stroke="#8bb77d"/>
@@ -46,11 +46,11 @@
 
 <!-- Query path -->
 <rect x="45" y="710" width="1510" height="300" rx="22" fill="#eef2fc" stroke="#7893c3" stroke-width="2"/>
-<rect x="65" y="728" width="310" height="38" rx="10" fill="#365d99"/><text class="section" x="220" y="754" text-anchor="middle">3 · QUERY & ANSWER PATH</text>
+<rect x="65" y="728" width="310" height="38" rx="10" fill="#365d99"/><text class="section" x="220" y="754" text-anchor="middle">3 · QUERY &amp; ANSWER PATH</text>
 <rect class="box" x="75" y="795" width="250" height="155" fill="#fff" stroke="#80a8d1"/>
 <text class="title" x="200" y="835" text-anchor="middle">Chat request</text><text class="body" x="95" y="875">POST /api/chat</text><text class="small" x="95" y="906">Principal + question</text><text class="small" x="95" y="930">Conversation context</text>
 <rect class="box" x="390" y="795" width="280" height="155" fill="#f4efff" stroke="#9c89d4"/>
-<text class="title" x="530" y="835" text-anchor="middle">LangGraph workflow</text><text class="body" x="410" y="875">Input / principal checks</text><text class="small" x="410" y="906">Retrieve → generate</text><text class="small" x="410" y="930">Evidence & output checks</text>
+<text class="title" x="530" y="835" text-anchor="middle">LangGraph workflow</text><text class="body" x="410" y="875">Input / principal checks</text><text class="small" x="410" y="906">Retrieve → generate</text><text class="small" x="410" y="930">Evidence &amp; output checks</text>
 <rect class="box" x="735" y="795" width="270" height="155" fill="#fff0f3" stroke="#d18ba0"/>
 <text class="title" x="870" y="835" text-anchor="middle">Qdrant retrieval</text><text class="body" x="755" y="875">Query embedding</text><text class="small" x="755" y="906">Tenant + (owner OR group)</text><text class="small" x="755" y="930">Relevance-filtered passages</text>
 <rect class="box" x="1070" y="795" width="240" height="155" fill="#eff8ec" stroke="#8bb77d"/>
@@ -62,7 +62,7 @@
 
 <!-- Shared data / controls -->
 <rect x="45" y="1035" width="1510" height="112" rx="18" fill="#fff" stroke="#aab6c6" stroke-width="2"/>
-<text class="tag" x="75" y="1068">CROSS-CUTTING STATE & OPERATIONS</text>
+<text class="tag" x="75" y="1068">CROSS-CUTTING STATE &amp; OPERATIONS</text>
 <text class="body" x="75" y="1103">PostgreSQL: document metadata · processing progress · audit events · feedback · approvals · conversation history</text>
 <text class="body" x="75" y="1130">Optional GlassFlow RIUS tracing · approval records require human review and do not execute actions</text>
 </svg>
