@@ -141,7 +141,9 @@ function SkillMark({name}:{name:string}){
   const tint=skillColors[name]??'#3976C5';
   return <span className={`skill-mark-wrap ${icon?.kind==='brand'&&!failed?'skill-mark-brand':'skill-mark-concept'}`}
     style={{'--skill-icon-tint':tint} as React.CSSProperties & {'--skill-icon-tint':string}}>
-    {icon?.url&&!failed?<img className="skill-logo" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<Glyph size={20} strokeWidth={2.25}/>}
+    {icon?.url&&!failed&&<img className="skill-logo skill-logo-light" src={icon.url} alt="" loading="lazy" onError={()=>setFailed(true)}/>}
+    <span className="skill-logo-dark" aria-hidden="true"><Glyph size={25} strokeWidth={2.35}/></span>
+    {(!icon?.url||failed)&&<span className="skill-logo-fallback" aria-hidden="true"><Glyph size={20} strokeWidth={2.25}/></span>}
   </span>;
 }
 const suggestions=['Explain my CppML project and its performance results.','What did I work on during my ISRO internship?','How did I use LSTM for atmospheric forecasting?','Explain my Adaptive Plastic Neural Networks research.','What is my experience with CUDA and GPU computing?','Describe my Local SGD distributed training work.','How did I reduce communication rounds in Local SGD?','Explain my distributed fraud detection project.','What metrics did my fraud detection model achieve?','Tell me about my thermal throttling prediction project.','Which programming languages do I use?','What are my systems and architecture skills?','What machine learning frameworks have I used?','What is my experience with generative AI and RAG?','What HPC and performance engineering work have I done?','Which projects demonstrate C++ expertise?','Which projects demonstrate distributed systems knowledge?','What is my current degree and academic background?','What are my CGPAs?','What was my GATE 2026 rank?','Summarize my strongest technical achievements.','What tools and frameworks do I work with?','What kind of engineering problems do I focus on?','How does my research connect to practical engineering?','Give me a concise professional introduction.'];
