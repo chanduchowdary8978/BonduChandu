@@ -24,7 +24,7 @@ const skillIcons:Record<string,SkillIcon>={
   'Scikit-learn':simple('scikitlearn','F7931E'),'scikit-learn':simple('scikitlearn','F7931E'),'NumPy':dev('numpy/numpy-original.svg'),'Pandas':dev('pandas/pandas-original.svg'),
   'PostgreSQL':dev('postgresql/postgresql-original.svg'),'Hugging Face':simple('huggingface','FFD21E'),
   'XGBoost':dev('xgboost/xgboost-original.svg'),
-  'PostgreSQL':dev('postgresql/postgresql-original.svg'),'Kotlin':dev('kotlin/kotlin-original.svg'),
+  'Kotlin':dev('kotlin/kotlin-original.svg'),
   'Android':dev('android/android-original.svg'),'VS Code':dev('vscode/vscode-original.svg'),
   'AWS S3':simple('amazons3','569A31'),'Qdrant Cloud':simple('qdrant','DC244C'),
   'OpenAI API':simple('openai','412991'),'NVIDIA API':simple('nvidia','76B900'),
@@ -44,7 +44,7 @@ const skillGlyphs:Record<string,typeof Code2>={
   'OpenMP':Workflow,'POSIX Threads (Pthreads)':GitBranch,'PyInstaller':Box,'Text Embeddings':Layers,'FAISS':Search,
   'Computer Networking':Network,'Windows Subsystem for Linux (WSL)':Terminal,
   'Windows Subsystem for Linux':Terminal,'Boto3':Database,'Uvicorn':Server,
-  'PySide6':Monitor,'PyInstaller':Box,'Google Benchmark':Gauge,'GoogleTest':ShieldCheck,
+  'PySide6':Monitor,'Google Benchmark':Gauge,'GoogleTest':ShieldCheck,
   'Eigen':Calculator,'vcpkg':Box,'Ninja':Workflow,'MSVC':Code2,'pytest':ShieldCheck,
   'GitHub Actions':Workflow,'pypdf':FileText,'PyMuPDF':FileSearch,'python-docx':FileText
 };
@@ -68,12 +68,12 @@ const skillColors:Record<string,string>={
   'POSIX Threads (Pthreads)':'#2563EB','Text Embeddings':'#DB2777','FAISS':'#2563EB','HTTP':'#0D9488',
   'JSON':'#D97706','File Systems':'#64748B','Build Systems':'#7C3AED','Software Testing & Debugging':'#16A34A',
   'Windows Subsystem for Linux (WSL)':'#0D9488','Windows Subsystem for Linux':'#0D9488',
-  'PostgreSQL':'#336791','Kotlin':'#7F52FF','Android':'#3DDC84','VS Code':'#007ACC',
+  'Kotlin':'#7F52FF','Android':'#3DDC84','VS Code':'#007ACC',
   'AWS S3':'#569A31','Boto3':'#E6A23C','Qdrant Cloud':'#DC244C',
   'OpenAI API':'#412991','NVIDIA API':'#76B900','Uvicorn':'#4051B5',
   'PySide6':'#41CD52','PyInstaller':'#E34F26','Google Benchmark':'#4285F4',
   'GoogleTest':'#4285F4','Eigen':'#00599C','vcpkg':'#154F9B','Ninja':'#246BCE',
-  'MSVC':'#5C2D91','VS Code':'#007ACC','pytest':'#0A9EDC','GitHub Actions':'#2088FF',
+  'MSVC':'#5C2D91','pytest':'#0A9EDC','GitHub Actions':'#2088FF',
   'PowerShell':'#5391FE','pypdf':'#B23A48','PyMuPDF':'#009688','python-docx':'#3776AB'
 };
 const skillInitials:Record<string,string>={
