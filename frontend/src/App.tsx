@@ -26,7 +26,7 @@ const skillIcons:Record<string,SkillIcon>={
   'XGBoost':dev('xgboost/xgboost-original.svg'),
   'Android':dev('android/android-original.svg'),'VS Code':dev('vscode/vscode-original.svg'),
   'AWS S3':simple('amazons3','569A31'),'Qdrant Cloud':simple('qdrant','DC244C'),
-  'OpenAI API':simple('openai','412991'),'NVIDIA API':simple('nvidia','76B900'),'0A9EDC'),'2088FF'),
+  'OpenAI API':simple('openai','412991'),'NVIDIA API':simple('nvidia','76B900'),
   'PowerShell':simple('powershell','5391FE')
 };
 const skillGlyphs:Record<string,typeof Code2>={
