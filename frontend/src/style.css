@@ -2893,3 +2893,28 @@ footer p,footer small{color:var(--muted)!important}.footer-links a{color:var(--t
 .skill-mark-wrap.skill-mark-concept svg{width:29px!important;height:29px!important;color:var(--skill-icon-tint,#6477db)!important;stroke:var(--skill-icon-tint,#6477db)!important;fill:none!important;filter:none!important}
 .skill-mark-wrap.skill-mark-brand{background:transparent!important;border:0!important;box-shadow:none!important}
 :root[data-theme="dark"] .skill-mark-wrap,:root[data-theme="light"] .skill-mark-wrap{background:transparent!important;border:0!important;box-shadow:none!important}
+
+
+/* AI Things workspace: keep the project shelf aligned in a two-column editorial grid. */
+.main .workspace-project-shelf{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,440px));
+ align-items:start;
+ gap:34px;
+ width:100%;
+}
+.main .workspace-project-shelf .workspace-video-card{
+ width:100%;
+ min-width:0;
+}
+.main .workspace-project-shelf .workspace-video-thumb{
+ aspect-ratio:16/10;
+}
+.main .workspace-project-shelf .workspace-video-thumb img{
+ object-fit:contain;
+ background:#f4f7fb;
+}
+@media(max-width:760px){
+ .main .workspace-project-shelf{grid-template-columns:minmax(0,1fr);gap:26px}
+ .main .workspace-project-shelf .workspace-video-card{width:min(100%,440px)}
+}
