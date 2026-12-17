@@ -2918,3 +2918,68 @@ footer p,footer small{color:var(--muted)!important}.footer-links a{color:var(--t
  .main .workspace-project-shelf{grid-template-columns:minmax(0,1fr);gap:26px}
  .main .workspace-project-shelf .workspace-video-card{width:min(100%,440px)}
 }
+
+
+/* MediGuide detail page: restore card boundaries, breathing room and safe text wrapping. */
+.main .rag-implementation-notes{
+ width:min(1120px,calc(100% - 48px));
+ margin:52px auto 24px;
+ padding:0 0 12px;
+ border-top:0;
+}
+.main .rag-implementation-notes .rag-section-eyebrow,
+.main .rag-implementation-notes h2{
+ width:100%;
+}
+.main .rag-decision-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+ width:100%;
+ margin-top:24px;
+ align-items:stretch;
+}
+.main .rag-decision-grid article{
+ box-sizing:border-box;
+ min-width:0;
+ min-height:150px;
+ padding:24px 26px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:var(--surface);
+ box-shadow:0 5px 18px rgba(20,42,68,.045);
+ overflow-wrap:anywhere;
+}
+.main .rag-decision-grid h3{
+ margin:0 0 12px;
+ font-size:17px;
+ line-height:1.35;
+}
+.main .rag-decision-grid p{
+ margin:0;
+ font-size:14px;
+ line-height:1.75;
+ overflow-wrap:anywhere;
+}
+.main .case-repository-link{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ margin:18px max(24px,calc((100% - 1120px)/2)) 0;
+ padding:13px 18px;
+ border:1px solid var(--accent-strong);
+ border-radius:10px;
+ color:var(--accent-strong);
+ font-weight:700;
+ text-decoration:none;
+}
+.main .case-repository-link:hover{
+ background:var(--surface-raised);
+}
+@media(max-width:720px){
+ .main .rag-implementation-notes{width:calc(100% - 32px);margin-top:36px}
+ .main .rag-decision-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .main .rag-decision-grid article{min-height:0;padding:20px}
+ .main .case-repository-link{margin-left:16px;margin-right:16px}
+}
