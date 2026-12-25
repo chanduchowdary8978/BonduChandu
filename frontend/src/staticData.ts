@@ -9,7 +9,7 @@ export const STATIC_DATA = {
         "degree": "M.Tech",
         "field": "",
         "period": "2025–2027",
-        "cgpa": "7.82/10"
+        "cgpa": "7.96/10"
       },
       {
         "institution": "Jawaharlal Nehru Technological University, Ananthapur",
@@ -394,7 +394,7 @@ export const FAQ_ANSWERS: Record<string, string> = {
   "Which projects demonstrate C++ expertise?": "CppML is the clearest C++ project. It is a C++20 numerical-computing library with contiguous Matrix and Vector primitives, linear regression, Householder QR least squares, a Jacobi SVD pseudoinverse, CPU/CUDA/AUTO dispatch and Python bindings through pybind11. Its record includes numerical validation for rank-deficient cases, non-finite values, extreme feature scales and CPU/GPU prediction consistency.",
   "Which projects demonstrate distributed systems knowledge?": "The distributed fraud-detection platform demonstrates service and network-architecture work: five data-center shards, configurable training strategies, simulated network topologies, communication-cost metrics, FastAPI model-serving endpoints and Docker packaging. The Local SGD study explores synchronization frequency across four workers. The fraud-detection implementation explicitly describes its network and LocalSGD behavior as simulation rather than real multi-node execution.",
   "What is my current degree and academic background?": "I am pursuing an M.Tech at Dr. B. R. Ambedkar National Institute of Technology, Jalandhar, for the 2025–2027 period. My undergraduate degree is a B.Tech in Computer Science and Engineering from Jawaharlal Nehru Technological University, Ananthapur.",
-  "What are my CGPAs?": "My resume lists an M.Tech CGPA of 7.82/10 at NIT Jalandhar, a B.Tech CGPA of 7.66/10 from Jawaharlal Nehru Technological University, Ananthapur, and a Class XII CGPA of 9.71/10 from Sri Chaitanya Junior College.",
+  "What are my CGPAs?": "My current M.Tech CGPA is 7.96/10 at NIT Jalandhar. My B.Tech CGPA is 7.66/10 from Jawaharlal Nehru Technological University, Ananthapur, and my Class XII CGPA is 9.71/10 from Sri Chaitanya Junior College.",
   "What was my GATE 2026 rank?": "My portfolio records GATE 2026 – All India Rank 8074 among more than 211,000 candidates.",
   "Summarize my strongest technical achievements.": "The documented highlights include an LSTM atmospheric-forecasting result of R² = 0.96 during my ISRO internship; CppML CUDA execution measured at about 3.62× the CPU runtime on one specified workload; a C++20 numerical library with QR and SVD solvers and Python bindings; a large APNN experiment study covering 119,680 configurations; and a telemetry-based thermal regression result with MAE ≈ 0.73 °C. Each metric is tied to its stated workload or experiment rather than presented as a universal result.",
   "What tools and frameworks do I work with?": "My resume lists C, C++, Python, SQL, R, CUDA, Linux, Bash, FastAPI, REST APIs, Docker, MySQL, SQLite, Git, GitHub, CMake, PyTorch, TensorFlow/Keras, scikit-learn, XGBoost, NumPy and Pandas, along with the listed LLM/RAG tools. The specific combination varies by project.",
