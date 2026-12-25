@@ -102,7 +102,7 @@ export const STATIC_DATA = {
         {
           "label": "CUDA vs CPU",
           "value": "3.62×",
-          "qualifier": "8192 × 32, 20 epochs; measured on RTX 3050 Laptop"
+          "qualifier": "Separate profiled run: 13.795 ms CPU vs 3.806 ms CUDA; RTX 3050 Laptop"
         },
         {
           "label": "CUDA kernel-path optimization",
@@ -209,7 +209,7 @@ export const STATIC_DATA = {
       "details": [
         "Compared Local SGD and AdaLocalSGD across synchronization intervals K ∈ {5, 10, 20, 50, 100}.",
         "Studied the communication-versus-optimization trade-off under IID and non-IID worker data.",
-        "The reported K = 100 setting reduced communication rounds by approximately 100×; this is a communication-count result, not a claim of 100× wall-clock speedup."
+        "In the recorded IID CIFAR-10 / ResNet-18 / four-worker comparison, Local SGD used 1,960 mean communication rounds at K = 5 and 98 at K = 100 (20× fewer rounds). This is a synchronization-count comparison, not a wall-clock speedup."
       ],
       "metrics": [
         {
@@ -222,14 +222,14 @@ export const STATIC_DATA = {
         },
         {
           "label": "Round reduction",
-          "value": "~100×",
-          "qualifier": "reported at K = 100"
+          "value": "20×",
+          "qualifier": "Local SGD K=5 vs K=100; 1,960 vs 98 mean rounds"
         }
       ],
       "case_study": {
         "problem": "In distributed optimization, synchronizing after every local update can make communication a bottleneck. Increasing local work reduces synchronization frequency but can increase divergence between worker models.",
         "architecture": [
-          "Four worker-local training processes in the experimental setup, each with a local model and data shard.",
+          "Four logical workers, each with a local model and data shard; the repository simulates worker scalability in one Python process rather than launching physical worker processes.",
           "Local updates for K epochs, followed by parameter synchronization and a shared global evaluation.",
           "Experiments vary K and compare IID with non-IID data distributions."
         ],
@@ -239,11 +239,11 @@ export const STATIC_DATA = {
           "Include non-IID partitions because equal local progress does not guarantee equally aligned worker updates."
         ],
         "evidence": [
-          "The existing portfolio record documents four workers, ResNet-18/CIFAR-10 and K ∈ {5, 10, 20, 50, 100}.",
-          "Approximately 100× fewer communication rounds at K = 100 is reported in the existing resume record."
+          "The repository's archived IID CIFAR-10 / ResNet-18 / four-worker, five-seed comparison reports Local SGD K=5 at 84.594% mean test accuracy and 1,960 mean communication rounds; K=100 at 84.206% and 98 rounds; AdaLocalSGD at 84.374% and 435.4 rounds.",
+          "The 1,960-to-98 comparison is 20× fewer algorithmic synchronization rounds. These are simulated-worker experiment results, not measured network packets or cluster bandwidth."
         ],
         "limitations": [
-          "The ~100× figure refers to communication rounds, not measured end-to-end speedup.",
+          "The 20× figure compares algorithmic communication rounds (K=5 vs K=100), not measured end-to-end speedup.",
           "A separate public repository for this four-worker ResNet-18 study was not identified; do not conflate it with the five-worker fraud-detection repository, whose LocalSGD code explicitly describes a single-process simulation."
         ]
       }
@@ -381,8 +381,8 @@ export const FAQ_ANSWERS: Record<string, string> = {
   "How did I use LSTM for atmospheric forecasting?": "I used an LSTM model for multivariate atmospheric time-series forecasting during my ISRO – SDSC SHAR internship. The dataset contained 420K+ observations across seven atmospheric variables. The preprocessing was designed to avoid leakage, and wind direction was represented with circular encoding rather than treated as an ordinary linear variable. With a 24-hour lookback window and early stopping, the recorded result reached R² = 0.96.",
   "Explain my Adaptive Plastic Neural Networks research.": "The Adaptive Plastic Neural Networks work is a large-scale experimental study of plasticity configurations. The documented grid covered 119,680 configurations across 17 methods, four datasets, 40 seeds, 11 plasticity levels and four α values. The study analysed runtime distributions and experiment throughput on NVIDIA H100 GPUs. The recorded average runtime was 7.71 seconds, the median was 6.14 seconds and throughput was 466.72 experiment cells per hour. The available portfolio record does not provide per-method accuracy or statistical-significance results.",
   "What is my experience with CUDA and GPU computing?": "My CUDA work is demonstrated by CppML, a C++20 numerical-computing library with CPU, CUDA and AUTO execution paths. I profiled its gradient-training path and replaced two separate gradient kernels with tiled partial-gradient computation, shared-memory reduction and a fused update path. On the documented 8192 × 32 workload, the measured CUDA runtime was 3.806 ms versus 13.795 ms on CPU. The project also records that CUDA loses on the smallest workloads because launch and data-transfer overhead can dominate.",
-  "Describe my Local SGD distributed training work.": "The Local SGD study used ResNet-18 on CIFAR-10 with four workers and compared synchronization intervals K ∈ {5, 10, 20, 50, 100} under IID and non-IID data partitions. The central trade-off was communication frequency versus divergence between locally updated models. The portfolio record reports fewer communication rounds at larger K, while distinguishing communication reduction from end-to-end wall-clock speedup.",
-  "How did I reduce communication rounds in Local SGD?": "I varied the Local SGD synchronization interval K, allowing workers to perform multiple local epochs before averaging their parameters. The documented experiment used four workers and tested K values from 5 to 100. At K = 100, the record reports approximately 100× fewer communication rounds. That figure refers to communication rounds; it should not be interpreted as a 100× wall-clock speedup.",
+  "Describe my Local SGD distributed training work.": "The Local SGD study uses ResNet-18 on CIFAR-10 and compares synchronization intervals K ∈ {5, 10, 20, 50, 100} under IID and non-IID partitions. In the archived IID, four-logical-worker, five-seed comparison, Local SGD K=5 recorded 1,960 mean communication rounds and 84.594% mean test accuracy; K=100 recorded 98 rounds and 84.206%. AdaLocalSGD recorded 435.4 rounds and 84.374%. Workers are simulated in one process. The 20× reduction from K=5 to K=100 is a synchronization-count result, not a wall-clock speedup.",
+  "How did I reduce communication rounds in Local SGD?": "I varied the Local SGD synchronization interval K, allowing logical workers to perform local updates before parameter averaging. In the archived IID CIFAR-10 / ResNet-18 comparison, four simulated workers used 1,960 mean rounds at K=5 and 98 at K=100 (20× fewer rounds); mean test accuracy was 84.594% and 84.206%, respectively. This is an algorithmic synchronization-count comparison, not a physical network or wall-clock speedup.",
   "Explain my distributed fraud detection project.": "The distributed fraud-detection project is a configurable experimentation and serving platform. It supports centralized and LocalSGD training across five data-center shards, simulated ring/star/tree/fully-connected/custom network topologies, and network-cost metrics. FastAPI provides prediction, batch prediction, model-information and health endpoints, and Docker packages the service. An important limitation is explicit in the project record: LocalSGD is a logical single-process simulation, not physical multi-node execution using RPC or multiprocessing.",
   "What metrics did my fraud detection model achieve?": "The documented centralized baseline reports 99.936% accuracy, 98.38% precision, 51.35% recall, 0.6747 F1, 0.9902 ROC-AUC and 0.7655 PR-AUC. The dataset is imbalanced, so accuracy alone is misleading: 51.35% recall means many positive fraud cases are still missed at the reported operating point. These metrics belong to the centralized baseline and should not be attributed to LocalSGD without a matching experiment result.",
   "Tell me about my thermal throttling prediction project.": "This project predicts CPU thermal behavior from HWiNFO telemetry. I aligned logs from idle, light and heavy workloads, removed outcome flags from model inputs, and generated lag features, rolling averages and first-order trends. XGBoost was used for throttling classification and CPU package-temperature regression. The documented temperature-regression results are MAE ≈ 0.73 °C, RMSE ≈ 1.53 °C and R² ≈ 0.355. Unobserved factors such as fan policy, ambient temperature and cooling condition limit predictability.",
