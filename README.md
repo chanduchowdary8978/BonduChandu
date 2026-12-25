@@ -72,7 +72,7 @@ Project numbers are workload-specific observations, not universal performance gu
 
 - **CppML:** the CUDA/CPU comparison is for the documented 8192 × 32 workload on an RTX 3050 Laptop. Small workloads can be slower on CUDA because launch and transfer overhead dominate.
 - **Distributed fraud detection:** the five-shard network topology and LocalSGD behaviour are simulated in a single process; they are not presented as a physical multi-node deployment. The listed classification metrics refer to the centralized baseline.
-- **Local SGD study:** the approximately 100× reduction refers to communication rounds at the documented synchronization interval, not wall-clock speedup.
+- **AdaLocalSGD study:** four logical workers are simulated in one process. In the archived IID CIFAR-10 / ResNet-18 comparison, Local SGD uses 1,960 mean rounds at K=5 and 98 at K=100 (20× fewer synchronization rounds); this is not a wall-clock speedup or physical network measurement. AdaLocalSGD records 435.4 mean rounds and 84.374% mean test accuracy in that five-seed slice.
 - **APNN study:** the portfolio record reports experiment-grid size and throughput; it does not claim unreported model-accuracy improvements or statistical significance.
 - **Thermal prediction:** regression metrics describe the recorded telemetry dataset and setup; they do not imply that all thermal events are predictable from the available sensors.
 
