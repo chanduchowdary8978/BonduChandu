@@ -44,7 +44,7 @@ export const STATIC_DATA = {
     "links": {
       "github": "https://github.com/chanduchowdary8978",
       "linkedin": "https://in.linkedin.com/in/bondu-chandu",
-      "legacy_portfolio": "https://chanduchowdary8978.github.io/Chandu_Portfolio/",
+      "legacy_portfolio": "https://chanduchowdary8978.github.io/BonduChandu/",
       "email": "chanduchowdary8978@gmail.com"
     },
     "summary": "M.Tech student at NIT Jalandhar with a strong foundation in C/C++, Python, Data Structures and Algorithms, and core Computer Science fundamentals. Experienced in building GPU-accelerated applications, distributed computing systems, and performance-oriented software. Hands-on experience with Machine Learning, Generative AI, LLM-based applications, and backend development. Interested in designing scalable, efficient, and reliable software systems."
