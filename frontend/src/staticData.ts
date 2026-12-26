@@ -78,380 +78,399 @@ export const STATIC_DATA = {
     "Cloud Infrastructure": ["AWS S3", "Qdrant Cloud"]
   },
   "projects": [
-    {
-      "slug": "cppml",
-      "repository": "https://github.com/chanduchowdary8978/CppML",
-      "title": "CppML — A C++20 Numerical Computing Library",
-      "category": "GPU Computing & Numerical Software",
-      "stack": [
-        "C++20",
-        "CUDA",
-        "CMake",
-        "Google Benchmark",
-        "pybind11",
-        "Python"
+  {
+    "slug": "chandu-rag-searcher",
+    "repository": "https://github.com/chanduchowdary8978/ChanduRAGSearcher",
+    "title": "ChanduRAGSearcher",
+    "category": "Generative AI & Cloud-Native RAG",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "AWS S3",
+      "OpenAI Embeddings",
+      "Qdrant",
+      "PostgreSQL",
+      "NVIDIA Nemotron"
+    ],
+    "summary": "A cloud-native document search and chat system with direct-to-S3 uploads, asynchronous ingestion, permission-aware vector retrieval and grounded answers.",
+    "details": [
+      "Implemented a document lifecycle with PostgreSQL-backed state and browser-to-S3 presigned uploads.",
+      "Built format-aware PDF, DOCX, TXT and Markdown extraction, overlapping chunking and OpenAI text-embedding-3-small vectors.",
+      "Indexed chunks in Qdrant with tenant and document-level access filters so similarity search is not treated as authorization.",
+      "Orchestrated retrieval and answer generation with LangGraph, NVIDIA Nemotron as the primary model and a configured OpenAI fallback.",
+      "Added source metadata, guardrails and optional tracing; ingestion currently uses FastAPI in-process BackgroundTasks rather than a durable external queue."
+    ],
+    "metrics": [],
+    "case_study": {
+      "problem": "A useful document assistant must ingest files reliably, preserve document state, enforce access boundaries and produce answers traceable to source passages.",
+      "architecture": [
+        "The browser uploads the original document directly to S3 using a presigned URL.",
+        "FastAPI coordinates document records and an in-process background ingestion task; PostgreSQL stores document lifecycle state.",
+        "Extracted text is chunked with page metadata, embedded through OpenAI and indexed in Qdrant.",
+        "LangGraph coordinates authenticated retrieval, evidence construction and answer generation; Qdrant filters enforce tenant and owner/group access."
       ],
-      "summary": "A from-scratch numerical computing and ML library with explicit CPU, CUDA and AUTO execution paths, least-squares solvers, Python bindings and correctness tests.",
-      "details": [
-        "Built contiguous float32 Matrix and Vector primitives and a public C++20 API for core numerical operations.",
-        "Implemented batch-gradient-descent linear regression, Householder QR least squares, one-sided Jacobi SVD pseudoinverse, and regression metrics.",
-        "Added CPU/CUDA/AUTO backend dispatch and Python access through pybind11.",
-        "Validated randomized recovery, non-finite inputs, rank-deficient cases, extreme feature scales and CPU/GPU prediction consistency."
+      "engineering_decisions": [
+        "Kept original files in object storage and searchable vectors in a dedicated vector database.",
+        "Used stable chunk identifiers to make same-version ingestion retries idempotent.",
+        "Applied authorization filters during vector retrieval rather than relying on prompt instructions.",
+        "Separated retrieved evidence from conversation history and retained source metadata for attribution."
       ],
-      "metrics": [
-        {
-          "label": "CUDA vs CPU",
-          "value": "3.62×",
-          "qualifier": "Separate profiled run: 13.795 ms CPU vs 3.806 ms CUDA; RTX 3050 Laptop"
-        },
-        {
-          "label": "CUDA kernel-path optimization",
-          "value": "~5×",
-          "qualifier": "19.7 ms → 3.8 ms on the profiled workload"
-        },
-        {
-          "label": "CUDA-enabled tests",
-          "value": "191/191",
-          "qualifier": "recorded project validation"
-        }
+      "evidence": [
+        "The documented implementation uses PostgreSQL, S3, OpenAI 1,536-dimensional embeddings, Qdrant and LangGraph.",
+        "The existing project record reports 9/9 tests passing; full browser end-to-end validation is not claimed."
       ],
-      "case_study": {
-        "problem": "A numerical library should expose algorithms and execution backends without hiding when acceleration helps, when it hurts, or how numerical failures are handled.",
-        "architecture": [
-          "C++20 public API over contiguous Matrix/Vector storage.",
-          "Numerical operations and model implementations split into CPU and CUDA paths.",
-          "AUTO dispatch estimates workload size; Python users reach the same core through pybind11."
-        ],
-        "engineering_decisions": [
-          "Kept training tensors and intermediate gradients resident on the GPU during CUDA training to avoid repeated host/device transfers inside each epoch.",
-          "Profiled the original gradient path: two separate gradient kernels dominated runtime. Replaced them with tiled partial-gradient computation, shared-memory reduction and a fused update path.",
-          "Used Householder QR with column equilibration for full-rank least squares; retained Jacobi SVD for pseudoinverse/minimum-norm behavior on rank-deficient or underdetermined systems.",
-          "Added finite-value checks, dimension validation, overflow checks and randomized CPU/GPU consistency tests."
-        ],
-        "evidence": [
-          "On the documented i5-13450HX + RTX 3050 Laptop setup, the 8192 × 32, 20-epoch workload measured 13.795 ms on CPU and 3.806 ms on CUDA (3.624×).",
-          "The profiled CUDA optimization reduced one 8192 × 32 training workload from approximately 19.7 ms to 3.8 ms (~5×).",
-          "Recorded validation: 141/141 CPU-only tests and 191/191 CUDA-enabled tests passed."
-        ],
-        "limitations": [
-          "CUDA loses on the two smallest documented workloads because launch, allocation and transfer overhead dominate.",
-          "The provisional AUTO threshold (1,000,000 estimated operations) is hardware- and workload-dependent, not a universal crossover.",
-          "QR performance on larger matrices still needs optimization; sanitizer validation is documented as incomplete.",
-          "Benchmarks are single-machine results; they are not universal comparisons against optimized numerical libraries."
-        ]
-      }
-    },
-    {
-      "slug": "apnn",
-      "title": "Adaptive Plastic Neural Networks — Large-Scale Experimental Study",
-      "category": "Large-Scale Neural Network Research",
-      "stack": [
-        "Python",
-        "PyTorch",
-        "NVIDIA H100",
-        "HPC",
-        "Experiment Analysis"
-      ],
-      "summary": "A large experimental study of adaptive plasticity configurations, focused on the cost and throughput of evaluating many method–dataset–seed combinations.",
-      "details": [
-        "Evaluated 119,680 configurations across 17 methods, 4 datasets, 40 seeds, 11 plasticity levels and 4 α values.",
-        "Analysed runtime distributions and experiment throughput on NVIDIA H100 GPUs.",
-        "Reported average runtime of 7.71 seconds, median runtime of 6.14 seconds and throughput of 466.72 cells/hour."
-      ],
-      "metrics": [
-        {
-          "label": "Configurations",
-          "value": "119,680"
-        },
-        {
-          "label": "Methods × datasets",
-          "value": "17 × 4"
-        },
-        {
-          "label": "Throughput",
-          "value": "466.72",
-          "qualifier": "cells/hour"
-        }
-      ],
-      "case_study": {
-        "problem": "Large experimental grids can become an execution and analysis problem of their own: runtime variance, reproducibility and throughput matter as much as the model definition.",
-        "architecture": [
-          "A structured configuration grid spanning methods, datasets, random seeds and plasticity parameters.",
-          "GPU-backed execution on NVIDIA H100 hardware.",
-          "Runtime and throughput analysis across the resulting experiment cells."
-        ],
-        "engineering_decisions": [
-          "Treat each configuration as an experiment cell so results can be compared across controlled dimensions.",
-          "Use both mean and median runtime: the gap helps reveal skew and long-running configurations rather than hiding them behind a single average."
-        ],
-        "evidence": [
-          "119,680 configurations; 17 methods; 4 datasets; 40 seeds; 11 plasticity levels; 4 α values.",
-          "Reported average runtime 7.71 s, median runtime 6.14 s and throughput 466.72 cells/hour."
-        ],
-        "limitations": [
-          "A public source-code repository for this research was not identified in the inspected GitHub account; these details are based on the existing portfolio record, not a repository code audit.",
-          "The portfolio record does not provide per-method accuracy or statistical significance, so no comparative model-performance claim is made here."
-        ]
-      }
-    },
-    {
-      "slug": "local-sgd",
-      "title": "Communication-Efficient Training with Local SGD",
-      "category": "Distributed Model Training",
-      "stack": [
-        "Python",
-        "PyTorch",
-        "Local SGD",
-        "ResNet-18",
-        "CIFAR-10"
-      ],
-      "summary": "An experimental study of local-update intervals and synchronization frequency across four logical workers, simulated in one process, under IID and non-IID data partitions.",
-      "details": [
-        "Compared Local SGD and AdaLocalSGD across synchronization intervals K ∈ {5, 10, 20, 50, 100}.",
-        "Studied the communication-versus-optimization trade-off under IID and non-IID worker data.",
-        "In the recorded IID CIFAR-10 / ResNet-18 / four-worker comparison, Local SGD used 1,960 mean communication rounds at K = 5 and 98 at K = 100 (20× fewer rounds). This is a synchronization-count comparison, not a wall-clock speedup."
-      ],
-      "metrics": [
-        {
-          "label": "Workers",
-          "value": "4"
-        },
-        {
-          "label": "Communication interval",
-          "value": "K = 5–100"
-        },
-        {
-          "label": "Round reduction",
-          "value": "20×",
-          "qualifier": "Local SGD K=5 vs K=100; 1,960 vs 98 mean rounds"
-        }
-      ],
-      "case_study": {
-        "problem": "In distributed optimization, synchronizing after every local update can make communication a bottleneck. Increasing local work reduces synchronization frequency but can increase divergence between worker models.",
-        "architecture": [
-          "Four logical workers, each with a local model and data shard; the repository simulates worker scalability in one Python process rather than launching physical worker processes.",
-          "Local updates for K epochs, followed by parameter synchronization and a shared global evaluation.",
-          "Experiments vary K and compare IID with non-IID data distributions."
-        ],
-        "engineering_decisions": [
-          "Treat K as an experimental control, not a magic constant: it changes communication frequency and optimization behavior together.",
-          "Compare communication rounds separately from elapsed time; fewer rounds do not automatically imply proportionally lower wall-clock time.",
-          "Include non-IID partitions because equal local progress does not guarantee equally aligned worker updates."
-        ],
-        "evidence": [
-          "The repository's archived IID CIFAR-10 / ResNet-18 / four-worker, five-seed comparison reports Local SGD K=5 at 84.594% mean test accuracy and 1,960 mean communication rounds; K=100 at 84.206% and 98 rounds; AdaLocalSGD at 84.374% and 435.4 rounds.",
-          "The 1,960-to-98 comparison is 20× fewer algorithmic synchronization rounds. These are simulated-worker experiment results, not measured network packets or cluster bandwidth."
-        ],
-        "limitations": [
-          "The 20× figure compares algorithmic communication rounds (K=5 vs K=100), not measured end-to-end speedup.",
-          "Worker scalability is simulated in one process; communication rounds are algorithmic synchronization counts rather than physical network traffic. Keep this experiment distinct from the separate five-shard fraud-detection simulation."
-        ]
-      }
-    },
-    {
-      "slug": "distributed-fraud-detection",
-      "repository": "https://github.com/chanduchowdary8978/Distributed-Fraud-Detection-using-LocalSGD-PyTorch",
-      "title": "Distributed Fraud Detection with LocalSGD",
-      "category": "Distributed ML Systems & Fraud Detection",
-      "stack": [
-        "Python",
-        "PyTorch",
-        "FastAPI",
-        "Docker",
-        "YAML",
-        "Network Simulation"
-      ],
-      "summary": "A configurable fraud-detection experimentation platform that combines centralized and LocalSGD training with five data-center shards, simulated network topologies, monitoring and model-serving APIs.",
-      "details": [
-        "Implemented centralized and LocalSGD training with configurable K ∈ {1, 5, 10, 20, 50, 100}.",
-        "Added ring, star, tree, fully-connected and custom network-topology simulation with latency, bandwidth and communication-cost metrics.",
-        "Exposed prediction, batch prediction, model information and health endpoints through FastAPI; packaged the service with Docker.",
-        "The LocalSGD implementation documents a logical single-process simulation: it does not use real RPC, multiprocessing or physical inter-node networking."
-      ],
-      "metrics": [
-        {
-          "label": "Workers / shards",
-          "value": "5"
-        },
-        {
-          "label": "ROC-AUC",
-          "value": "0.9902",
-          "qualifier": "centralized baseline"
-        },
-        {
-          "label": "Recall",
-          "value": "51.35%",
-          "qualifier": "centralized baseline"
-        },
-        {
-          "label": "F1",
-          "value": "0.6747",
-          "qualifier": "centralized baseline"
-        }
-      ],
-      "case_study": {
-        "problem": "Fraud datasets are highly imbalanced: headline accuracy can look excellent while a large share of fraudulent transactions are missed. The engineering question is how to study model quality alongside communication and serving behavior.",
-        "architecture": [
-          "Data preparation and five regional shards feed worker-local training.",
-          "Centralized and LocalSGD strategies share the training components; LocalSGD averages trainable parameters after K local epochs.",
-          "A network simulator models ring, star, tree, fully-connected and custom topologies, collecting latency, bytes transferred, synchronization time and bandwidth utilization.",
-          "FastAPI exposes health, metrics, model information, single prediction, batch prediction and model reload; Docker packages the service."
-        ],
-        "engineering_decisions": [
-          "Reused a common Trainer for epoch-level training and evaluation rather than duplicating optimizer/loss logic in the LocalSGD orchestrator.",
-          "Gave each worker its own artifact directory to prevent checkpoint and metrics collisions.",
-          "Used a fixed shard order and equal arithmetic parameter averaging for deterministic synchronization.",
-          "Kept network simulation explicit: simulated latency and topology metrics are not presented as measurements from a real distributed cluster."
-        ],
-        "evidence": [
-          "The README reports centralized-baseline accuracy 99.936%, precision 98.38%, recall 51.35%, F1 0.6747, ROC-AUC 0.9902 and PR-AUC 0.7655.",
-          "The implementation supports configurable local epochs, synchronization rounds, optimizers, schedulers, gradient clipping, early stopping and optional AMP."
-        ],
-        "limitations": [
-          "99.936% accuracy must not be read alone: 51.35% recall means nearly half of positive cases are missed at the reported operating point.",
-          "The LocalSGD source explicitly describes a logical single-process simulation; network behavior is simulated, not real distributed execution.",
-          "The README's reported metrics are for the centralized baseline; they should not be attributed to LocalSGD without a matching experiment result."
-        ]
-      }
-    },
-    {
-      "slug": "thermal-throttling",
-      "repository": "https://github.com/chanduchowdary8978/Performance-Aware-Thermal-Throttling-Prediction-using-System-Telemetry",
-      "title": "Performance-Aware Thermal Throttling Prediction",
-      "category": "System Telemetry & Predictive ML",
-      "stack": [
-        "Python",
-        "XGBoost",
-        "HWiNFO",
-        "Time-Series Features",
-        "Pandas"
-      ],
-      "summary": "A telemetry-driven study that predicts CPU thermal behavior using lagged, rolling and trend features instead of treating each sensor sample as an isolated snapshot.",
-      "details": [
-        "Cleaned and aligned HWiNFO logs collected across idle, light and heavy workloads; removed throttling outcome flags from model inputs.",
-        "Built lag features (1, 2, 3, 5, 10, 20), rolling averages (3, 5, 10, 20, 50) and first-order trends.",
-        "Trained an XGBoost classifier for throttling and a regressor for CPU package temperature.",
-        "Temperature regression reached MAE ≈ 0.73 °C, RMSE ≈ 1.53 °C and R² ≈ 0.355 on the documented test split."
-      ],
-      "metrics": [
-        {
-          "label": "MAE",
-          "value": "0.73 °C"
-        },
-        {
-          "label": "RMSE",
-          "value": "1.53 °C"
-        },
-        {
-          "label": "R²",
-          "value": "0.355"
-        }
-      ],
-      "case_study": {
-        "problem": "Thermal throttling is a dynamic physical process. A single sensor snapshot cannot fully describe heat accumulation, delayed response, fan policy or workload history.",
-        "architecture": [
-          "HWiNFO CSV logs from idle, light and heavy workloads are cleaned and schema-aligned.",
-          "Leakage-prone outcome flags are removed from input features.",
-          "Temporal feature generation adds lags, rolling averages and first differences across relevant telemetry signals.",
-          "Separate XGBoost models handle throttling classification and CPU package temperature regression."
-        ],
-        "engineering_decisions": [
-          "Represent system state with recent history, not only current temperature/power values.",
-          "Use multiple lag horizons to capture both short-term changes and slower thermal response.",
-          "Treat classification threshold selection as a precision–recall trade-off because throttling events are rare.",
-          "Report regression metrics together: MAE describes typical absolute error, RMSE penalizes larger misses, and R² describes explained variance."
-        ],
-        "evidence": [
-          "The documented regression test results are MAE ≈ 0.73 °C, RMSE ≈ 1.53 °C and R² ≈ 0.355.",
-          "The README records snapshot-only R² below zero, short temporal features around 0.20, and extended temporal features plus tuning around 0.355."
-        ],
-        "limitations": [
-          "The README identifies unobserved fan/firmware policies, ambient temperature, cooling condition and background activity as missing drivers.",
-          "This is a partially observable, noisy physical system; moderate R² does not contradict a sub-1 °C MAE.",
-          "The README describes the classifier qualitatively but does not publish a numeric classification score, so none is invented here."
-        ]
-      }
+      "limitations": [
+        "Ingestion uses in-process FastAPI BackgroundTasks, not a durable external job queue; process restarts can interrupt work.",
+        "Scanned PDFs without an OCR layer may not yield extractable text.",
+        "Full browser end-to-end validation is not recorded."
+      ]
     }
-    ,
-    {
-      "slug": "chandu-rag-searcher",
-      "repository": "https://github.com/chanduchowdary8978/ChanduRAGSearcher",
-      "title": "ChanduRAGSearcher",
-      "category": "Generative AI & Cloud-Native RAG",
-      "stack": ["Python", "FastAPI", "LangGraph", "AWS S3", "OpenAI Embeddings", "Qdrant", "PostgreSQL", "NVIDIA Nemotron"],
-      "summary": "A cloud-native document search and chat system with direct-to-S3 uploads, asynchronous ingestion, permission-aware vector retrieval and grounded answers.",
-      "details": [
-        "Implemented a document lifecycle with PostgreSQL-backed state and browser-to-S3 presigned uploads.",
-        "Built format-aware PDF, DOCX, TXT and Markdown extraction, overlapping chunking and OpenAI text-embedding-3-small vectors.",
-        "Indexed chunks in Qdrant with tenant and document-level access filters so similarity search is not treated as authorization.",
-        "Orchestrated retrieval and answer generation with LangGraph, NVIDIA Nemotron as the primary model and a configured OpenAI fallback.",
-        "Added source metadata, guardrails and optional tracing; ingestion currently uses FastAPI in-process BackgroundTasks rather than a durable external queue."
+  },
+  {
+    "slug": "chandu-mediguide-agent",
+    "repository": "https://github.com/chanduchowdary8978/Chandu-MediGuide-Agent",
+    "title": "Chandu MediGuide Agent",
+    "category": "Multimodal GenAI & Medical Education",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "NVIDIA Nemotron",
+      "OpenAI Embeddings",
+      "Pinecone",
+      "Tavily",
+      "SQLite",
+      "Whisper",
+      "Text-to-Speech"
+    ],
+    "summary": "A multimodal medical education and triage assistant combining PDF-grounded retrieval, conditional web search, image observations and voice interaction with explicit medical-safety boundaries.",
+    "details": [
+      "Built a FastAPI application with LangGraph orchestration for retrieval, routing and response generation.",
+      "Uses Pinecone for medical-document retrieval and Tavily for conditional external web search.",
+      "Supports text, voice and image inputs, with NVIDIA Nemotron for chat and vision workflows.",
+      "Integrates OpenAI embeddings and audio services, with SQLite conversation memory.",
+      "Presents medical information with explicit safety boundaries rather than positioning the system as a replacement for professional diagnosis."
+    ],
+    "metrics": [],
+    "case_study": {
+      "problem": "Medical-information assistants need to combine document-grounded answers with current external context and multimodal inputs, while making their safety boundaries clear.",
+      "architecture": [
+        "A browser interface accepts text, voice and image input and sends requests to FastAPI.",
+        "LangGraph coordinates retrieval and deterministic routing, with Pinecone providing medical-document context.",
+        "Tavily search is conditionally invoked when external information is needed.",
+        "NVIDIA Nemotron handles chat and vision tasks; OpenAI services provide embeddings and audio capabilities.",
+        "SQLite stores conversation memory for the application."
       ],
-      "metrics": [],
-      "case_study": {
-        "problem": "A useful document assistant must ingest files reliably, preserve document state, enforce access boundaries and produce answers traceable to source passages.",
-        "architecture": [
-          "The browser uploads the original document directly to S3 using a presigned URL.",
-          "FastAPI coordinates document records and an in-process background ingestion task; PostgreSQL stores document lifecycle state.",
-          "Extracted text is chunked with page metadata, embedded through OpenAI and indexed in Qdrant.",
-          "LangGraph coordinates authenticated retrieval, evidence construction and answer generation; Qdrant filters enforce tenant and owner/group access."
-        ],
-        "engineering_decisions": [
-          "Kept original files in object storage and searchable vectors in a dedicated vector database.",
-          "Used stable chunk identifiers to make same-version ingestion retries idempotent.",
-          "Applied authorization filters during vector retrieval rather than relying on prompt instructions.",
-          "Separated retrieved evidence from conversation history and retained source metadata for attribution."
-        ],
-        "evidence": [
-          "The documented implementation uses PostgreSQL, S3, OpenAI 1,536-dimensional embeddings, Qdrant and LangGraph.",
-          "The existing project record reports 9/9 tests passing; full browser end-to-end validation is not claimed."
-        ],
-        "limitations": [
-          "Ingestion uses in-process FastAPI BackgroundTasks, not a durable external job queue; process restarts can interrupt work.",
-          "Scanned PDFs without an OCR layer may not yield extractable text.",
-          "Full browser end-to-end validation is not recorded."
-        ]
-      }
-    },
-    {
-      "slug": "chandu-mediguide-agent",
-      "repository": "https://github.com/chanduchowdary8978/Chandu-MediGuide-Agent",
-      "title": "Chandu MediGuide Agent",
-      "category": "Multimodal GenAI & Medical Education",
-      "stack": ["Python", "FastAPI", "LangGraph", "NVIDIA Nemotron", "OpenAI Embeddings", "Pinecone", "Tavily", "SQLite", "Whisper", "Text-to-Speech"],
-      "summary": "A multimodal medical education and triage assistant combining PDF-grounded retrieval, conditional web search, image observations and voice interaction with explicit medical-safety boundaries.",
-      "details": [
-        "Built a FastAPI application with LangGraph orchestration for retrieval, routing and response generation.",
-        "Uses Pinecone for medical-document retrieval and Tavily for conditional external web search.",
-        "Supports text, voice and image inputs, with NVIDIA Nemotron for chat and vision workflows.",
-        "Integrates OpenAI embeddings and audio services, with SQLite conversation memory.",
-        "Presents medical information with explicit safety boundaries rather than positioning the system as a replacement for professional diagnosis."
+      "engineering_decisions": [
+        "Separate document retrieval from conditional web search so external browsing is not the default for every question.",
+        "Route multimodal observations into the retrieval query and answer context.",
+        "Keep explicit medical-safety boundaries in the response workflow."
       ],
-      "metrics": [],
-      "case_study": {
-        "problem": "Medical-information assistants need to combine document-grounded answers with current external context and multimodal inputs, while making their safety boundaries clear.",
-        "architecture": [
-          "A browser interface accepts text, voice and image input and sends requests to FastAPI.",
-          "LangGraph coordinates retrieval and deterministic routing, with Pinecone providing medical-document context.",
-          "Tavily search is conditionally invoked when external information is needed.",
-          "NVIDIA Nemotron handles chat and vision tasks; OpenAI services provide embeddings and audio capabilities.",
-          "SQLite stores conversation memory for the application."
-        ],
-        "engineering_decisions": [
-          "Separate document retrieval from conditional web search so external browsing is not the default for every question.",
-          "Route multimodal observations into the retrieval query and answer context.",
-          "Keep explicit medical-safety boundaries in the response workflow."
-        ],
-        "evidence": [
-          "The existing architecture walkthrough documents FastAPI, LangGraph, Pinecone, Tavily, NVIDIA Nemotron, OpenAI embeddings/audio and SQLite."
-        ],
-        "limitations": [
-          "No quantitative clinical accuracy or diagnostic validation metric is claimed.",
-          "The system is an educational and triage-support assistant, not a substitute for professional medical evaluation."
-        ]
-      }
+      "evidence": [
+        "The existing architecture walkthrough documents FastAPI, LangGraph, Pinecone, Tavily, NVIDIA Nemotron, OpenAI embeddings/audio and SQLite."
+      ],
+      "limitations": [
+        "No quantitative clinical accuracy or diagnostic validation metric is claimed.",
+        "The system is an educational and triage-support assistant, not a substitute for professional medical evaluation."
+      ]
     }
-  ]
+  },
+  {
+    "slug": "cppml",
+    "repository": "https://github.com/chanduchowdary8978/CppML",
+    "title": "CppML — A C++20 Numerical Computing Library",
+    "category": "GPU Computing & Numerical Software",
+    "stack": [
+      "C++20",
+      "CUDA",
+      "CMake",
+      "Google Benchmark",
+      "pybind11",
+      "Python"
+    ],
+    "summary": "A from-scratch numerical computing and ML library with explicit CPU, CUDA and AUTO execution paths, least-squares solvers, Python bindings and correctness tests.",
+    "details": [
+      "Built contiguous float32 Matrix and Vector primitives and a public C++20 API for core numerical operations.",
+      "Implemented batch-gradient-descent linear regression, Householder QR least squares, one-sided Jacobi SVD pseudoinverse, and regression metrics.",
+      "Added CPU/CUDA/AUTO backend dispatch and Python access through pybind11.",
+      "Validated randomized recovery, non-finite inputs, rank-deficient cases, extreme feature scales and CPU/GPU prediction consistency."
+    ],
+    "metrics": [
+      {
+        "label": "CUDA vs CPU",
+        "value": "3.62×",
+        "qualifier": "Separate profiled run: 13.795 ms CPU vs 3.806 ms CUDA; RTX 3050 Laptop"
+      },
+      {
+        "label": "CUDA kernel-path optimization",
+        "value": "~5×",
+        "qualifier": "19.7 ms → 3.8 ms on the profiled workload"
+      },
+      {
+        "label": "CUDA-enabled tests",
+        "value": "191/191",
+        "qualifier": "recorded project validation"
+      }
+    ],
+    "case_study": {
+      "problem": "A numerical library should expose algorithms and execution backends without hiding when acceleration helps, when it hurts, or how numerical failures are handled.",
+      "architecture": [
+        "C++20 public API over contiguous Matrix/Vector storage.",
+        "Numerical operations and model implementations split into CPU and CUDA paths.",
+        "AUTO dispatch estimates workload size; Python users reach the same core through pybind11."
+      ],
+      "engineering_decisions": [
+        "Kept training tensors and intermediate gradients resident on the GPU during CUDA training to avoid repeated host/device transfers inside each epoch.",
+        "Profiled the original gradient path: two separate gradient kernels dominated runtime. Replaced them with tiled partial-gradient computation, shared-memory reduction and a fused update path.",
+        "Used Householder QR with column equilibration for full-rank least squares; retained Jacobi SVD for pseudoinverse/minimum-norm behavior on rank-deficient or underdetermined systems.",
+        "Added finite-value checks, dimension validation, overflow checks and randomized CPU/GPU consistency tests."
+      ],
+      "evidence": [
+        "On the documented i5-13450HX + RTX 3050 Laptop setup, the 8192 × 32, 20-epoch workload measured 13.795 ms on CPU and 3.806 ms on CUDA (3.624×).",
+        "The profiled CUDA optimization reduced one 8192 × 32 training workload from approximately 19.7 ms to 3.8 ms (~5×).",
+        "Recorded validation: 141/141 CPU-only tests and 191/191 CUDA-enabled tests passed."
+      ],
+      "limitations": [
+        "CUDA loses on the two smallest documented workloads because launch, allocation and transfer overhead dominate.",
+        "The provisional AUTO threshold (1,000,000 estimated operations) is hardware- and workload-dependent, not a universal crossover.",
+        "QR performance on larger matrices still needs optimization; sanitizer validation is documented as incomplete.",
+        "Benchmarks are single-machine results; they are not universal comparisons against optimized numerical libraries."
+      ]
+    }
+  },
+  {
+    "slug": "apnn",
+    "title": "Adaptive Plastic Neural Networks — Large-Scale Experimental Study",
+    "category": "Large-Scale Neural Network Research",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "NVIDIA H100",
+      "HPC",
+      "Experiment Analysis"
+    ],
+    "summary": "A large experimental study of adaptive plasticity configurations, focused on the cost and throughput of evaluating many method–dataset–seed combinations.",
+    "details": [
+      "Evaluated 119,680 configurations across 17 methods, 4 datasets, 40 seeds, 11 plasticity levels and 4 α values.",
+      "Analysed runtime distributions and experiment throughput on NVIDIA H100 GPUs.",
+      "Reported average runtime of 7.71 seconds, median runtime of 6.14 seconds and throughput of 466.72 cells/hour."
+    ],
+    "metrics": [
+      {
+        "label": "Configurations",
+        "value": "119,680"
+      },
+      {
+        "label": "Methods × datasets",
+        "value": "17 × 4"
+      },
+      {
+        "label": "Throughput",
+        "value": "466.72",
+        "qualifier": "cells/hour"
+      }
+    ],
+    "case_study": {
+      "problem": "Large experimental grids can become an execution and analysis problem of their own: runtime variance, reproducibility and throughput matter as much as the model definition.",
+      "architecture": [
+        "A structured configuration grid spanning methods, datasets, random seeds and plasticity parameters.",
+        "GPU-backed execution on NVIDIA H100 hardware.",
+        "Runtime and throughput analysis across the resulting experiment cells."
+      ],
+      "engineering_decisions": [
+        "Treat each configuration as an experiment cell so results can be compared across controlled dimensions.",
+        "Use both mean and median runtime: the gap helps reveal skew and long-running configurations rather than hiding them behind a single average."
+      ],
+      "evidence": [
+        "119,680 configurations; 17 methods; 4 datasets; 40 seeds; 11 plasticity levels; 4 α values.",
+        "Reported average runtime 7.71 s, median runtime 6.14 s and throughput 466.72 cells/hour."
+      ],
+      "limitations": [
+        "A public source-code repository for this research was not identified in the inspected GitHub account; these details are based on the existing portfolio record, not a repository code audit.",
+        "The portfolio record does not provide per-method accuracy or statistical significance, so no comparative model-performance claim is made here."
+      ]
+    }
+  },
+  {
+    "slug": "local-sgd",
+    "title": "Communication-Efficient Training with Local SGD",
+    "category": "Distributed Model Training",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "Local SGD",
+      "ResNet-18",
+      "CIFAR-10"
+    ],
+    "summary": "An experimental study of local-update intervals and synchronization frequency across four logical workers, simulated in one process, under IID and non-IID data partitions.",
+    "details": [
+      "Compared Local SGD and AdaLocalSGD across synchronization intervals K ∈ {5, 10, 20, 50, 100}.",
+      "Studied the communication-versus-optimization trade-off under IID and non-IID worker data.",
+      "In the recorded IID CIFAR-10 / ResNet-18 / four-worker comparison, Local SGD used 1,960 mean communication rounds at K = 5 and 98 at K = 100 (20× fewer rounds). This is a synchronization-count comparison, not a wall-clock speedup."
+    ],
+    "metrics": [
+      {
+        "label": "Workers",
+        "value": "4"
+      },
+      {
+        "label": "Communication interval",
+        "value": "K = 5–100"
+      },
+      {
+        "label": "Round reduction",
+        "value": "20×",
+        "qualifier": "Local SGD K=5 vs K=100; 1,960 vs 98 mean rounds"
+      }
+    ],
+    "case_study": {
+      "problem": "In distributed optimization, synchronizing after every local update can make communication a bottleneck. Increasing local work reduces synchronization frequency but can increase divergence between worker models.",
+      "architecture": [
+        "Four logical workers, each with a local model and data shard; the repository simulates worker scalability in one Python process rather than launching physical worker processes.",
+        "Local updates for K epochs, followed by parameter synchronization and a shared global evaluation.",
+        "Experiments vary K and compare IID with non-IID data distributions."
+      ],
+      "engineering_decisions": [
+        "Treat K as an experimental control, not a magic constant: it changes communication frequency and optimization behavior together.",
+        "Compare communication rounds separately from elapsed time; fewer rounds do not automatically imply proportionally lower wall-clock time.",
+        "Include non-IID partitions because equal local progress does not guarantee equally aligned worker updates."
+      ],
+      "evidence": [
+        "The repository's archived IID CIFAR-10 / ResNet-18 / four-worker, five-seed comparison reports Local SGD K=5 at 84.594% mean test accuracy and 1,960 mean communication rounds; K=100 at 84.206% and 98 rounds; AdaLocalSGD at 84.374% and 435.4 rounds.",
+        "The 1,960-to-98 comparison is 20× fewer algorithmic synchronization rounds. These are simulated-worker experiment results, not measured network packets or cluster bandwidth."
+      ],
+      "limitations": [
+        "The 20× figure compares algorithmic communication rounds (K=5 vs K=100), not measured end-to-end speedup.",
+        "Worker scalability is simulated in one process; communication rounds are algorithmic synchronization counts rather than physical network traffic. Keep this experiment distinct from the separate five-shard fraud-detection simulation."
+      ]
+    }
+  },
+  {
+    "slug": "distributed-fraud-detection",
+    "repository": "https://github.com/chanduchowdary8978/Distributed-Fraud-Detection-using-LocalSGD-PyTorch",
+    "title": "Distributed Fraud Detection with LocalSGD",
+    "category": "Distributed ML Systems & Fraud Detection",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "FastAPI",
+      "Docker",
+      "YAML",
+      "Network Simulation"
+    ],
+    "summary": "A configurable fraud-detection experimentation platform that combines centralized and LocalSGD training with five data-center shards, simulated network topologies, monitoring and model-serving APIs.",
+    "details": [
+      "Implemented centralized and LocalSGD training with configurable K ∈ {1, 5, 10, 20, 50, 100}.",
+      "Added ring, star, tree, fully-connected and custom network-topology simulation with latency, bandwidth and communication-cost metrics.",
+      "Exposed prediction, batch prediction, model information and health endpoints through FastAPI; packaged the service with Docker.",
+      "The LocalSGD implementation documents a logical single-process simulation: it does not use real RPC, multiprocessing or physical inter-node networking."
+    ],
+    "metrics": [
+      {
+        "label": "Workers / shards",
+        "value": "5"
+      },
+      {
+        "label": "ROC-AUC",
+        "value": "0.9902",
+        "qualifier": "centralized baseline"
+      },
+      {
+        "label": "Recall",
+        "value": "51.35%",
+        "qualifier": "centralized baseline"
+      },
+      {
+        "label": "F1",
+        "value": "0.6747",
+        "qualifier": "centralized baseline"
+      }
+    ],
+    "case_study": {
+      "problem": "Fraud datasets are highly imbalanced: headline accuracy can look excellent while a large share of fraudulent transactions are missed. The engineering question is how to study model quality alongside communication and serving behavior.",
+      "architecture": [
+        "Data preparation and five regional shards feed worker-local training.",
+        "Centralized and LocalSGD strategies share the training components; LocalSGD averages trainable parameters after K local epochs.",
+        "A network simulator models ring, star, tree, fully-connected and custom topologies, collecting latency, bytes transferred, synchronization time and bandwidth utilization.",
+        "FastAPI exposes health, metrics, model information, single prediction, batch prediction and model reload; Docker packages the service."
+      ],
+      "engineering_decisions": [
+        "Reused a common Trainer for epoch-level training and evaluation rather than duplicating optimizer/loss logic in the LocalSGD orchestrator.",
+        "Gave each worker its own artifact directory to prevent checkpoint and metrics collisions.",
+        "Used a fixed shard order and equal arithmetic parameter averaging for deterministic synchronization.",
+        "Kept network simulation explicit: simulated latency and topology metrics are not presented as measurements from a real distributed cluster."
+      ],
+      "evidence": [
+        "The README reports centralized-baseline accuracy 99.936%, precision 98.38%, recall 51.35%, F1 0.6747, ROC-AUC 0.9902 and PR-AUC 0.7655.",
+        "The implementation supports configurable local epochs, synchronization rounds, optimizers, schedulers, gradient clipping, early stopping and optional AMP."
+      ],
+      "limitations": [
+        "99.936% accuracy must not be read alone: 51.35% recall means nearly half of positive cases are missed at the reported operating point.",
+        "The LocalSGD source explicitly describes a logical single-process simulation; network behavior is simulated, not real distributed execution.",
+        "The README's reported metrics are for the centralized baseline; they should not be attributed to LocalSGD without a matching experiment result."
+      ]
+    }
+  },
+  {
+    "slug": "thermal-throttling",
+    "repository": "https://github.com/chanduchowdary8978/Performance-Aware-Thermal-Throttling-Prediction-using-System-Telemetry",
+    "title": "Performance-Aware Thermal Throttling Prediction",
+    "category": "System Telemetry & Predictive ML",
+    "stack": [
+      "Python",
+      "XGBoost",
+      "HWiNFO",
+      "Time-Series Features",
+      "Pandas"
+    ],
+    "summary": "A telemetry-driven study that predicts CPU thermal behavior using lagged, rolling and trend features instead of treating each sensor sample as an isolated snapshot.",
+    "details": [
+      "Cleaned and aligned HWiNFO logs collected across idle, light and heavy workloads; removed throttling outcome flags from model inputs.",
+      "Built lag features (1, 2, 3, 5, 10, 20), rolling averages (3, 5, 10, 20, 50) and first-order trends.",
+      "Trained an XGBoost classifier for throttling and a regressor for CPU package temperature.",
+      "Temperature regression reached MAE ≈ 0.73 °C, RMSE ≈ 1.53 °C and R² ≈ 0.355 on the documented test split."
+    ],
+    "metrics": [
+      {
+        "label": "MAE",
+        "value": "0.73 °C"
+      },
+      {
+        "label": "RMSE",
+        "value": "1.53 °C"
+      },
+      {
+        "label": "R²",
+        "value": "0.355"
+      }
+    ],
+    "case_study": {
+      "problem": "Thermal throttling is a dynamic physical process. A single sensor snapshot cannot fully describe heat accumulation, delayed response, fan policy or workload history.",
+      "architecture": [
+        "HWiNFO CSV logs from idle, light and heavy workloads are cleaned and schema-aligned.",
+        "Leakage-prone outcome flags are removed from input features.",
+        "Temporal feature generation adds lags, rolling averages and first differences across relevant telemetry signals.",
+        "Separate XGBoost models handle throttling classification and CPU package temperature regression."
+      ],
+      "engineering_decisions": [
+        "Represent system state with recent history, not only current temperature/power values.",
+        "Use multiple lag horizons to capture both short-term changes and slower thermal response.",
+        "Treat classification threshold selection as a precision–recall trade-off because throttling events are rare.",
+        "Report regression metrics together: MAE describes typical absolute error, RMSE penalizes larger misses, and R² describes explained variance."
+      ],
+      "evidence": [
+        "The documented regression test results are MAE ≈ 0.73 °C, RMSE ≈ 1.53 °C and R² ≈ 0.355.",
+        "The README records snapshot-only R² below zero, short temporal features around 0.20, and extended temporal features plus tuning around 0.355."
+      ],
+      "limitations": [
+        "The README identifies unobserved fan/firmware policies, ambient temperature, cooling condition and background activity as missing drivers.",
+        "This is a partially observable, noisy physical system; moderate R² does not contradict a sub-1 °C MAE.",
+        "The README describes the classifier qualitatively but does not publish a numeric classification score, so none is invented here."
+      ]
+    }
+  }
+]
 } as const;
 
 export const FAQ_ANSWERS: Record<string, string> = {
