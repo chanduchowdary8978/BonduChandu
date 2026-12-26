@@ -372,6 +372,85 @@ export const STATIC_DATA = {
         ]
       }
     }
+    ,
+    {
+      "slug": "chandu-rag-searcher",
+      "repository": "https://github.com/chanduchowdary8978/ChanduRAGSearcher",
+      "title": "ChanduRAGSearcher",
+      "category": "Generative AI & Cloud-Native RAG",
+      "stack": ["Python", "FastAPI", "LangGraph", "AWS S3", "OpenAI Embeddings", "Qdrant", "PostgreSQL", "NVIDIA Nemotron"],
+      "summary": "A cloud-native document search and chat system with direct-to-S3 uploads, asynchronous ingestion, permission-aware vector retrieval and grounded answers.",
+      "details": [
+        "Implemented a document lifecycle with PostgreSQL-backed state and browser-to-S3 presigned uploads.",
+        "Built format-aware PDF, DOCX, TXT and Markdown extraction, overlapping chunking and OpenAI text-embedding-3-small vectors.",
+        "Indexed chunks in Qdrant with tenant and document-level access filters so similarity search is not treated as authorization.",
+        "Orchestrated retrieval and answer generation with LangGraph, NVIDIA Nemotron as the primary model and a configured OpenAI fallback.",
+        "Added source metadata, guardrails and optional tracing; ingestion currently uses FastAPI in-process BackgroundTasks rather than a durable external queue."
+      ],
+      "metrics": [],
+      "case_study": {
+        "problem": "A useful document assistant must ingest files reliably, preserve document state, enforce access boundaries and produce answers traceable to source passages.",
+        "architecture": [
+          "The browser uploads the original document directly to S3 using a presigned URL.",
+          "FastAPI coordinates document records and an in-process background ingestion task; PostgreSQL stores document lifecycle state.",
+          "Extracted text is chunked with page metadata, embedded through OpenAI and indexed in Qdrant.",
+          "LangGraph coordinates authenticated retrieval, evidence construction and answer generation; Qdrant filters enforce tenant and owner/group access."
+        ],
+        "engineering_decisions": [
+          "Kept original files in object storage and searchable vectors in a dedicated vector database.",
+          "Used stable chunk identifiers to make same-version ingestion retries idempotent.",
+          "Applied authorization filters during vector retrieval rather than relying on prompt instructions.",
+          "Separated retrieved evidence from conversation history and retained source metadata for attribution."
+        ],
+        "evidence": [
+          "The documented implementation uses PostgreSQL, S3, OpenAI 1,536-dimensional embeddings, Qdrant and LangGraph.",
+          "The existing project record reports 9/9 tests passing; full browser end-to-end validation is not claimed."
+        ],
+        "limitations": [
+          "Ingestion uses in-process FastAPI BackgroundTasks, not a durable external job queue; process restarts can interrupt work.",
+          "Scanned PDFs without an OCR layer may not yield extractable text.",
+          "Full browser end-to-end validation is not recorded."
+        ]
+      }
+    },
+    {
+      "slug": "chandu-mediguide-agent",
+      "repository": "https://github.com/chanduchowdary8978/Chandu-MediGuide-Agent",
+      "title": "Chandu MediGuide Agent",
+      "category": "Multimodal GenAI & Medical Education",
+      "stack": ["Python", "FastAPI", "LangGraph", "NVIDIA Nemotron", "OpenAI Embeddings", "Pinecone", "Tavily", "SQLite", "Whisper", "Text-to-Speech"],
+      "summary": "A multimodal medical education and triage assistant combining PDF-grounded retrieval, conditional web search, image observations and voice interaction with explicit medical-safety boundaries.",
+      "details": [
+        "Built a FastAPI application with LangGraph orchestration for retrieval, routing and response generation.",
+        "Uses Pinecone for medical-document retrieval and Tavily for conditional external web search.",
+        "Supports text, voice and image inputs, with NVIDIA Nemotron for chat and vision workflows.",
+        "Integrates OpenAI embeddings and audio services, with SQLite conversation memory.",
+        "Presents medical information with explicit safety boundaries rather than positioning the system as a replacement for professional diagnosis."
+      ],
+      "metrics": [],
+      "case_study": {
+        "problem": "Medical-information assistants need to combine document-grounded answers with current external context and multimodal inputs, while making their safety boundaries clear.",
+        "architecture": [
+          "A browser interface accepts text, voice and image input and sends requests to FastAPI.",
+          "LangGraph coordinates retrieval and deterministic routing, with Pinecone providing medical-document context.",
+          "Tavily search is conditionally invoked when external information is needed.",
+          "NVIDIA Nemotron handles chat and vision tasks; OpenAI services provide embeddings and audio capabilities.",
+          "SQLite stores conversation memory for the application."
+        ],
+        "engineering_decisions": [
+          "Separate document retrieval from conditional web search so external browsing is not the default for every question.",
+          "Route multimodal observations into the retrieval query and answer context.",
+          "Keep explicit medical-safety boundaries in the response workflow."
+        ],
+        "evidence": [
+          "The existing architecture walkthrough documents FastAPI, LangGraph, Pinecone, Tavily, NVIDIA Nemotron, OpenAI embeddings/audio and SQLite."
+        ],
+        "limitations": [
+          "No quantitative clinical accuracy or diagnostic validation metric is claimed.",
+          "The system is an educational and triage-support assistant, not a substitute for professional medical evaluation."
+        ]
+      }
+    }
   ]
 } as const;
 
