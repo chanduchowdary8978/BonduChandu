@@ -3089,3 +3089,32 @@ footer p,footer small{color:var(--muted)!important}.footer-links a{color:var(--t
 :root[data-theme="dark"] .desktop-project-card-stack i,:root[data-theme="dark"] .desktop-project-tags span{background:#252c37;border-color:#414b5b;color:#dce3ee}
 @media(max-width:900px){.desktop-project-detail-grid{grid-template-columns:1fr;gap:24px}.desktop-project-visual{max-width:760px}.desktop-project-copy{max-width:760px}}
 @media(max-width:700px){.desktop-project-grid{grid-template-columns:1fr;gap:17px}.desktop-project-card-body{padding:18px}.desktop-project-card-body>strong{font-size:21px}.desktop-project-card-summary{min-height:0}.desktop-hub-heading{align-items:flex-start!important}.desktop-hub-tabs{width:100%}.desktop-hub-tabs button{flex:1}.desktop-project-copy h1{font-size:36px}}
+
+
+/* AI Things: one expandable, horizontally scrolling project carousel. */
+.desktop-project-count{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ padding:9px 12px;border:1px solid var(--line);border-radius:999px;
+ color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.1em;
+ background:var(--surface);
+}
+.desktop-project-carousel{
+ display:flex;align-items:stretch;gap:22px;width:100%;
+ overflow-x:auto;overflow-y:hidden;padding:8px 4px 24px;
+ scroll-snap-type:x mandatory;scroll-padding:4px;
+ overscroll-behavior-x:contain;
+ scrollbar-width:thin;scrollbar-color:var(--accent) var(--surface-raised);
+}
+.desktop-project-carousel .desktop-project-card{
+ flex:0 0 clamp(300px,37vw,430px);width:clamp(300px,37vw,430px);
+ scroll-snap-align:start;
+}
+.desktop-project-carousel .desktop-project-card-summary{min-height:66px}
+.desktop-project-carousel::-webkit-scrollbar{height:8px}
+.desktop-project-carousel::-webkit-scrollbar-track{background:var(--surface-raised);border-radius:99px}
+.desktop-project-carousel::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px}
+@media(max-width:700px){
+ .desktop-project-carousel{gap:15px;padding-bottom:20px}
+ .desktop-project-carousel .desktop-project-card{flex-basis:min(86vw,390px);width:min(86vw,390px)}
+ .desktop-project-count{margin-top:8px}
+}
