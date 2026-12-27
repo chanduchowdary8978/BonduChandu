@@ -4328,3 +4328,212 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
  .main .isro-insights-heading{align-items:flex-start;flex-direction:column}
  .main .isro-insights-heading>small{text-align:left}
 }
+
+
+/* VISUAL EXPLORATION 01 — OBSIDIAN GOLD
+   Visual-only override: preserves all existing layout, sizing and component structure. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0c0f;
+  --surface: #121419;
+  --surface-raised: #1b1e25;
+  --sidebar-bg: #0d0f13;
+  --text: #f4f0e8;
+  --muted: #b2aa9d;
+  --subtle: #81796d;
+  --line: rgba(205, 171, 111, .19);
+  --accent: #d7b36b;
+  --accent-strong: #f0cc82;
+  --accent-soft: rgba(215, 179, 107, .12);
+  --purple: #d7b36b;
+  --panel: #14161b;
+  --answer-text: #d7d0c4;
+  --answer-heading: #fff8eb;
+  --code-bg: #242018;
+  --code-text: #e9c982;
+  --link-color: #e2bd72;
+  --page-gradient:
+    radial-gradient(ellipse at 78% 4%, rgba(177,132,61,.16), transparent 34%),
+    radial-gradient(ellipse at 12% 38%, rgba(104,83,48,.12), transparent 38%),
+    linear-gradient(145deg,#0b0c0f 0%,#101116 52%,#0b0c0f 100%);
+  --sidebar-gradient: linear-gradient(180deg,#111319 0%,#0b0d11 100%);
+  --card-gradient: linear-gradient(145deg,rgba(31,30,28,.96),rgba(17,19,24,.98) 58%,rgba(23,21,17,.96));
+  --card-hover-gradient: linear-gradient(135deg,rgba(49,41,27,.98),rgba(25,27,33,.98) 62%,rgba(34,29,20,.98));
+  --button-gradient: linear-gradient(112deg,#a77c36 0%,#d7b36b 55%,#b88b43 100%);
+  --button-hover-gradient: linear-gradient(112deg,#bd9148 0%,#f0cc82 55%,#c99b4d 100%);
+  --glow-border: rgba(224,187,112,.30);
+  --glass-bg: rgba(19,20,24,.72);
+  --glass-bg-strong: rgba(25,25,27,.92);
+  --glass-border: rgba(215,179,107,.22);
+  --glass-shadow: 0 24px 70px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,239,205,.045);
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root,
+:root[data-theme="dark"] .shell,
+:root[data-theme="dark"] .main,
+:root[data-theme="dark"] .page-panel,
+:root[data-theme="dark"] .content-section {
+  background: transparent !important;
+  color: var(--text) !important;
+}
+:root[data-theme="dark"] body {
+  background: var(--page-gradient) fixed !important;
+}
+:root[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    linear-gradient(rgba(215,179,107,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(215,179,107,.055) 1px,transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(to bottom,black,transparent 82%);
+}
+:root[data-theme="dark"] .shell { position: relative; isolation: isolate; }
+:root[data-theme="dark"] .shell::before {
+  content: "";
+  position: fixed;
+  width: 560px;
+  height: 560px;
+  top: -260px;
+  right: 7%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(195,148,68,.15),rgba(195,148,68,.045) 38%,transparent 70%);
+  filter: blur(12px);
+}
+:root[data-theme="dark"] .sidebar {
+  background: var(--sidebar-gradient) !important;
+  border-color: var(--line) !important;
+  box-shadow: 12px 0 44px rgba(0,0,0,.18), inset -1px 0 rgba(255,220,160,.025) !important;
+}
+:root[data-theme="dark"] .topbar {
+  background: rgba(13,14,18,.82) !important;
+  border-color: var(--line) !important;
+  backdrop-filter: blur(22px) saturate(125%);
+}
+:root[data-theme="dark"] .brand-mark,
+:root[data-theme="dark"] .avatar-small,
+:root[data-theme="dark"] .exp-icon {
+  background: linear-gradient(145deg,#3c3020,#191a1e) !important;
+  color: var(--accent-strong) !important;
+  border: 1px solid rgba(215,179,107,.30) !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,.25), inset 0 1px rgba(255,235,190,.10);
+}
+:root[data-theme="dark"] .nav-item:hover,
+:root[data-theme="dark"] .nav-item.selected {
+  background: linear-gradient(100deg,rgba(215,179,107,.15),rgba(215,179,107,.045)) !important;
+  color: #f6e6c5 !important;
+}
+:root[data-theme="dark"] .nav-item.selected {
+  box-shadow: inset 2px 0 var(--accent) !important;
+}
+:root[data-theme="dark"] .status,
+:root[data-theme="dark"] .theme-toggle {
+  border-color: var(--glass-border) !important;
+  background: rgba(26,25,23,.76) !important;
+  color: var(--accent-strong) !important;
+}
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .home-section-eyebrow,
+:root[data-theme="dark"] .section-head .eyebrow {
+  color: var(--accent-strong) !important;
+}
+:root[data-theme="dark"] h1 em,
+:root[data-theme="dark"] h2 em,
+:root[data-theme="dark"] h3 em,
+:root[data-theme="dark"] .hero em {
+  color: var(--accent-strong) !important;
+  text-shadow: 0 0 34px rgba(215,179,107,.17);
+}
+:root[data-theme="dark"] .stat-grid div,
+:root[data-theme="dark"] .skill-card,
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .education-card,
+:root[data-theme="dark"] .experience-card,
+:root[data-theme="dark"] .experience-certificate-card,
+:root[data-theme="dark"] .playground-category-card,
+:root[data-theme="dark"] .notes-grid article {
+  background: var(--card-gradient) !important;
+  border-color: var(--glass-border) !important;
+  box-shadow: 0 16px 42px rgba(0,0,0,.20), inset 0 1px rgba(255,239,205,.035) !important;
+}
+:root[data-theme="dark"] .stat-grid div:hover,
+:root[data-theme="dark"] .skill-card:hover,
+:root[data-theme="dark"] .project-card:hover,
+:root[data-theme="dark"] .education-card:hover,
+:root[data-theme="dark"] .playground-category-card:hover {
+  background: var(--card-hover-gradient) !important;
+  border-color: rgba(240,204,130,.42) !important;
+}
+:root[data-theme="dark"] .tags span,
+:root[data-theme="dark"] .metrics div,
+:root[data-theme="dark"] .project-focus-line,
+:root[data-theme="dark"] .isro-method-panel,
+:root[data-theme="dark"] .isro-metric-grid>div {
+  background: rgba(215,179,107,.075) !important;
+  border-color: rgba(215,179,107,.17) !important;
+}
+:root[data-theme="dark"] .metrics b,
+:root[data-theme="dark"] .stat-grid b,
+:root[data-theme="dark"] .isro-metric-grid strong,
+:root[data-theme="dark"] .project-results-label {
+  color: var(--accent-strong) !important;
+}
+:root[data-theme="dark"] .primary-btn,
+:root[data-theme="dark"] .admin-primary,
+:root[data-theme="dark"] .chat-box button,
+:root[data-theme="dark"] .home-composer .chat-box button {
+  background: var(--button-gradient) !important;
+  border-color: rgba(255,232,185,.35) !important;
+  color: #17130c !important;
+  box-shadow: 0 7px 24px rgba(183,135,55,.22),inset 0 1px rgba(255,255,255,.25) !important;
+}
+:root[data-theme="dark"] .secondary-btn,
+:root[data-theme="dark"] .project-open-button,
+:root[data-theme="dark"] .experience-repository-link {
+  border-color: var(--glass-border) !important;
+  color: #e8d4ac !important;
+  background: rgba(215,179,107,.055) !important;
+}
+:root[data-theme="dark"] .content-section,
+:root[data-theme="dark"] .page-panel,
+:root[data-theme="dark"] footer {
+  border-color: rgba(215,179,107,.14) !important;
+}
+:root[data-theme="dark"] .hero-orb .orb-core {
+  background: radial-gradient(circle at 35% 25%,#514127,#211d17 72%) !important;
+  border-color: rgba(240,204,130,.56) !important;
+  color: #f4d99d !important;
+  box-shadow: 0 0 65px rgba(202,157,74,.25),inset 0 0 28px rgba(255,226,166,.08) !important;
+}
+:root[data-theme="dark"] .hero-orb .orbit {
+  border-color: rgba(230,192,117,.50) !important;
+}
+:root[data-theme="dark"] .chat-box,
+:root[data-theme="dark"] .answer-box,
+:root[data-theme="dark"] .case-modal {
+  background: rgba(20,21,24,.90) !important;
+  border-color: var(--glass-border) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,.32) !important;
+}
+:root[data-theme="dark"] a,
+:root[data-theme="dark"] .case-study-link {
+  text-decoration-color: rgba(215,179,107,.5);
+}
+:root[data-theme="dark"] .experience-card li::marker,
+:root[data-theme="dark"] .project-card li::marker {
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="dark"] .project-card,
+  :root[data-theme="dark"] .skill-card,
+  :root[data-theme="dark"] .education-card,
+  :root[data-theme="dark"] .stat-grid div {
+    transition: background .28s ease,border-color .28s ease,box-shadow .28s ease;
+  }
+}
