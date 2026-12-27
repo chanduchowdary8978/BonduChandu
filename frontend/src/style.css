@@ -3633,3 +3633,78 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
  .main .desktop-premium-slide{padding:12px;gap:12px}
  .main .project-grid-featured{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Visual bug-fix pass: prevent clipping, restore full sidebar scrolling,
+   make project cards full-width, and smooth out all state transitions. */
+@media(min-width:721px){
+ .spatial-sidebar{overflow:hidden!important}
+ .spatial-sidebar .sidebar-content{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  height:100%!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;scrollbar-width:thin!important;
+  scrollbar-color:color-mix(in srgb,var(--accent) 35%,transparent) transparent!important;
+  padding:0 5px 18px 0!important
+ }
+ .spatial-sidebar .sidebar-content nav{flex:0 0 auto}
+ .spatial-sidebar .sidebar-content>.nav-item{flex:0 0 auto}
+}
+.main .project-grid-featured{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+.main .project-grid-featured>.project-card{
+ width:100%;min-width:0;display:flex;flex-direction:column;gap:0;
+ padding:clamp(18px,2vw,26px)!important
+}
+.main .project-grid-featured .project-card-main{
+ display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.75fr);
+ gap:clamp(18px,2.4vw,34px);align-items:center
+}
+.main .project-grid-featured .project-card-copy{min-width:0}
+.main .project-grid-featured .project-card h3{font-size:clamp(18px,1.8vw,24px);line-height:1.24}
+.main .project-grid-featured .project-card>p,
+.main .project-grid-featured .project-card-copy>p{font-size:12px;line-height:1.65}
+.main .project-card-results{min-width:0;padding:12px}
+.main .project-card-results .metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+.main .project-card-results .metrics>div{min-width:0;padding:10px 8px;overflow:hidden}
+.main .project-card-results .metrics b{font-size:clamp(15px,1.5vw,20px);overflow-wrap:anywhere;word-break:normal}
+.main .project-card-results .metrics small{font-size:9px;line-height:1.35;overflow-wrap:anywhere}
+.main .project-grid-featured .tags{margin-top:14px}
+.main .project-grid-featured .project-open-button{align-self:stretch;width:100%;margin-top:14px}
+.main .project-grid-featured .project-card .project-top{flex-wrap:wrap;gap:8px}
+.main .project-grid-featured .project-category{max-width:70%;white-space:normal;text-align:right}
+.main .topbar{min-width:0}
+.main .top-identity{min-width:0;overflow:hidden}
+.main .top-identity strong,.main .top-identity span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){
+ .main .project-grid-featured .project-card-main{grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);gap:14px}
+}
+@media(max-width:720px){
+ .main,.main .page-panel,.main .home-screen{min-width:0!important;width:100%!important;max-width:100%!important}
+ .main .project-grid-featured .project-card-main{grid-template-columns:minmax(0,1fr)!important}
+ .main .project-card-results .metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .main .project-card-results .metrics b{font-size:16px}
+ .main .project-grid-featured .project-category{max-width:100%;text-align:left}
+ .main .topbar{width:calc(100% - 14px);min-width:0;overflow:hidden}
+ .main .top-identity strong{font-size:clamp(15px,4.5vw,20px)}
+ .spatial-sidebar .sidebar-content{overflow-y:auto!important;min-height:0!important}
+}
+/* Replace the abrupt reveal cadence with one restrained, consistent easing. */
+.motion-reveal{
+ transition:opacity .68s cubic-bezier(.22,1,.36,1),
+ transform .68s cubic-bezier(.22,1,.36,1),
+ filter .68s cubic-bezier(.22,1,.36,1)!important;
+ transition-delay:calc(min(var(--motion-order,0),3)*42ms)!important
+}
+.main .spatial-card,.main .spatial-card:hover{
+ transition:transform .48s cubic-bezier(.2,.75,.25,1),
+ box-shadow .48s cubic-bezier(.2,.75,.25,1),
+ border-color .48s ease!important
+}
+.sidebar,.spatial-sidebar,.main,.topbar,.nav-item{
+ transition:transform .42s cubic-bezier(.22,1,.36,1),
+ margin .42s cubic-bezier(.22,1,.36,1),
+ width .42s cubic-bezier(.22,1,.36,1),
+ background .35s ease,border-color .35s ease!important
+}
+@media(prefers-reduced-motion:reduce){
+ .motion-reveal,.main .spatial-card,.main .spatial-card:hover,.sidebar,.spatial-sidebar,.main,.topbar,.nav-item{transition:none!important;animation:none!important}
+}
