@@ -315,6 +315,7 @@ export const STATIC_DATA = {
   },
   {
     "slug": "local-sgd",
+    "repository": "https://github.com/chanduchowdary8978/AdaLocalSGD-Communication-Efficient-Distributed-Training",
     "title": "Communication-Efficient Training with Local SGD",
     "category": "Distributed Model Training",
     "stack": [
@@ -509,6 +510,137 @@ export const STATIC_DATA = {
       ]
     }
   }
+,
+[
+    {
+      "slug": "cardiovascular-risk-decision",
+      "repository": "https://github.com/chanduchowdary8978/Uncertainty-Aware-Cardiovascular-Risk-Decision-System",
+      "title": "Uncertainty-Aware Cardiovascular Risk Decision System",
+      "category": "Reliable ML & Decision Systems",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "LightGBM",
+        "SHAP",
+        "Calibration",
+        "Bootstrap"
+      ],
+      "summary": "An end-to-end decision-support experiment combining probability calibration, bootstrap prediction variability and cost-sensitive thresholds instead of treating every classifier score as a certain decision.",
+      "details": [
+        "Compared Logistic Regression, KNN, Random Forest, Gradient Boosting and LightGBM using stratified cross-validation; the best documented ROC-AUC is approximately 0.80.",
+        "Used reliability curves and Brier score to examine probability calibration.",
+        "Estimated prediction variability with bootstrap resampling; the resulting intervals are model/sampling variability, not automatically calibrated clinical confidence intervals.",
+        "Optimized decision thresholds under an explicit false-negative cost and tested missingness, measurement noise and age-based distribution shifts.",
+        "Used SHAP for global and local feature interpretation."
+      ],
+      "metrics": [
+        {
+          "label": "Best model ROC-AUC",
+          "value": "~0.80",
+          "qualifier": "documented dataset/split result"
+        }
+      ],
+      "case_study": {
+        "problem": "A binary risk score is not a complete decision: probabilities need calibration, prediction uncertainty needs to be visible, and error costs are asymmetric.",
+        "architecture": [
+          "Preprocess the cardiovascular dataset and derive BMI, pulse pressure and mean arterial pressure features.",
+          "Train and compare candidate classifiers using stratified cross-validation.",
+          "Calibrate predicted probabilities and estimate bootstrap prediction variability.",
+          "Choose a threshold using an explicit error-cost objective, then map risk and uncertainty to a defer-aware decision policy."
+        ],
+        "engineering_decisions": [
+          "Separate ranking quality, probability calibration, bootstrap variability and decision thresholds because they answer different questions.",
+          "Use a defer/review outcome when predicted risk is high but uncertainty is also high.",
+          "Use SHAP for model interpretation without treating feature attribution as causal evidence."
+        ],
+        "trade_offs": [
+          "Cost-sensitive thresholds can improve sensitivity to high-risk cases, but the result depends on assumed error costs and the selected dataset.",
+          "Bootstrap variability makes instability visible, but adds computational cost and is not automatically a calibrated patient-level confidence interval.",
+          "Adding a defer state avoids forced decisions in uncertain cases, but requires a defined downstream review process."
+        ],
+        "evidence": [
+          "The README reports a best-model ROC-AUC of approximately 0.80.",
+          "The documented pipeline includes calibration, Brier score, bootstrap prediction variability, cost-sensitive threshold analysis and robustness checks."
+        ],
+        "limitations": [
+          "The dataset is partly synthetic and does not establish clinical validity.",
+          "No longitudinal or time-to-event modelling is included; external validation and clinician-led evaluation would be required before any real-world use.",
+          "SHAP associations are not causal effects, and bootstrap variability is not automatically a calibrated clinical confidence interval."
+        ]
+      }
+    },
+    {
+      "slug": "diabetes-risk-prediction",
+      "repository": "https://github.com/chanduchowdary8978/Diabetes-Risk-Prediction",
+      "title": "Diabetes Risk Prediction & Decision Pipeline",
+      "category": "Applied ML & Imbalanced Classification",
+      "stack": [
+        "Python",
+        "Pandas",
+        "scikit-learn",
+        "XGBoost",
+        "Optuna",
+        "SHAP"
+      ],
+      "summary": "A tabular ML pipeline for imbalanced survey data, emphasizing PR-AUC, probability calibration, validation-based threshold selection, subgroup checks and robustness rather than accuracy alone.",
+      "details": [
+        "Worked with approximately 250K BRFSS-style survey samples and a roughly 6:1 class imbalance.",
+        "Compared Logistic Regression, Random Forest and XGBoost, tuning XGBoost with Optuna and three-fold cross-validation for PR-AUC.",
+        "Applied Platt or isotonic calibration and selected a decision threshold on validation data to maximize recall subject to precision ≥ 0.30.",
+        "Evaluated subgroup metrics, bootstrap stability, SHAP consistency, binary-feature noise and missing-BMI inference.",
+        "Documented held-out results of ROC-AUC ≈ 0.81 and PR-AUC ≈ 0.44."
+      ],
+      "metrics": [
+        {
+          "label": "ROC-AUC",
+          "value": "~0.81",
+          "qualifier": "documented held-out split"
+        },
+        {
+          "label": "PR-AUC",
+          "value": "~0.44",
+          "qualifier": "documented held-out split"
+        },
+        {
+          "label": "Class imbalance",
+          "value": "~6:1",
+          "qualifier": "survey dataset"
+        }
+      ],
+      "case_study": {
+        "problem": "In an imbalanced health-survey classification problem, a model can appear strong on accuracy while missing positive cases. Probability quality and decision thresholds matter alongside ranking metrics.",
+        "architecture": [
+          "Clean and explore approximately 250K BRFSS-style survey rows, then use stratified train, validation and test splits.",
+          "Engineer BMI categories, age-by-BMI interaction and health-burden features.",
+          "Compare baseline and candidate models; tune XGBoost with Optuna and cross-validation using PR-AUC.",
+          "Calibrate probabilities, select a threshold on validation data and evaluate the held-out test set.",
+          "Inspect subgroup performance, bootstrap stability, SHAP explanations and robustness to noise or missing BMI."
+        ],
+        "engineering_decisions": [
+          "Use PR-AUC as a primary ranking metric because the positive class is relatively rare.",
+          "Keep threshold selection on validation data rather than tuning against the final test set.",
+          "Evaluate calibration separately from ranking quality and use an explicit precision constraint when selecting a recall-oriented threshold.",
+          "Inspect subgroup and robustness results as diagnostics rather than treating them as proof of fairness or safety."
+        ],
+        "trade_offs": [
+          "Recall-oriented thresholds can identify more positive cases, but may increase false positives; the precision constraint encodes an experiment-specific policy.",
+          "Calibration can improve probability reliability, but does not guarantee transportability to another population.",
+          "Feature engineering and model tuning improve the documented benchmark, but missing-value handling is not fully integrated into the inference pipeline."
+        ],
+        "evidence": [
+          "The README documents approximately 250K survey samples with roughly 6:1 class imbalance.",
+          "The held-out results are ROC-AUC ≈ 0.81 and PR-AUC ≈ 0.44.",
+          "The workflow includes threshold selection on validation data, calibration, subgroup analysis and robustness checks."
+        ],
+        "limitations": [
+          "This is retrospective modelling on cross-sectional survey data, not a diagnostic tool.",
+          "Self-reported survey variables do not establish diagnosis or causation.",
+          "Results are specific to the documented split and pipeline; external validation is not established.",
+          "Missing-value handling is not fully integrated."
+        ]
+      }
+    }
+  ]
 ]
 } as const;
 
