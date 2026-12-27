@@ -3708,3 +3708,42 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
  .motion-reveal,.main .spatial-card,.main .spatial-card:hover,.sidebar,.spatial-sidebar,.main,.topbar,.nav-item{transition:none!important;animation:none!important}
 }
+
+
+/* Sidebar fit mode: compact item rhythm so every link fits naturally.
+   No visible scrollbar or separate scrolling rail. */
+.spatial-sidebar{padding:12px 11px!important}
+.spatial-sidebar .sidebar-content{
+ display:flex!important;flex-direction:column!important;min-height:0!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ scrollbar-width:none!important;-ms-overflow-style:none!important;
+ padding:0!important
+}
+.spatial-sidebar .sidebar-content::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.spatial-sidebar .sidebar-head{
+ min-height:42px!important;margin:0 0 12px!important;padding:0 2px 10px!important;gap:8px!important
+}
+.spatial-sidebar .sidebar-head .sidebar-brand,
+.spatial-sidebar .sidebar-head .sidebar-brand img{width:38px!important;height:38px!important;flex-basis:38px!important}
+.spatial-sidebar .nav-label{
+ padding:5px 9px 6px!important;margin:0!important;
+ font-size:9px!important;line-height:1.25!important;letter-spacing:.16em!important
+}
+.spatial-sidebar .quick-label{margin-top:12px!important;padding-top:8px!important}
+.spatial-sidebar nav{display:flex!important;flex-direction:column!important;gap:1px!important}
+.spatial-sidebar .nav-item{
+ display:flex!important;align-items:center!important;gap:10px!important;
+ min-height:36px!important;height:36px!important;flex:0 0 36px!important;
+ margin:0!important;padding:5px 9px!important;border-radius:10px!important;
+ font-size:12px!important;line-height:1.2!important
+}
+.spatial-sidebar .nav-item svg{width:16px!important;height:16px!important;flex:0 0 16px!important}
+.spatial-sidebar .sidebar-content>.nav-item{min-height:36px!important;height:36px!important;flex:0 0 36px!important}
+.spatial-sidebar .sidepanel-control{width:36px!important;height:36px!important;min-height:36px!important;flex-basis:36px!important}
+@media(max-width:720px){
+ .spatial-sidebar{padding:12px 11px!important}
+ .spatial-sidebar .sidebar-content{overflow-y:auto!important;scrollbar-width:none!important}
+ .spatial-sidebar .sidebar-content::-webkit-scrollbar{display:none!important}
+ .spatial-sidebar .sidebar-head{margin-bottom:10px!important}
+ .spatial-sidebar .nav-item{min-height:36px!important;height:36px!important;flex-basis:36px!important}
+}
