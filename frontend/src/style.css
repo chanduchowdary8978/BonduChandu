@@ -3561,3 +3561,75 @@ body::after{
  .main .spatial-card,.main .spatial-card:hover{transform:none!important;transition:box-shadow .2s ease!important}
  .main .spatial-card:hover{box-shadow:var(--spatial-shadow)!important}
 }
+
+
+/* Viewport-fit density pass: keep every panel within the available screen
+   at browser zoom 100%; reduce oversized gutters, cards and headings. */
+*,*::before,*::after{box-sizing:border-box}
+html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
+.main{min-width:0;width:auto;max-width:100%;overflow-x:clip}
+.main .topbar{max-width:calc(100% - 28px);margin:10px 14px 0;padding:10px clamp(14px,2vw,28px);min-height:58px}
+.main .page-panel{
+ width:100%;max-width:1600px;margin-inline:auto;
+ padding:20px clamp(18px,2.2vw,34px) 42px!important;
+}
+.main .home-screen{width:100%;max-width:1600px;margin-inline:auto;padding-inline:clamp(18px,2.2vw,34px)}
+.main .section-head{margin-bottom:16px!important;gap:12px}
+.main .section-head h1,.main .section-head h2,.main .home-section-heading h2{
+ font-size:clamp(27px,3.1vw,44px);line-height:1.06;letter-spacing:-.055em
+}
+.main .section-note{font-size:12px;line-height:1.55}
+.main .eyebrow{font-size:8px}
+.main :is(.project-card,.skill-card,.education-card,.experience-card,.about-focus-grid article,
+ .faq-question-card,.desktop-project-card,.workspace-video-card,.home-proof-strip>div,
+ .home-stats>div,.home-shortcuts button){padding:clamp(12px,1.2vw,18px)!important;border-radius:16px!important}
+.main .project-grid,.main .project-grid-featured,.main .skill-grid,.main .education-grid{
+ gap:12px
+}
+.main .project-grid-featured{grid-template-columns:repeat(2,minmax(0,1fr))}
+.main .project-card h3,.main .skill-card h3,.main .experience-card h3,.main .education-card h3{
+ font-size:clamp(13px,1.05vw,16px);margin-bottom:8px
+}
+.main .project-card>p,.main .experience-card p,.main .education-card p,
+.main .about-focus-grid article p{font-size:11px;line-height:1.6}
+.main .about-profile-layout{grid-template-columns:minmax(0,1.45fr) minmax(220px,.65fr);gap:16px}
+.main .about-profile-layout .about-intro{padding:clamp(15px,1.6vw,22px)}
+.main .about-profile-layout .about-portrait img{height:clamp(240px,26vw,340px);max-height:340px}
+.main .about-profile-layout .about-lead{font-size:clamp(15px,1.3vw,18px);line-height:1.48;margin:8px 0 12px}
+.main .about-profile-layout .about-copy{font-size:11px;line-height:1.65;margin-bottom:9px}
+.main .about-focus-grid{gap:10px}
+.main .about-focus-grid article h3{font-size:13px;margin:9px 0 6px}
+.main .about-focus-heading{margin:18px 0 10px}
+.main .desktop-premium-carousel{max-width:1120px;gap:12px}
+.main .desktop-premium-slide{padding:clamp(14px,1.6vw,22px);gap:clamp(16px,2vw,28px);border-radius:18px}
+.main .desktop-premium-visual{aspect-ratio:16/9}
+.main .desktop-premium-copy h3{font-size:clamp(25px,2.6vw,36px)}
+.main .desktop-premium-copy>p{font-size:12px;line-height:1.6}
+.main .home-hero{gap:clamp(18px,3vw,42px)}
+.main .home-hero-copy h1{font-size:clamp(44px,6vw,78px)}
+.main .home-proof-strip{gap:10px}
+.main .home-proof-strip>div{padding:13px!important}
+.main .home-proof-strip>div strong{font-size:clamp(20px,2.2vw,30px)}
+.main .home-stats{gap:10px}
+.main .home-stats>div{padding:13px!important}
+.main .content-section{padding-block:clamp(22px,3vw,40px)}
+.spatial-sidebar{padding:16px 12px!important}
+.spatial-sidebar .nav-item{padding:9px 10px!important;font-size:12px}
+.spatial-sidebar .sidebar-brand{padding-bottom:14px;margin-bottom:10px}
+.spatial-sidebar .quick-label{margin-top:16px}
+@media(min-width:721px) and (max-width:1200px){
+ .main .page-panel{padding-inline:18px!important}
+ .main .project-grid-featured{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .main .about-profile-layout{grid-template-columns:minmax(0,1.25fr) minmax(200px,.75fr)}
+ .main .about-profile-layout .about-portrait img{height:260px}
+ .main .section-head h1,.main .section-head h2{font-size:clamp(26px,3vw,36px)}
+}
+@media(max-width:720px){
+ .main .topbar{max-width:calc(100% - 14px);margin:7px 7px 0;padding:8px 12px}
+ .main .page-panel{padding:16px 14px 32px!important}
+ .main .home-screen{padding-inline:14px}
+ .main .section-head h1,.main .section-head h2{font-size:clamp(27px,8vw,36px)}
+ .main .about-profile-layout .about-portrait img{height:min(72vw,320px)}
+ .main .desktop-premium-slide{padding:12px;gap:12px}
+ .main .project-grid-featured{grid-template-columns:minmax(0,1fr)}
+}
