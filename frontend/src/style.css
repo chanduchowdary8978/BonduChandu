@@ -4654,3 +4654,46 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
   background:rgba(15,16,18,.88);
   border-color:rgba(215,179,107,.18);
 }
+
+
+/* About portrait: fill the complete height of the adjacent profile panel. */
+@media(min-width:951px){
+ .main .about-profile-layout{
+  align-items:stretch!important;
+ }
+ .main .about-profile-layout .about-intro{
+  align-self:stretch!important;
+ }
+ .main .about-profile-layout .about-portrait{
+  align-self:stretch!important;
+  display:block!important;
+  height:100%!important;
+  min-height:0!important;
+ }
+ .main .about-profile-layout .about-portrait img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:100%!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center 24%!important;
+ }
+ .main .about-profile-layout .about-portrait figcaption{display:none!important}
+}
+@media(max-width:950px){
+ .main .about-profile-layout .about-portrait{
+  display:block!important;
+  height:auto!important;
+ }
+ .main .about-profile-layout .about-portrait img{
+  display:block!important;
+  width:100%!important;
+  height:clamp(280px,58vw,420px)!important;
+  min-height:0!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center 22%!important;
+ }
+ .main .about-profile-layout .about-portrait figcaption{display:none!important}
+}
