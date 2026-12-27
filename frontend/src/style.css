@@ -3987,3 +3987,18 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
 /* Explicit engineering trade-offs in project case studies. */
 .cinematic-case-study .tradeoff-list{padding-left:22px;margin:12px 0 22px}
 .cinematic-case-study .tradeoff-list li{padding:9px 12px;margin:0 0 8px;border-left:2px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:0 9px 9px 0;background:color-mix(in srgb,var(--accent) 5%,var(--surface));line-height:1.8}
+
+
+/* Slightly larger readable typography in the expanded side panel only. */
+.spatial-sidebar:not(.collapsed) .nav-item,
+.spatial-sidebar:not(.collapsed) .sidebar-content>.nav-item{
+ font-size:13px!important;line-height:1.35!important;
+}
+.spatial-sidebar:not(.collapsed) .sidebar-item-label{font-size:13px!important}
+.spatial-sidebar:not(.collapsed) .nav-label{font-size:10px!important;letter-spacing:.16em!important}
+.spatial-sidebar:not(.collapsed) .quick-label{font-size:10px!important}
+.spatial-sidebar:not(.collapsed) .sidebar-brand{font-size:15px!important}
+@media(max-width:720px){
+ .spatial-sidebar:not(.collapsed) .nav-item,
+ .spatial-sidebar:not(.collapsed) .sidebar-item-label{font-size:13px!important}
+}
