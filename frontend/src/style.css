@@ -4002,3 +4002,55 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
  .spatial-sidebar:not(.collapsed) .nav-item,
  .spatial-sidebar:not(.collapsed) .sidebar-item-label{font-size:13px!important}
 }
+
+
+/* Sidebar edge clearance + tighter content offset (expanded and collapsed). */
+@media(min-width:721px){
+ .spatial-sidebar:not(.collapsed){
+  padding:12px 13px!important;
+ }
+ .spatial-sidebar:not(.collapsed) .sidebar-content{padding:0 1px!important}
+ .spatial-sidebar:not(.collapsed) .sidebar-head{
+  padding-inline:5px!important;gap:10px!important;
+ }
+ .spatial-sidebar:not(.collapsed) .sidepanel-control{
+  flex:0 0 36px!important;width:36px!important;min-width:36px!important;
+ }
+ .spatial-sidebar:not(.collapsed) .nav-item,
+ .spatial-sidebar:not(.collapsed) .sidebar-content>.nav-item{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  padding-inline:11px!important;gap:10px!important;overflow:hidden!important;
+ }
+ .spatial-sidebar:not(.collapsed) .nav-item svg{
+  flex:0 0 17px!important;width:17px!important;height:17px!important;
+  min-width:17px!important;max-width:17px!important;
+ }
+ .shell:not(.sidebar-collapsed) .main{
+  margin-left:calc(var(--sidebar-width,224px) + 16px)!important;
+ }
+ .shell:not(.sidebar-collapsed) .main>.topbar{
+  margin-left:10px!important;margin-right:10px!important;
+  max-width:calc(100% - 20px)!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar{
+  padding:12px 10px!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-head{
+  padding-inline:0!important;align-items:center!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidepanel-control{
+  flex:0 0 36px!important;width:36px!important;min-width:36px!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .nav-item,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>a.nav-item,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>button.nav-item{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+ }
+ .shell.sidebar-collapsed .main{
+  margin-left:104px!important;width:calc(100% - 104px)!important;
+ }
+ .shell.sidebar-collapsed .main>.topbar{
+  margin-left:10px!important;margin-right:10px!important;
+  max-width:calc(100% - 20px)!important;
+ }
+}
