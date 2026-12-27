@@ -4094,3 +4094,38 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
   margin-top:14px!important;padding-top:8px!important;
  }
 }
+
+
+/* About page responsive repair: tablet/mobile must use the full content width. */
+@media(max-width:950px){
+ .main .about-page,
+ .main .about-page .about-profile-layout{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+ }
+ .main .about-profile-layout{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  gap:18px!important;
+ }
+ .main .about-profile-layout .about-portrait{
+  grid-column:1!important;grid-row:1!important;
+  width:min(100%,440px)!important;max-width:100%!important;
+  justify-self:center!important;
+ }
+ .main .about-profile-layout .about-intro{
+  grid-column:1!important;grid-row:2!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+ }
+ .main .about-profile-layout .about-portrait img{
+  width:100%!important;height:clamp(280px,58vw,420px)!important;
+  max-height:420px!important;object-fit:cover!important;object-position:center 22%!important;
+ }
+ .main .about-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:720px){
+ .main .about-page{width:100%!important;max-width:100%!important}
+ .main .about-profile-layout{gap:16px!important}
+ .main .about-profile-layout .about-portrait{width:min(100%,420px)!important}
+ .main .about-profile-layout .about-portrait img{height:min(88vw,390px)!important}
+ .main .about-profile-layout .about-intro{padding:clamp(18px,4vw,24px)!important}
+ .main .about-focus-grid{grid-template-columns:minmax(0,1fr)!important}
+}
