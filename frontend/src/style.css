@@ -4597,3 +4597,60 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
  }
  .shell.sidebar-collapsed .spatial-sidebar .sidebar-item-label{display:none!important}
 }
+
+
+/* DARK SURFACE UNIFICATION — neutral obsidian, no navy/blue cast.
+   Keep the page, header and navigation on one continuous base; panels use
+   only a very small neutral lift so they read as part of the same surface. */
+:root[data-theme="dark"]{
+  --page:#0a0b0d;
+  --surface:#101113;
+  --surface-raised:#151618;
+  --sidebar-bg:#0a0b0d;
+  --panel:#101113;
+  --line:rgba(215,179,107,.14);
+  --page-gradient:linear-gradient(145deg,#090a0b 0%,#0b0c0e 52%,#090a0b 100%);
+  --sidebar-gradient:linear-gradient(180deg,#0b0c0e 0%,#090a0b 100%);
+  --card-gradient:linear-gradient(145deg,#151618 0%,#111214 58%,#131415 100%);
+  --card-hover-gradient:linear-gradient(135deg,#1a1916 0%,#151618 62%,#191714 100%);
+  --glass-bg:rgba(15,16,18,.76);
+  --glass-bg-strong:rgba(17,18,20,.94);
+  --glass-border:rgba(215,179,107,.17);
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root,
+:root[data-theme="dark"] .shell,
+:root[data-theme="dark"] .main,
+:root[data-theme="dark"] .home-screen,
+:root[data-theme="dark"] .home-center,
+:root[data-theme="dark"] .page-panel{
+  background-color:#0a0b0d!important;
+}
+:root[data-theme="dark"] body{
+  background:var(--page-gradient) fixed!important;
+}
+:root[data-theme="dark"] .sidebar{
+  background:var(--sidebar-gradient)!important;
+  box-shadow:8px 0 30px rgba(0,0,0,.12),inset -1px 0 rgba(215,179,107,.035)!important;
+}
+:root[data-theme="dark"] .topbar{
+  background:rgba(10,11,13,.94)!important;
+  border-color:rgba(215,179,107,.13)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.10);
+}
+:root[data-theme="dark"] .stat-grid div,
+:root[data-theme="dark"] .skill-card,
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .education-card,
+:root[data-theme="dark"] .experience-card,
+:root[data-theme="dark"] .experience-certificate-card,
+:root[data-theme="dark"] .playground-category-card,
+:root[data-theme="dark"] .notes-grid article{
+  background:var(--card-gradient)!important;
+  border-color:rgba(215,179,107,.15)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.16),inset 0 1px rgba(255,239,205,.025)!important;
+}
+:root[data-theme="dark"] .theme-switch{
+  background:rgba(15,16,18,.88);
+  border-color:rgba(215,179,107,.18);
+}
