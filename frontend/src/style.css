@@ -3826,3 +3826,19 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
  .spatial-sidebar .nav-item svg{width:15px!important;height:15px!important;flex:0 0 15px!important}
  .spatial-sidebar nav{gap:0!important}
 }
+
+
+/* Explicit sidebar labels prevent text nodes leaking into the collapsed icon rail. */
+.spatial-sidebar .sidebar-item-label{display:inline-block;min-width:0;white-space:nowrap}
+@media(min-width:721px){
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-item-label{display:none!important}
+ .shell.sidebar-collapsed .spatial-sidebar .nav-item{font-size:0!important;line-height:0!important;gap:0!important}
+ .shell.sidebar-collapsed .spatial-sidebar .nav-item svg{display:block!important;visibility:visible!important}
+ .shell.sidebar-collapsed .spatial-sidebar .nav-item[title]:hover::after{
+  content:attr(title);position:fixed;left:96px;z-index:9999;
+  padding:7px 10px;border:1px solid var(--spatial-edge);border-radius:9px;
+  background:var(--spatial-glass-hi);color:var(--text);
+  font:11px/1.2 'Inter',sans-serif;letter-spacing:0;white-space:nowrap;
+  box-shadow:0 10px 28px rgba(20,30,55,.16);pointer-events:none
+ }
+}
