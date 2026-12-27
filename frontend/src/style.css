@@ -3982,3 +3982,8 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
  .main .about-page .about-focus-grid article h3{font-size:16px}
  .main .about-page .about-focus-grid article p{font-size:14px}
 }
+
+
+/* Explicit engineering trade-offs in project case studies. */
+.cinematic-case-study .tradeoff-list{padding-left:22px;margin:12px 0 22px}
+.cinematic-case-study .tradeoff-list li{padding:9px 12px;margin:0 0 8px;border-left:2px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:0 9px 9px 0;background:color-mix(in srgb,var(--accent) 5%,var(--surface));line-height:1.8}
