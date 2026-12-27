@@ -4240,3 +4240,91 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
  .main .certificate-actions{align-items:flex-start;flex-direction:column}
  .main .certificate-actions>a{width:100%;justify-content:center}
 }
+
+
+/* ISRO experience: evidence-led project snapshot fills the narrative column with substance. */
+.main .experience-showcase-grid>.experience-card{
+ align-self:stretch!important;min-height:680px;
+}
+.main .experience-showcase-grid>.experience-card>.experience-copy{
+ display:flex;flex-direction:column;min-height:100%;gap:0;
+}
+.main .experience-copy>ul{margin-bottom:18px}
+.main .isro-project-insights{
+ display:flex;flex-direction:column;gap:14px;margin-top:12px;
+ padding-top:17px;border-top:1px solid var(--line);
+}
+.main .isro-insights-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.main .isro-insights-heading>span,.main .isro-method-label,.main .isro-project-note>span{
+ color:var(--accent-strong);font:800 9px/1.4 'JetBrains Mono',monospace;letter-spacing:.16em;
+}
+.main .isro-insights-heading>small{
+ color:var(--muted);font:700 8px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;text-align:right;
+}
+.main .isro-metric-grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
+}
+.main .isro-metric-grid>div{
+ min-width:0;min-height:82px;padding:12px 11px;
+ display:flex;flex-direction:column;justify-content:center;gap:5px;
+ border:1px solid var(--line);border-radius:12px;
+ background:linear-gradient(145deg,var(--surface-raised),color-mix(in srgb,var(--surface) 72%,var(--accent) 5%));
+}
+.main .isro-metric-grid strong{
+ color:var(--text);font:800 clamp(20px,2vw,27px)/1 'Space Grotesk',sans-serif;
+ letter-spacing:-.055em;white-space:nowrap;
+}
+.main .isro-metric-grid span{font-size:9px;line-height:1.45;color:var(--muted)}
+.main .isro-method-panel{
+ padding:13px 14px 14px;border:1px solid var(--line);border-radius:13px;
+ background:color-mix(in srgb,var(--surface-raised) 78%,transparent);
+}
+.main .isro-method-flow{
+ display:grid;grid-template-columns:minmax(0,1fr) 13px minmax(0,1fr) 13px minmax(0,1fr) 13px minmax(0,1fr);
+ align-items:center;gap:5px;margin-top:12px;
+}
+.main .isro-method-flow>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.main .isro-method-flow>div>b{
+ color:var(--accent-strong);font:800 8px 'JetBrains Mono',monospace;letter-spacing:.08em;
+}
+.main .isro-method-flow>div>strong{font:750 11px 'Space Grotesk',sans-serif;color:var(--text)}
+.main .isro-method-flow>div>small{font-size:8px;line-height:1.45;color:var(--muted)}
+.main .isro-method-flow>i{
+ height:1px;width:100%;background:linear-gradient(90deg,var(--accent),var(--line));
+ position:relative;
+}
+.main .isro-method-flow>i::after{
+ content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;
+ border-top:1px solid var(--accent);border-right:1px solid var(--accent);transform:rotate(45deg);
+}
+.main .isro-project-note{
+ padding:12px 14px;border-left:2px solid var(--accent);
+ border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--accent) 5%,var(--surface-raised));
+}
+.main .isro-project-note p{margin:5px 0 0;font-size:11px;line-height:1.65;color:var(--muted)}
+.main .experience-copy>.experience-repository-link{margin-top:auto!important;align-self:flex-start}
+@media(max-width:1250px){
+ .main .isro-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .main .isro-method-flow{grid-template-columns:minmax(0,1fr) 9px minmax(0,1fr);row-gap:12px}
+ .main .isro-method-flow>i:nth-of-type(2){display:none}
+ .main .isro-method-flow>div:nth-of-type(3){grid-column:1}
+ .main .isro-method-flow>div:nth-of-type(4){grid-column:3}
+}
+@media(max-width:1050px){
+ .main .experience-showcase-grid>.experience-card{min-height:0}
+ .main .isro-metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .main .isro-method-flow{grid-template-columns:minmax(0,1fr) 13px minmax(0,1fr) 13px minmax(0,1fr) 13px minmax(0,1fr)}
+ .main .isro-method-flow>i:nth-of-type(2){display:block}
+ .main .isro-method-flow>div:nth-of-type(3),.main .isro-method-flow>div:nth-of-type(4){grid-column:auto}
+}
+@media(max-width:620px){
+ .main .isro-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .main .isro-method-flow{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr);row-gap:13px}
+ .main .isro-method-flow>i:nth-of-type(2){display:none}
+ .main .isro-method-flow>div:nth-of-type(3){grid-column:1}
+ .main .isro-method-flow>div:nth-of-type(4){grid-column:3}
+ .main .isro-insights-heading{align-items:flex-start;flex-direction:column}
+ .main .isro-insights-heading>small{text-align:left}
+}
