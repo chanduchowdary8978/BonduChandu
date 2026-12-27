@@ -511,7 +511,6 @@ export const STATIC_DATA = {
     }
   }
 ,
-[
     {
       "slug": "cardiovascular-risk-decision",
       "repository": "https://github.com/chanduchowdary8978/Uncertainty-Aware-Cardiovascular-Risk-Decision-System",
@@ -641,7 +640,6 @@ export const STATIC_DATA = {
       }
     }
   ]
-]
 } as const;
 
 export const FAQ_ANSWERS: Record<string, string> = {
