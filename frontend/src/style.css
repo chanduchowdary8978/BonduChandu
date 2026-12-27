@@ -3955,3 +3955,30 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
   max-height:38px!important;margin:0 0 4px!important;
  }
 }
+
+
+/* About page typography only — enlarge reading text without changing layout. */
+.main .about-page .section-note{font-size:15px;line-height:1.7}
+.main .about-page .about-intro-kicker{font-size:11px}
+.main .about-page .about-profile-layout .about-lead{
+ font-size:clamp(20px,1.65vw,25px)!important;line-height:1.5!important
+}
+.main .about-page .about-profile-layout .about-copy{
+ font-size:clamp(14px,1.05vw,16px)!important;line-height:1.8!important
+}
+.main .about-page .about-principles span{font-size:10px}
+.main .about-page .about-profile-layout .about-portrait figcaption strong{font-size:17px}
+.main .about-page .about-profile-layout .about-portrait figcaption span{font-size:12px}
+.main .about-page .about-focus-heading{font-size:11px}
+.main .about-page .about-focus-heading span:last-child{font-size:10px}
+.main .about-page .about-focus-grid article>span{font-size:10px}
+.main .about-page .about-focus-grid article h3{font-size:17px;line-height:1.4}
+.main .about-page .about-focus-grid article p{font-size:14px;line-height:1.75}
+.main .about-page .achievement p{font-size:13px;line-height:1.75}
+@media(max-width:720px){
+ .main .about-page .section-note{font-size:14px}
+ .main .about-page .about-profile-layout .about-lead{font-size:20px!important}
+ .main .about-page .about-profile-layout .about-copy{font-size:14px!important}
+ .main .about-page .about-focus-grid article h3{font-size:16px}
+ .main .about-page .about-focus-grid article p{font-size:14px}
+}
