@@ -4697,3 +4697,14 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
  }
  .main .about-profile-layout .about-portrait figcaption{display:none!important}
 }
+
+
+/* Project cards without numeric metrics still expose a clear evidence path. */
+.project-evidence-fallback{
+  max-width:34ch;
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.65;
+}
+.home-featured-metric strong{display:block}
