@@ -3889,3 +3889,69 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
  }
  .shell.sidebar-collapsed .spatial-sidebar .nav-item::after{pointer-events:none}
 }
+
+
+/* Final desktop rail geometry: reserve a real column for the sidebar so the
+   page header/content can never render underneath it. Use the full viewport
+   height to distribute every topic icon, then keep Connect as its own group. */
+@media(min-width:721px){
+ .shell.sidebar-collapsed .spatial-sidebar{
+  position:fixed!important;inset:14px auto 14px 14px!important;
+  width:88px!important;height:auto!important;box-sizing:border-box!important;
+  z-index:40!important;overflow:hidden!important;padding:12px 9px!important;
+ }
+ .shell.sidebar-collapsed .main{
+  display:block!important;position:relative!important;
+  margin-left:126px!important;margin-right:0!important;
+  width:calc(100% - 126px)!important;max-width:none!important;
+  min-width:0!important;isolation:isolate!important;
+ }
+ .shell.sidebar-collapsed .main>.topbar{
+  position:sticky!important;top:0!important;z-index:8!important;
+  width:auto!important;max-width:calc(100% - 28px)!important;
+  margin:10px 14px 0!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;width:100%!important;height:100%!important;
+  min-height:0!important;overflow:hidden!important;padding:0!important;gap:0!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-head{
+  flex:0 0 88px!important;height:88px!important;min-height:88px!important;
+  width:100%!important;margin:0 0 7px!important;padding:4px 0 10px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:space-between!important;gap:6px!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .nav-label{display:none!important}
+ .shell.sidebar-collapsed .spatial-sidebar nav{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:repeat(10,minmax(34px,1fr))!important;
+  flex:1 1 auto!important;min-height:0!important;max-height:none!important;
+  gap:5px!important;width:100%!important;margin:0 0 8px!important;padding:0!important;
+  overflow:hidden!important;align-content:stretch!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar nav .nav-item,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>a.nav-item,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>button.nav-item{
+  display:flex!important;position:relative!important;flex:0 0 auto!important;
+  width:100%!important;min-width:0!important;min-height:0!important;height:100%!important;
+  max-height:none!important;margin:0!important;padding:0!important;gap:0!important;
+  align-items:center!important;justify-content:center!important;overflow:hidden!important;
+  border-radius:12px!important;font-size:0!important;line-height:0!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .nav-item svg{
+  display:block!important;visibility:visible!important;position:static!important;
+  flex:0 0 19px!important;width:19px!important;height:19px!important;margin:0!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-item-label{display:none!important}
+ .shell.sidebar-collapsed .spatial-sidebar .quick-label{
+  display:block!important;flex:0 0 1px!important;height:1px!important;
+  margin:0 0 7px!important;padding:0!important;overflow:hidden!important;
+  border-top:1px solid var(--spatial-edge)!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>a.nav-item,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>button.nav-item{
+  flex:0 0 38px!important;height:38px!important;min-height:38px!important;
+  max-height:38px!important;margin:0 0 4px!important;
+ }
+}
