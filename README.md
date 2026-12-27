@@ -83,3 +83,43 @@ Most portfolio facts and case-study records live in frontend/src/staticData.ts. 
 ## License and third-party assets
 
 This repository contains personal portfolio content and project descriptions. Third-party icons, fonts and libraries remain subject to their respective licenses and terms.
+
+---
+
+## Portfolio architecture and deployment flow
+
+```mermaid
+flowchart TB
+    subgraph SOURCE["Source and content"]
+      DATA["Portfolio content<br/>staticData.ts"]
+      CASES["Project case studies<br/>evidence · diagrams · links"]
+      ASSETS["Public assets<br/>resume · SVG · metadata"]
+    end
+    subgraph FRONTEND["React + TypeScript frontend"]
+      APP["App.tsx<br/>Single-page portfolio"]
+      STYLE["Themes · responsive layout · interactions"]
+      PLAY["Interactive engineering playgrounds"]
+      FAQ["Fixed-answer portfolio FAQ"]
+      DATA --> APP
+      CASES --> APP
+      ASSETS --> APP
+      APP --> STYLE
+      APP --> PLAY
+      APP --> FAQ
+    end
+    BUILD["Vite production build<br/>TypeScript checks"]
+    ARTIFACT["frontend/dist"]
+    PAGES["GitHub Pages"]
+    VISITOR(["Recruiter / visitor browser"])
+    APP --> BUILD --> ARTIFACT --> PAGES --> VISITOR
+    classDef source fill:#e8f1ff,stroke:#356ac3,color:#142b4d
+    classDef app fill:#f1eaff,stroke:#7952b3,color:#30204b
+    classDef build fill:#fff2d9,stroke:#b7791f,color:#4a3210
+    classDef output fill:#e6f5ed,stroke:#27835a,color:#153d2b
+    class DATA,CASES,ASSETS source
+    class APP,STYLE,PLAY,FAQ app
+    class BUILD,ARTIFACT build
+    class PAGES,VISITOR output
+```
+
+The deployed site is intentionally static: the FAQ uses fixed answers and the portfolio does not require a backend or live model endpoint.
