@@ -3747,3 +3747,59 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
  .spatial-sidebar .sidebar-head{margin-bottom:10px!important}
  .spatial-sidebar .nav-item{min-height:36px!important;height:36px!important;flex-basis:36px!important}
 }
+
+
+/* Collapsed desktop rail: explicitly separate header controls from icon nav. */
+@media(min-width:721px){
+ .shell.sidebar-collapsed .spatial-sidebar{
+  width:88px!important;padding:12px 9px!important;
+  overflow:hidden!important
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:0!important;width:100%!important;
+  min-height:0!important;height:100%!important;padding:0!important;overflow:hidden!important
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-head{
+  display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-start!important;gap:12px!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+  margin:0 0 14px!important;padding:4px 0 14px!important;
+  border-bottom:1px solid var(--spatial-edge)!important
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-head .sidebar-brand{
+  display:flex!important;flex:0 0 34px!important;width:34px!important;height:34px!important;
+  margin:0!important;padding:0!important
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-head .sidebar-brand img{
+  display:block!important;width:34px!important;height:34px!important;flex:0 0 34px!important
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidepanel-control{
+  position:relative!important;display:flex!important;flex:0 0 38px!important;
+  width:38px!important;height:38px!important;min-height:38px!important;
+  margin:0!important;padding:0!important;transform:none!important
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .nav-label{display:none!important}
+ .shell.sidebar-collapsed .spatial-sidebar nav{
+  display:flex!important;flex:0 1 auto!important;flex-direction:column!important;
+  align-items:stretch!important;gap:7px!important;width:100%!important;
+  min-height:0!important;margin:0!important;padding:0!important
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .nav-item,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>.nav-item{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;flex:0 0 44px!important;width:100%!important;
+  min-width:0!important;min-height:44px!important;height:44px!important;
+  margin:0!important;padding:0!important;border-radius:13px!important;
+  overflow:hidden!important
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .nav-item svg{
+  display:block!important;flex:0 0 19px!important;width:19px!important;height:19px!important;
+  margin:0!important
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .nav-item{
+  font-size:0!important;gap:0!important;white-space:nowrap!important
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .nav-item .external{display:none!important}
+ .shell.sidebar-collapsed .spatial-sidebar .quick-label{display:none!important}
+}
