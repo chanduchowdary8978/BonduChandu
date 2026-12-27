@@ -116,13 +116,19 @@ export const STATIC_DATA = {
         "Applied authorization filters during vector retrieval rather than relying on prompt instructions.",
         "Separated retrieved evidence from conversation history and retained source metadata for attribution."
       ],
+      "trade_offs": [
+        "Keeping originals in S3 and vectors in Qdrant separates durable file storage from retrieval, but creates a cross-service lifecycle to coordinate.",
+        "In-process BackgroundTasks keeps the prototype simple, but work is not durable across process restarts; a persistent queue would improve recovery at the cost of operating another service.",
+        "Applying tenant and document ACL filters during retrieval strengthens access isolation, but makes every query and filter path more complex to test.",
+        "Hosted embedding and inference APIs reduce local infrastructure, while introducing network latency, provider dependency and usage cost."
+      ],
       "evidence": [
         "The documented implementation uses PostgreSQL, S3, OpenAI 1,536-dimensional embeddings, Qdrant and LangGraph.",
         "The project test suite reports 9/9 passing."
       ],
       "limitations": [
-        "Ingestion uses in-process FastAPI BackgroundTasks, not a durable external job queue; process restarts can interrupt work.",
-        "Scanned PDFs without an OCR layer may not yield extractable text.",
+        "Ingestion uses in-process FastAPI BackgroundTasks rather than a durable external queue; process restarts can interrupt work.",
+        "Scanned PDFs without OCR may not yield extractable text."
       ]
     }
   },
@@ -166,12 +172,18 @@ export const STATIC_DATA = {
         "Route multimodal observations into the retrieval query and answer context.",
         "Keep explicit medical-safety boundaries in the response workflow."
       ],
+      "trade_offs": [
+        "Combining document retrieval with conditional web search broadens coverage, but requires clear source boundaries and careful handling of conflicting or stale evidence.",
+        "Supporting text, voice and image inputs improves interaction flexibility, while increasing orchestration, testing and failure-surface complexity.",
+        "Hosted model, embedding and audio services reduce self-hosting requirements, but add external latency, availability and usage-cost dependencies.",
+        "Explicit medical-safety boundaries reduce the risk of overclaiming, but the assistant must remain educational and cannot replace clinician judgement."
+      ],
       "evidence": [
         "The existing architecture walkthrough documents FastAPI, LangGraph, Pinecone, Tavily, NVIDIA Nemotron, OpenAI embeddings/audio and SQLite."
       ],
       "limitations": [
-        "",
-        "The system is an educational and triage-support assistant, not a substitute for professional medical evaluation."
+        "Retrieval and search quality depend on the supplied medical documents, external sources and routing thresholds.",
+        "The prototype does not establish clinical validation or replace professional medical evaluation."
       ]
     }
   },
@@ -225,6 +237,12 @@ export const STATIC_DATA = {
         "Used Householder QR with column equilibration for full-rank least squares; retained Jacobi SVD for pseudoinverse/minimum-norm behavior on rank-deficient or underdetermined systems.",
         "Added finite-value checks, dimension validation, overflow checks and randomized CPU/GPU consistency tests."
       ],
+      "trade_offs": [
+        "CUDA accelerates sufficiently large workloads, but launch, allocation and transfer overhead make it slower on the smallest documented cases.",
+        "Keeping training tensors resident on the GPU avoids repeated transfers, but increases device-memory residency during training.",
+        "Householder QR is efficient for full-rank least squares; Jacobi SVD is retained for rank-deficient or underdetermined minimum-norm cases, with additional computational cost.",
+        "AUTO dispatch avoids forcing one backend, but its operation threshold is hardware- and workload-dependent rather than universal."
+      ],
       "evidence": [
         "On the documented i5-13450HX + RTX 3050 Laptop setup, the 8192 × 32, 20-epoch workload measured 13.795 ms on CPU and 3.806 ms on CUDA (3.624×).",
         "The profiled CUDA optimization reduced one 8192 × 32 training workload from approximately 19.7 ms to 3.8 ms (~5×).",
@@ -232,9 +250,9 @@ export const STATIC_DATA = {
       ],
       "limitations": [
         "CUDA loses on the two smallest documented workloads because launch, allocation and transfer overhead dominate.",
-        "The provisional AUTO threshold (1,000,000 estimated operations) is hardware- and workload-dependent, not a universal crossover.",
+        "The provisional AUTO threshold is hardware- and workload-dependent, not universal.",
         "QR performance on larger matrices still needs optimization; sanitizer validation is documented as incomplete.",
-        "Benchmarks are single-machine results; they are not universal comparisons against optimized numerical libraries."
+        "Benchmarks are single-machine results, not universal comparisons against optimized numerical libraries."
       ]
     }
   },
@@ -281,13 +299,17 @@ export const STATIC_DATA = {
         "Treat each configuration as an experiment cell so results can be compared across controlled dimensions.",
         "Use both mean and median runtime: the gap helps reveal skew and long-running configurations rather than hiding them behind a single average."
       ],
+      "trade_offs": [
+        "A broad configuration grid improves comparative coverage, but multiplies compute cost and makes experiment tracking and reproducibility essential.",
+        "Reporting both mean and median runtime exposes skew in execution time, but neither alone describes tail latency or per-configuration variance.",
+        "Throughput on NVIDIA H100 reflects the documented hardware and experiment setup; it should not be generalized to other accelerators or workloads."
+      ],
       "evidence": [
         "119,680 configurations; 17 methods; 4 datasets; 40 seeds; 11 plasticity levels; 4 α values.",
         "Reported average runtime 7.71 s, median runtime 6.14 s and throughput 466.72 cells/hour."
       ],
       "limitations": [
-        "",
-        ""
+        "Reported runtime and throughput describe the recorded H100 experiment setup and should not be treated as hardware-independent performance."
       ]
     }
   },
@@ -335,13 +357,19 @@ export const STATIC_DATA = {
         "Compare communication rounds separately from elapsed time; fewer rounds do not automatically imply proportionally lower wall-clock time.",
         "Include non-IID partitions because equal local progress does not guarantee equally aligned worker updates."
       ],
+      "trade_offs": [
+        "Larger local-update intervals reduce synchronization rounds, but can increase divergence between worker models, especially with non-IID data.",
+        "Smaller intervals synchronize more often and constrain drift, but increase communication overhead.",
+        "Four logical workers make controlled comparisons reproducible, but the single-process simulation does not measure real network latency, contention or cluster scaling.",
+        "Communication-round counts are an algorithmic proxy; fewer rounds do not guarantee proportional wall-clock speedup."
+      ],
       "evidence": [
         "The repository's archived IID CIFAR-10 / ResNet-18 / four-worker, five-seed comparison reports Local SGD K=5 at 84.594% mean test accuracy and 1,960 mean communication rounds; K=100 at 84.206% and 98 rounds; AdaLocalSGD at 84.374% and 435.4 rounds.",
         "The 1,960-to-98 comparison is 20× fewer algorithmic synchronization rounds. These are simulated-worker experiment results, not measured network packets or cluster bandwidth."
       ],
       "limitations": [
-        "The 20× figure compares algorithmic communication rounds (K=5 vs K=100), not measured end-to-end speedup.",
-        "Worker scalability is simulated in one process; communication rounds are algorithmic synchronization counts rather than physical network traffic. Keep this experiment distinct from the separate five-shard fraud-detection simulation."
+        "Workers are simulated in one process; communication rounds are algorithmic synchronization counts, not physical network traffic.",
+        "The 20× figure compares synchronization rounds, not measured end-to-end speedup."
       ]
     }
   },
@@ -400,14 +428,20 @@ export const STATIC_DATA = {
         "Used a fixed shard order and equal arithmetic parameter averaging for deterministic synchronization.",
         "Kept network simulation explicit: simulated latency and topology metrics are not presented as measurements from a real distributed cluster."
       ],
+      "trade_offs": [
+        "Centralized training provides a reference baseline, while LocalSGD explores communication-aware updates; the latter's quality must be judged against the same operating point and dataset split.",
+        "Configurable topology simulation enables controlled latency and bandwidth experiments, but simulated network costs are not measurements from a physical cluster.",
+        "High ROC-AUC and accuracy coexist with 51.35% recall at the reported centralized operating point, so reducing false negatives may require accepting more false positives through threshold tuning.",
+        "Five logical shards support partitioned experiments, but the single-process implementation does not demonstrate real multi-node execution or network fault handling."
+      ],
       "evidence": [
         "The README reports centralized-baseline accuracy 99.936%, precision 98.38%, recall 51.35%, F1 0.6747, ROC-AUC 0.9902 and PR-AUC 0.7655.",
         "The implementation supports configurable local epochs, synchronization rounds, optimizers, schedulers, gradient clipping, early stopping and optional AMP."
       ],
       "limitations": [
-        "99.936% accuracy must not be read alone: 51.35% recall means nearly half of positive cases are missed at the reported operating point.",
-        "The LocalSGD source explicitly describes a logical single-process simulation; network behavior is simulated, not real distributed execution.",
-        "The README's reported metrics are for the centralized baseline; they should not be attributed to LocalSGD without a matching experiment result."
+        "LocalSGD and network behaviour are logical single-process simulations, not physical multi-node execution.",
+        "Centralized baseline metrics must not be attributed to LocalSGD without matching experiment results.",
+        "At the reported operating point, 51.35% recall means many positive fraud cases are missed; accuracy alone is misleading."
       ]
     }
   },
@@ -458,14 +492,20 @@ export const STATIC_DATA = {
         "Treat classification threshold selection as a precision–recall trade-off because throttling events are rare.",
         "Report regression metrics together: MAE describes typical absolute error, RMSE penalizes larger misses, and R² describes explained variance."
       ],
+      "trade_offs": [
+        "Temporal lag and rolling features capture thermal history better than isolated snapshots, but require a reliable recent telemetry window and add feature-generation work.",
+        "Longer history windows can capture slower thermal dynamics, but may increase sensitivity to missing samples and workload changes.",
+        "Classification thresholds trade precision against recall for rare throttling events; the operating threshold should reflect the cost of missed events versus false alarms.",
+        "Temperature regression remains constrained by unobserved fan policy, ambient temperature, cooling condition and background activity."
+      ],
       "evidence": [
         "The documented regression test results are MAE ≈ 0.73 °C, RMSE ≈ 1.53 °C and R² ≈ 0.355.",
         "The README records snapshot-only R² below zero, short temporal features around 0.20, and extended temporal features plus tuning around 0.355."
       ],
       "limitations": [
-        "The README identifies unobserved fan/firmware policies, ambient temperature, cooling condition and background activity as missing drivers.",
-        "This is a partially observable, noisy physical system; moderate R² does not contradict a sub-1 °C MAE.",
-        "The README describes the classifier qualitatively but does not publish a numeric classification score, so none is invented here."
+        "Unobserved fan and firmware policies, ambient temperature, cooling condition and background activity limit predictability.",
+        "The system is partially observable and noisy; moderate R² can coexist with a sub-1 °C MAE.",
+        "The README does not publish a numeric classification score, so none is claimed."
       ]
     }
   }
