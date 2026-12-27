@@ -4537,3 +4537,63 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
     transition: background .28s ease,border-color .28s ease,box-shadow .28s ease;
   }
 }
+
+
+/* Header theme selector: compact segmented Light / Dark control. */
+.topbar .top-right{display:flex;align-items:center;justify-content:flex-end;min-width:0}
+.theme-switch{
+ display:inline-flex;align-items:center;gap:3px;padding:4px;
+ border:1px solid var(--glass-border,rgba(215,179,107,.22));
+ border-radius:12px;background:rgba(19,20,24,.58);
+ box-shadow:0 5px 18px rgba(0,0,0,.10);
+}
+.theme-switch button{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ min-height:32px;padding:0 11px;border:1px solid transparent;border-radius:8px;
+ background:transparent;color:var(--muted);font:650 11px/1 'Inter',sans-serif;
+ cursor:pointer;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.theme-switch button svg{width:15px;height:15px;flex:0 0 15px;stroke-width:2}
+.theme-switch button:hover{color:var(--text);background:rgba(255,255,255,.06)}
+:root[data-theme="dark"] .theme-switch button.active{
+ color:#17130c;background:linear-gradient(112deg,#a77c36 0%,#d7b36b 55%,#b88b43 100%);
+ border-color:rgba(255,232,185,.35);box-shadow:0 4px 14px rgba(183,135,55,.18);
+}
+:root[data-theme="light"] .theme-switch{
+ background:rgba(255,255,255,.88);border-color:#dfe3e9;
+}
+:root[data-theme="light"] .theme-switch button{color:#596170}
+:root[data-theme="light"] .theme-switch button:hover{background:#f0f2f5;color:#20242c}
+:root[data-theme="light"] .theme-switch button.active{
+ color:#fff;background:linear-gradient(135deg,#6948b5,#56369f);
+ border-color:#6948b5;box-shadow:0 4px 14px rgba(86,54,159,.18);
+}
+@media(max-width:520px){
+ .theme-switch{gap:2px;padding:3px}
+ .theme-switch button{min-height:30px;padding:0 8px;gap:4px;font-size:10px}
+ .theme-switch button svg{width:14px;height:14px;flex-basis:14px}
+}
+
+/* Collapsed sidebar rail: keep every Lucide SVG at a fixed, non-shrinking size.
+   Explicit grid centering prevents inherited flex sizing and overflow rules from
+   clipping icons when the text labels are hidden. */
+@media(min-width:721px){
+ .shell.sidebar-collapsed .spatial-sidebar nav .nav-item,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>a.nav-item,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>button.nav-item{
+  display:grid!important;place-items:center!important;
+  min-width:0!important;min-height:36px!important;
+  overflow:visible!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .nav-item svg,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>a.nav-item svg,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>button.nav-item svg{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:19px!important;min-width:19px!important;max-width:19px!important;
+  height:19px!important;min-height:19px!important;max-height:19px!important;
+  flex:none!important;flex-shrink:0!important;align-self:center!important;
+  justify-self:center!important;overflow:visible!important;
+  transform:none!important;pointer-events:none!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-item-label{display:none!important}
+}
