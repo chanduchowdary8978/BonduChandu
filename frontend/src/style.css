@@ -3842,3 +3842,50 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
   box-shadow:0 10px 28px rgba(20,30,55,.16);pointer-events:none
  }
 }
+
+
+/* Final collapsed-rail layout: independent, non-shrinking rows for BOTH groups.
+   The previous flex shrink allowed topic rows and Connect links to occupy the
+   same vertical space on shorter viewports. */
+@media(min-width:721px){
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:0!important;
+  height:100%!important;min-height:0!important;overflow:hidden!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-head{
+  flex:0 0 88px!important;height:88px!important;min-height:88px!important;
+  margin:0 0 8px!important;padding:4px 0 10px!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:space-between!important;gap:6px!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .nav-label{display:none!important}
+ .shell.sidebar-collapsed .spatial-sidebar nav{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-rows:40px!important;gap:4px!important;
+  flex:0 0 auto!important;min-height:0!important;width:100%!important;
+  margin:0 0 8px!important;padding:0!important;overflow:visible!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar nav .nav-item,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>a.nav-item,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>button.nav-item{
+  display:flex!important;position:relative!important;
+  flex:0 0 40px!important;width:100%!important;min-width:0!important;
+  min-height:40px!important;height:40px!important;max-height:40px!important;
+  margin:0!important;padding:0!important;gap:0!important;
+  align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;border-radius:12px!important;
+  font-size:0!important;line-height:0!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .nav-item svg{
+  display:block!important;visibility:visible!important;
+  position:static!important;flex:0 0 19px!important;
+  width:19px!important;height:19px!important;margin:0!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-item-label{display:none!important}
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>a.nav-item,
+ .shell.sidebar-collapsed .spatial-sidebar .sidebar-content>button.nav-item{
+  flex:0 0 40px!important;
+ }
+ .shell.sidebar-collapsed .spatial-sidebar .nav-item::after{pointer-events:none}
+}
