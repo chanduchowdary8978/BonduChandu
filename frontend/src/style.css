@@ -4054,3 +4054,43 @@ html,body,#root,.shell{width:100%;max-width:100%;overflow-x:clip}
   max-width:calc(100% - 20px)!important;
  }
 }
+
+
+/* Expanded sidebar: restore comfortable breathing room; collapsed rail stays as-is. */
+@media(min-width:721px){
+ .shell:not(.sidebar-collapsed) .spatial-sidebar{
+  padding:14px 13px!important;
+ }
+ .shell:not(.sidebar-collapsed) .spatial-sidebar .sidebar-head{
+  min-height:56px!important;height:auto!important;
+  margin:0 0 14px!important;padding:8px 6px 12px!important;
+  align-items:center!important;gap:12px!important;
+ }
+ .shell:not(.sidebar-collapsed) .spatial-sidebar .sidebar-head .sidebar-brand,
+ .shell:not(.sidebar-collapsed) .spatial-sidebar .sidebar-head .sidebar-brand img{
+  flex:0 0 40px!important;width:40px!important;height:40px!important;
+ }
+ .shell:not(.sidebar-collapsed) .spatial-sidebar .sidepanel-control{
+  flex:0 0 40px!important;width:40px!important;height:40px!important;
+  min-width:40px!important;min-height:40px!important;margin:0 1px 0 0!important;
+ }
+ .shell:not(.sidebar-collapsed) .spatial-sidebar nav{
+  display:flex!important;flex-direction:column!important;gap:4px!important;
+ }
+ .shell:not(.sidebar-collapsed) .spatial-sidebar .nav-item,
+ .shell:not(.sidebar-collapsed) .spatial-sidebar .sidebar-content>.nav-item{
+  flex:0 0 38px!important;height:38px!important;min-height:38px!important;
+  padding:6px 10px!important;gap:11px!important;
+  font-size:13px!important;line-height:1.3!important;
+  border-radius:11px!important;
+ }
+ .shell:not(.sidebar-collapsed) .spatial-sidebar .nav-item svg{
+  flex:0 0 17px!important;width:17px!important;height:17px!important;
+ }
+ .shell:not(.sidebar-collapsed) .spatial-sidebar .nav-label{
+  padding:7px 10px 8px!important;font-size:10px!important;
+ }
+ .shell:not(.sidebar-collapsed) .spatial-sidebar .quick-label{
+  margin-top:14px!important;padding-top:8px!important;
+ }
+}
