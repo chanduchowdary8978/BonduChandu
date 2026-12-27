@@ -3192,3 +3192,148 @@ footer p,footer small{color:var(--muted)!important}.footer-links a{color:var(--t
  .main .page-panel{padding-top:20px!important;padding-bottom:42px!important}
  .main .page-panel .section-head{margin-bottom:16px!important}
 }
+
+
+/* =========================================================
+   GLOBAL GLASSMORPHIC + 3D DESIGN SYSTEM
+   Applied consistently across every portfolio panel and tab.
+   ========================================================= */
+:root{
+ --glass-bg:rgba(255,255,255,.56);
+ --glass-bg-strong:rgba(255,255,255,.72);
+ --glass-border:rgba(255,255,255,.72);
+ --glass-shadow:0 14px 38px rgba(40,55,90,.09),inset 0 1px 0 rgba(255,255,255,.78);
+ --glass-highlight:rgba(255,255,255,.62);
+ --glass-hover-shadow:0 24px 54px rgba(35,55,90,.16),inset 0 1px 0 rgba(255,255,255,.9);
+ --glass-accent:color-mix(in srgb,var(--accent) 24%,transparent);
+}
+:root[data-theme="dark"]{
+ --glass-bg:rgba(25,31,43,.58);
+ --glass-bg-strong:rgba(29,36,50,.76);
+ --glass-border:rgba(180,197,225,.16);
+ --glass-shadow:0 16px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.075);
+ --glass-highlight:rgba(255,255,255,.08);
+ --glass-hover-shadow:0 26px 60px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.13);
+}
+.main{
+ perspective:1400px;
+ transform-style:preserve-3d;
+}
+.main .topbar{
+ background:var(--glass-bg-strong)!important;
+ border-bottom:1px solid var(--glass-border)!important;
+ box-shadow:0 8px 30px rgba(35,45,75,.055);
+ backdrop-filter:blur(24px) saturate(165%)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(165%)!important;
+}
+.sidebar{
+ background:var(--glass-bg-strong)!important;
+ border-right:1px solid var(--glass-border)!important;
+ box-shadow:12px 0 36px rgba(30,45,75,.055);
+ backdrop-filter:blur(26px) saturate(160%)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(160%)!important;
+}
+.main .page-panel,
+.main .home-screen,
+.main .content-section{
+ transform-style:preserve-3d;
+}
+.main :is(.stat-grid>div,.skill-card,.project-card,.education-card,.experience-card,
+ .project-grid-featured .project-card,.home-proof-strip>div,.home-stats>div,
+ .faq-item,.faq-card,.faq-grid>*,.jd-panel,.jd-result,.resume-frame,
+ .workspace-video-card,.workspace-project-card,.ai-hub-panel,
+ .desktop-premium-slide,.desktop-project-card,.project-detail,
+ .about-focus-grid article,.about-lead,.about-intro,.skill-logo-item,
+ .roadmap-item,.experience-item,.education-item,.content-card,.info-card){
+ background:linear-gradient(145deg,var(--glass-bg-strong),var(--glass-bg))!important;
+ border:1px solid var(--glass-border)!important;
+ box-shadow:var(--glass-shadow)!important;
+ backdrop-filter:blur(20px) saturate(155%)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
+ transform:translateZ(0);
+ transform-style:preserve-3d;
+ transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,border-color .28s ease,background .28s ease!important;
+}
+.main :is(.stat-grid>div,.skill-card,.project-card,.education-card,.experience-card,
+ .project-grid-featured .project-card,.home-proof-strip>div,.home-stats>div,
+ .faq-item,.faq-card,.faq-grid>*,.jd-panel,.jd-result,.workspace-video-card,
+ .workspace-project-card,.ai-hub-panel,.desktop-premium-slide,.desktop-project-card,
+ .about-focus-grid article,.about-lead,.about-intro,.roadmap-item,.experience-item,
+ .education-item,.content-card,.info-card):hover{
+ transform:perspective(1100px) translateY(-6px) rotateX(1.2deg) rotateY(-1deg) translateZ(8px)!important;
+ box-shadow:var(--glass-hover-shadow)!important;
+ border-color:color-mix(in srgb,var(--accent) 42%,var(--glass-border))!important;
+}
+.main :is(.skill-logo-item,.jd-result,.resume-frame):hover{
+ transform:translateY(-2px) translateZ(3px)!important;
+}
+.main :is(.section-head,.home-section-heading,.desktop-hub-heading){
+ position:relative;
+}
+.main :is(.section-head,.home-section-heading,.desktop-hub-heading) h1,
+.main :is(.section-head,.home-section-heading,.desktop-hub-heading) h2{
+ text-shadow:0 2px 18px color-mix(in srgb,var(--accent) 10%,transparent);
+}
+.main :is(.nav-item,.desktop-hub-tabs button,.desktop-premium-arrow,
+ .desktop-premium-dots button,.tab-button,.tabs button,.filter-chip,
+ .home-shortcuts button,.theme-toggle,.icon-btn,.sidepanel-control){
+ border:1px solid var(--glass-border)!important;
+ background:var(--glass-bg)!important;
+ box-shadow:0 5px 18px rgba(35,45,75,.055),inset 0 1px 0 var(--glass-highlight)!important;
+ backdrop-filter:blur(16px) saturate(150%)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(150%)!important;
+ transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease!important;
+}
+.main :is(.nav-item,.desktop-hub-tabs button,.desktop-premium-arrow,
+ .tab-button,.tabs button,.filter-chip,.home-shortcuts button,
+ .theme-toggle,.icon-btn,.sidepanel-control):hover{
+ transform:translateY(-2px) translateZ(5px);
+ box-shadow:0 10px 24px rgba(35,45,75,.11),inset 0 1px 0 var(--glass-highlight)!important;
+ border-color:color-mix(in srgb,var(--accent) 45%,var(--glass-border))!important;
+}
+.main :is(.nav-item.selected,.desktop-hub-tabs button.is-active,.filter-chip.active){
+ background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 18%,var(--glass-bg-strong)),var(--glass-bg-strong))!important;
+ border-color:color-mix(in srgb,var(--accent) 42%,var(--glass-border))!important;
+ box-shadow:0 7px 22px color-mix(in srgb,var(--accent) 13%,transparent),inset 0 1px 0 var(--glass-highlight)!important;
+}
+.main :is(button,a):focus-visible{
+ outline:2px solid var(--accent)!important;
+ outline-offset:3px;
+}
+.main .desktop-premium-slide{
+ background:linear-gradient(135deg,var(--glass-bg-strong),var(--glass-bg))!important;
+}
+.main .desktop-premium-visual,
+.main .desktop-project-card-image,
+.main .project-card img,
+.main .workspace-video-thumb{
+ border-radius:16px;
+}
+:root[data-theme="light"] body{
+ background:
+ radial-gradient(ellipse at 12% 8%,rgba(112,160,255,.12),transparent 35%),
+ radial-gradient(ellipse at 88% 24%,rgba(133,105,225,.10),transparent 34%),
+ var(--page)!important;
+}
+:root[data-theme="dark"] body{
+ background:
+ radial-gradient(ellipse at 14% 6%,rgba(95,125,210,.12),transparent 36%),
+ radial-gradient(ellipse at 90% 28%,rgba(128,83,190,.12),transparent 34%),
+ var(--page)!important;
+}
+@media(hover:none),(prefers-reduced-motion:reduce){
+ .main :is(.stat-grid>div,.skill-card,.project-card,.education-card,.experience-card,
+  .project-grid-featured .project-card,.home-proof-strip>div,.home-stats>div,
+  .faq-item,.faq-card,.faq-grid>*,.jd-panel,.jd-result,.workspace-video-card,
+  .workspace-project-card,.ai-hub-panel,.desktop-premium-slide,.desktop-project-card,
+  .about-focus-grid article,.about-lead,.about-intro,.roadmap-item,.experience-item,
+  .education-item,.content-card,.info-card){
+  transition:box-shadow .2s ease,border-color .2s ease!important;
+ }
+ .main :is(.stat-grid>div,.skill-card,.project-card,.education-card,.experience-card,
+  .project-grid-featured .project-card,.home-proof-strip>div,.home-stats>div,
+  .faq-item,.faq-card,.faq-grid>*,.jd-panel,.jd-result,.workspace-video-card,
+  .workspace-project-card,.ai-hub-panel,.desktop-premium-slide,.desktop-project-card,
+  .about-focus-grid article,.about-lead,.about-intro,.roadmap-item,.experience-item,
+  .education-item,.content-card,.info-card):hover{transform:none!important}
+}
