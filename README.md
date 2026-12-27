@@ -8,7 +8,9 @@ A static React + TypeScript portfolio built with Vite and deployed to GitHub Pag
 ## What is included
 
 - Recruiter-facing profile, education, experience, skills and downloadable resume.
-- Project case studies with architecture, implementation decisions, measured evidence and explicit limitations.
+- Nine evidence-backed project and research case studies spanning cloud-native RAG, multimodal AI, C++/CUDA numerical software, distributed training, fraud detection, system telemetry and decision-oriented ML.
+- Four Windows-focused systems showcased separately in AI Things: NemoShell, ChanduLAN, ChanduLocker and ChanduNet.
+- Project case studies distinguish measured results from simulations, workload-specific observations and known limitations.
 - Direct source links for projects with verified public repositories.
 - Interactive engineering playgrounds for CPU/GPU offloading, LLM quantization and production-model reliability.
 - A fixed-answer portfolio FAQ. It is not a live AI chatbot and does not send visitor prompts to an external model.
