@@ -1,6 +1,6 @@
 export const STATIC_DATA = {
   "profile": {
-    "name": "Chandu Bondu",
+    "name": "Bondu Chandu",
     "headline": "M.Tech | GenAI, Agentic AI & Forward Deployed Engineering",
     "location": "NIT Jalandhar, Punjab, India",
     "education": [
