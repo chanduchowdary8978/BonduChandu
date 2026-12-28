@@ -1,4 +1,4 @@
-# Chandu Bondu — Engineering Portfolio
+# Bondu Chandu — Engineering Portfolio
 
 A static React + TypeScript portfolio built with Vite and deployed to GitHub Pages.
 
